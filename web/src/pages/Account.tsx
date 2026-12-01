@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, post } from "../api";
 import { ErrorNote } from "../components/ui";
+import { Logo } from "../components/Logo";
 
 export function SignIn({ onDone }: { onDone: (me: any) => void }) {
   const [mode, setMode] = useState<"in" | "up">("in");
@@ -18,11 +19,23 @@ export function SignIn({ onDone }: { onDone: (me: any) => void }) {
     } catch (err: any) { setError(err.message); } finally { setBusy(false); }
   };
   return (
-    <main className="centered">
+    <main className="signin-layout">
+      <section className="signin-story" aria-label="About TenderFit">
+        <div className="brand"><Logo /></div>
+        <h2>See the opportunity.<br />Know where you stand.</h2>
+        <p>Turn complex tender documents into a clear, evidence-backed decision for your business.</p>
+        <div className="evidence-flow" aria-label="TenderFit decision process">
+          <div><span aria-hidden>▤</span><strong>Tender requirements</strong><small>Understand what the buyer needs</small></div>
+          <div><span aria-hidden>◇</span><strong>Your business evidence</strong><small>Match each claim to its source</small></div>
+          <div><span aria-hidden>✓</span><strong>An informed decision</strong><small>Review the gaps. Explore your options.</small></div>
+        </div>
+        <p className="signin-promise">You make the decision. TenderFit makes the evidence clear.</p>
+      </section>
       <div className="auth-card">
-        <div className="brand dark"><span className="brand-mark">✓</span> TenderFit</div>
+        <div className="brand dark"><Logo /></div>
         <h1>{mode === "in" ? "Sign in" : "Create an account"}</h1>
-        {config?.demo && <p className="small muted">Demo mode: fictional suppliers and scripted AI answers. The sign-in details are in docs/DEMO.md.</p>}
+        {config?.demo && <p className="small muted">Demo workspace with fictional suppliers and scripted AI answers.</p>}
+        <p className="auth-welcome">Welcome back. Your next bid starts here.</p>
         <ErrorNote error={error} />
         <form onSubmit={submit}>
           <div className="field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" autoComplete="username" required /></div>
@@ -64,7 +77,7 @@ export function CreateProfile({ email, onDone, onSignOut }: { email: string; onD
   return (
     <main className="centered">
       <div className="auth-card wide">
-        <div className="brand dark"><span className="brand-mark">✓</span> TenderFit</div>
+        <div className="brand dark"><Logo /></div>
         <h1>Set up your supplier profile</h1>
         <p className="small muted">Signed in as {email}. You will add facts and evidence next. Only people on this profile can see it.</p>
         <ErrorNote error={error} />

@@ -2113,6 +2113,75 @@
     "summary": "Upload Document"
    }
   },
+  "/v1/lots/{lot_id}/graph": {
+   "get": {
+    "operationId": "dependency_graph_v1_lots__lot_id__graph_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "lot_id",
+      "required": true,
+      "schema": {
+       "title": "Lot Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Dependency Graph"
+   }
+  },
   "/v1/lots/{lot_id}/preparation": {
    "get": {
     "operationId": "preparation_v1_lots__lot_id__preparation_get",

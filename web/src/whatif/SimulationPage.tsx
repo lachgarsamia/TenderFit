@@ -1,3 +1,4 @@
+import { ScenarioChart } from "../components/DecisionVisuals";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { usePageTitle } from "../App";
@@ -117,6 +118,7 @@ export default function SimulationPage() {
 
       {sim.status === "completed" && sim.summary && results && <>
         <ImpactSummary s={sim.summary} />
+        <ScenarioChart rows={results} />
         {(sim.summary.override_changes?.length ?? 0) > 0 && <Card title="Hypothetical overrides">
           <p>These affect the recommendation only. Requirement verdicts remain unchanged.</p>
           {sim.summary.override_changes!.map((c) => <p key={c.requirement_id}>{statement(c.requirement_id) ?? `Requirement ${c.requirement_id}`}: override {c.before ? "on" : "off"} → {c.after ? "on" : "off"}</p>)}

@@ -1,3 +1,4 @@
+import { RequirementMap } from "../components/DecisionVisuals";
 import { EvidenceBadge, verifiedSupport } from "../components/EvidenceBadge";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -136,6 +137,14 @@ export default function Assessment() {
   const siblings = lot?.lots ?? [];
   const rejectedMandatory = (a?.rejections ?? []).filter((x: any) => x.kind !== "condition" && x.obligation === "mandatory");
   const dims = hasResult ? a.dimensions : null;
+  const selectRequirement = (id: number) => {
+    setSel(id); setTab("reqs"); setShowMet(true);
+    requestAnimationFrame(() => {
+      const panel = document.getElementById("requirement-evidence");
+      panel?.focus({ preventScroll: true });
+      panel?.scrollIntoView?.({ block: "start", behavior: "instant" });
+    });
+  };
 
   return (
     <>
@@ -207,7 +216,7 @@ export default function Assessment() {
       {unchecked > 0 && <div className="banner info"><span className="b-icon">i</span><div className="body">
         <strong>{unchecked} requirement{unchecked > 1 ? "s were" : " was"} not checked yet</strong>
         <p>The AI service that reads open-ended requirements was unavailable, so these are marked Unknown instead of guessed. Rule-based checks are unaffected.</p></div></div>}
-      {dims && <Card>
+      {dims && <Card className="assessment-decision">
         <div className="verdict-line"><strong>{a.recommendation}</strong></div>
         <div className="tiles">
           <Tile label="Relevance" value={LEVEL[dims.relevance.level]?.[0]} tone={LEVEL[dims.relevance.level]?.[1]} detail={dims.relevance.detail} />
@@ -218,6 +227,7 @@ export default function Assessment() {
           <Tile label="Open questions" value={dims.open_questions.count ? `${dims.open_questions.count} for you` : "None"} tone="info" detail={dims.open_questions.items[0]} />
         </div>
       </Card>}
+      {hasResult && <RequirementMap requirements={reqs} selected={sel} onSelect={selectRequirement} />}
       {hasResult && <AskPanel lotId={String(lotId)} assessmentId={a.assessment_id}
         disabled={processing ? "This assessment is being updated. You can ask a what-if question once it finishes." : undefined} />}
 
@@ -230,19 +240,19 @@ export default function Assessment() {
         {hasResult && tab === "sims" && <SimulationList lotId={String(lotId)} assessmentId={a.assessment_id} />}
 
         {hasResult && tab === "reqs" && (reqs.length === 0 ? <Empty title="No requirements found">Nothing in the documents read was recognised as a requirement. Check the documents yourself.</Empty> : (
-          <div className="split" style={{ padding: "0 0 4px" }}>
+          <div className="split" id="requirement-details" style={{ padding: "0 0 4px" }}>
             <div>
               {attention.length > 0 && <>
                 <div className="group-head"><span>Needs your attention · {attention.length}</span></div>
-                {attention.map((x: any) => <ReqRow key={x.id} x={x} current={x.id === sel} onClick={() => setSel(x.id)} />)}
+                {attention.map((x: any) => <ReqRow key={x.id} x={x} current={x.id === sel} onClick={() => selectRequirement(x.id)} />)}
               </>}
               {met.length > 0 && <>
                 <div className="group-head"><span>Met · {met.length}</span>
                   <button className="btn ghost sm" onClick={() => setShowMet((v) => !v)} aria-expanded={showMet}>{showMet ? "Hide" : "Show"}</button></div>
-                {showMet && met.map((x: any) => <ReqRow key={x.id} x={x} current={x.id === sel} onClick={() => setSel(x.id)} />)}
+                {showMet && met.map((x: any) => <ReqRow key={x.id} x={x} current={x.id === sel} onClick={() => selectRequirement(x.id)} />)}
               </>}
             </div>
-            <div className="sticky evidence-pane">
+            <div className="sticky evidence-pane" id="requirement-evidence" tabIndex={-1} aria-label="Selected requirement evidence">
               {!r ? <Empty>Select a requirement to see its evidence.</Empty> : <Evidence r={r} busy={busy} answer={answer} setAnswer={setAnswer} reason={reason} setReason={setReason} onSource={setSource}
                 onAnswer={() => act("Answer saved. Re-checking.", () => post(`/questions/${r.question_id}/answer`, { answer }))}
                 onConfirm={(point, decision, done, extra) => confirm(point, r.id, decision, done, extra)} />}

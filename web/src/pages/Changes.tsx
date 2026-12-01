@@ -1,3 +1,4 @@
+import { Distribution } from "../components/DecisionVisuals";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { usePageTitle, useProfile } from "../App";
@@ -51,9 +52,18 @@ export default function Changes() {
           <p className="lede">When a buyer edits a tender, TenderFit compares the versions and re-checks only what the change touches. Changes sent to you directly are not visible here: upload them on the lot.</p>
         </div>
       </div>
+      {events && events.length > 0 && <section className="change-overview">
+        <div><h2>Amendments at a glance</h2><p>Select an event below to trace the change from the buyer's notice to your assessment.</p></div>
+        <Distribution label="Processing status" segments={[
+          { label: "Applied", count: events.filter(e => e.status === "applied").length, tone: "positive" },
+          { label: "In progress", count: events.filter(e => ["detected", "processing"].includes(e.status)).length, tone: "reading" },
+          { label: "Failed", count: events.filter(e => e.status === "failed").length, tone: "negative" },
+          { label: "Superseded", count: events.filter(e => e.status === "superseded").length, tone: "neutral" },
+        ]} />
+      </section>}
       <ErrorNote error={error} />
       {!events && !error ? <Card><Skeleton /></Card> : events?.length === 0 ? <Card><Empty title="No changes yet">New versions of tenders you assessed appear here after each import.</Empty></Card> : events && (
-        <div className="split">
+        <div className="split changes-layout">
           <div style={{ minWidth: 0 }}>
             {ev?.status && ev.status !== "applied" && ev.kind === "version" && <div className={`banner ${ev.status === "failed" ? "warn" : "info"}`} role={ev.status === "failed" ? "alert" : "status"}>
               {ev.status === "processing" || ev.status === "detected" ? <span className="spinner" aria-hidden /> : <span className="b-icon">!</span>}

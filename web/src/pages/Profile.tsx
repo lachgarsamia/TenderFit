@@ -1,3 +1,4 @@
+import { Distribution } from "../components/DecisionVisuals";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ProfileFields, profileBody } from "./Account";
@@ -215,6 +216,16 @@ export default function Profile() {
       </div>
       <ErrorNote error={error} />
       {!facts ? (!error && <Card><Skeleton lines={6} /></Card>) : <>
+        <section className="profile-overview">
+          <div><h2>Your evidence library</h2><p>Build once. Reuse across your tender assessments.</p><strong className="library-count">{facts.length}<span> recorded facts</span></strong></div>
+          <Distribution label="Evidence on your profile" segments={[
+            { label: "Documents on file", count: facts.filter(f => f.evidence_status === "document_on_file").length, tone: "reading" },
+            { label: "Declared", count: facts.filter(f => f.evidence_status === "declared").length, tone: "caution" },
+            { label: "Needs update", count: facts.filter(f => f.evidence_status === "needs_update").length, tone: "negative" },
+            { label: "Missing / unknown", count: facts.filter(f => !["document_on_file", "declared", "needs_update"].includes(f.evidence_status)).length, tone: "neutral" },
+          ]} />
+          <p className="chart-footnote">A document on file is not automatically verified. Open each fact to see its checks.</p>
+        </section>
         <SupplierCard onSaved={refreshMe} />
         <div className="section-actions"><button className="btn primary" onClick={() => setFactDialog({ fact: null })}>Add a fact</button></div>
         <Card title="Needs attention" note={todo.length ? `${todo.length} item${todo.length > 1 ? "s" : ""} · most useful first` : undefined}>

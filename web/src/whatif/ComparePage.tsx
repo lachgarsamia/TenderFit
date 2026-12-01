@@ -1,3 +1,4 @@
+import { Distribution, outcomeSegments, scenarioStatus } from "../components/DecisionVisuals";
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { usePageTitle } from "../App";
@@ -80,6 +81,7 @@ export default function ComparePage() {
 
     <Integrity c={data} />
 
+    <section className="comparison-charts" aria-label="Scenario results at a glance">{ordered.map(s => <div key={s.id}><h2>{s.title ?? `Scenario ${s.id}`}</h2><Distribution label="Hypothetical requirement outcomes" segments={outcomeSegments(data.requirements.filter(r => r.scenarios[String(s.id)]).map(r => scenarioStatus(r.scenarios[String(s.id)]!.simulated, r.baseline_status, r.scenarios[String(s.id)]!.how)))} /><p className="chart-footnote">{data.requirements.filter(r => !r.scenarios[String(s.id)]).length} requirements unavailable in this scenario. These counts do not predict bid success.</p></div>)}</section>
     <Card title="Scenarios" note="Listed in the order explained below">
       <div className="scenario-cols">{ordered.map((s) => <ScenarioCard key={s.id} s={s} statement={statement} fact={fact} parent={s.parent_id ? names.get(s.parent_id) ?? `scenario ${s.parent_id}` : null} lotId={lotId} />)}</div>
       <p className="small muted">{data.ordering_rule}</p>

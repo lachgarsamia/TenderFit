@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { usePageTitle, useProfile } from "../App";
+import { CountRing } from "../components/DecisionVisuals";
 import { daysLeft, fmtDate, post } from "../api";
 import { Card, Empty, ErrorNote, Fictional, FitPill, Icon, OppStatus, Skeleton, Tabs, Tag } from "../components/ui";
 
@@ -51,11 +52,32 @@ export default function Opportunities() {
       <div className="page-head">
         <div>
           <h1>Opportunities</h1>
-          <p className="lede">Open UK public tenders matched to {profile?.name}, with the reason behind every match.</p>
+          <p className="lede">Find the right tender. Understand the requirements. Decide with evidence.</p>
         </div>
       </div>
 
-      <Card>
+      <div className="opportunity-dashboard">
+        <section className="pipeline-panel" aria-label="Tender pipeline">
+          <div><h2>Your tender pipeline</h2><p>A snapshot of this search, matched to your business.</p>
+            <div className="pipeline-stages">{([
+              ["to_assess", "To explore", "Start an assessment"], ["assessed", "Assessed", "Review your next step"], ["low", "Low relevance", "Broaden your search"], ["closed", "Closed", "Keep the record"],
+            ] as [Bucket, string, string][]).map(([key, label, detail]) => <button key={key} onClick={() => setTab(key)} aria-pressed={active === key}>
+              <strong>{data ? groups[key].length : "—"}</strong><span>{label}</span><small>{detail}</small>
+            </button>)}</div>
+          </div>
+          {data ? <CountRing label="tenders" segments={[
+            { label: "Assessed", count: groups.assessed.length, tone: "reading" },
+            { label: "To explore", count: groups.to_assess.length, tone: "positive" },
+            { label: "Low relevance", count: groups.low.length, tone: "caution" },
+            { label: "Closed", count: groups.closed.length, tone: "neutral" },
+          ]} /> : <div className="pipeline-loading">Loading your matches…</div>}
+        </section>
+        <aside className="next-step-panel"><span className="guide-icon" aria-hidden>◇</span><h2>Make your next move</h2>
+          <p>{groups.assessed.length ? "Your assessments are ready to review. Open a lot to see what needs attention." : "Start with your evidence. A current profile makes every tender check more useful."}</p>
+          <Link to="/profile">Review business evidence</Link><Link to="/changes">Check buyer amendments</Link>
+        </aside>
+      </div>
+      <Card className="search-panel">
         <form className="search" onSubmit={(e) => { e.preventDefault(); run(); }} role="search">
           <label className="search-input">
             <Icon name="search" />
@@ -90,7 +112,7 @@ export default function Opportunities() {
             {active === "assessed" ? "Open a tender under To assess and choose Assess this lot." : "Try other words, or a broader search."}
           </Empty>
         ) : (
-          <ul className="rows">
+          <ul className="tender-grid">
             {list.map((o) => active === "closed" ? (
               <li key={o.id}><div className="row-link" style={{ cursor: "default" }}>
                 <div><div className="row-sub">{o.buyer}</div><div className="row-title">{o.title}</div></div>
@@ -108,31 +130,19 @@ export default function Opportunities() {
 function Row({ o }: { o: any }) {
   const lot = bestLot(o);
   const days = daysLeft(o.deadline);
-  return (
-    <li>
-      <Link className="row-link" to={o.lots.length === 1 ? `/lots/${lot.id}` : `/tenders/${o.id}`}>
-        <div style={{ minWidth: 0 }}>
-          <div className="row-sub">{o.buyer}{o.lots.length > 1 ? ` · ${o.lots.length} lots` : ""} {o.fictional && <Fictional />}</div>
-          <div className="row-title">{o.title}</div>
-          {o.lots.length > 1 && (
-            <div className="row-lots">
-              {o.lots.map((l: any) => (
-                <span key={l.id} className="muted">Lot {l.lot_no}{l.title ? ` · ${l.title}` : ""} · <FitPill kind={l.fit?.kind}>{l.fit?.label}</FitPill></span>
-              ))}
-            </div>
-          )}
-        </div>
-        <div className="when-col">
-          <div>{fmtDate(o.deadline)}</div>
-          <div className="small"><OppStatus status={o.status} suffix={days !== null && days >= 0 ? `${days} days left` : undefined} /></div>
-          {o.versions > 1 && <div style={{ marginTop: 4 }}><Tag tone="warn">Amended · v{o.versions}</Tag></div>}
-        </div>
-        <div className="fit-col">
-          <FitPill kind={lot.fit?.kind}>{lot.fit?.label}</FitPill>
-          <div className="fit-reason">{lot.fit?.detail}</div>
-        </div>
-        <span className="chev" aria-hidden>›</span>
-      </Link>
-    </li>
-  );
+  return <li className="tender-card">
+    <div className="tender-card-top"><span className="buyer-avatar" aria-hidden><Icon name="building" size={24} /></span>
+      <div><div className="row-sub">{o.buyer}</div><span className="small muted">{o.lots.length} lot{o.lots.length === 1 ? "" : "s"} available</span></div>
+      {o.fictional && <Fictional />}
+    </div>
+    <Link className="tender-title" to={o.lots.length === 1 ? `/lots/${lot.id}` : `/tenders/${o.id}`}>{o.title}</Link>
+    <div className="tender-deadline"><Icon name="clock" /><span><strong>{days !== null && days >= 0 ? `${days} days left` : "Deadline"}</strong><span>{fmtDate(o.deadline)}</span></span>
+      <OppStatus status={o.status} />{o.versions > 1 && <Tag tone="warn">Amended · v{o.versions}</Tag>}
+    </div>
+    <div className="tender-lot-grid">{o.lots.map((l: any) => <Link key={l.id} to={`/lots/${l.id}`}>
+      <div className="lot-card-label">Lot {l.lot_no}</div><h3>{l.title || "View assessment"}</h3>
+      <FitPill kind={l.fit?.kind}>{l.fit?.label}</FitPill><p>{l.fit?.detail || "Open this lot to review its requirements."}</p>
+      <span className="lot-open">{l.fit?.assessed ? "Review assessment" : "Explore this lot"}<Icon name="list" size={16} /></span>
+    </Link>)}</div>
+  </li>;
 }
