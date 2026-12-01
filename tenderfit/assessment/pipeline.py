@@ -272,6 +272,9 @@ def _model_decision(conn: Conn, version_id: int, req: dict, facts: list[Fact], c
                         citations=[(req["passage_id"], req["quote"])], escalate=escalate + ["no relevant fact"],
                         question=f"Do you have evidence for: {req['statement']}?")
     links = paths.links if paths is not None else graph.expand(conn, req["passage_id"], labels, profile_id) if config.graph else []
+    if config.kg:
+        from tenderfit.kg.temporal import graph_links
+        links = links + graph_links(conn, version_id, req["passage_id"], profile_id)
     query = f"{req['statement']}\n{req['quote']}"
     hits = search(conn, version_id, query, k=5, emb=emb, rr=rr, hybrid=config.hybrid, profile_id=profile_id, graph_links=links)
     floor = settings.retrieval_min_score
@@ -658,11 +661,17 @@ def _run(conn: Conn, aid: int, lot: dict, ctx: Context, profile_id: int, llm: LL
     budget, calls, budget_hit, vs = Budget(), 0, False, []
     config = config or PipelineConfig("B3" if (settings.agent_enabled if agent is None else agent) else "B2",
                                       agent=settings.agent_enabled if agent is None else agent)
+    if config.kg:
+        from tenderfit.kg.extract import prepare
+        prepare(conn, version_id, profile_id, llm, budget)
     use_agent = config.agent
     overridden = overrides(conn, profile_id)
     _progress(conn, aid, stage, stage="assessment", done=0, total=len(reqs))
     for done, req in enumerate(reqs, start=1):
         previous = carry.get(req["id"])
+        if previous and config.kg:
+            # Until per-path KG carry fingerprints are available, recompute rather than carry a stale graph-supported result.
+            previous = None
         if previous and config.versionrag and not versioned.reusable(conn, previous, req, version_id, profile_id, pmap):
             previous = None
         if previous and config.versionrag and pmap and find_conflicts(conn, version_id, req["passage_id"], req["quote"], profile_id):

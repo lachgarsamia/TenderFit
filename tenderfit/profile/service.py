@@ -202,18 +202,18 @@ def add_evidence(conn: Conn, profile_id: int, kind: str, filename: str, content:
     return eid
 
 
-def _verify(conn: Conn, fact_id: int, evidence_file_id: int, quote_ok_: bool, stated: date | None) -> dict:
+def _verify(conn: Conn, fact_id: int, evidence_file_id: int, quote_ok_: bool, stated: date | None, today: date | None = None) -> dict:
     row = must(conn.execute("""SELECT f.*, p.name AS profile_name FROM profile_fact f JOIN business_profile p ON p.id = f.profile_id
                           WHERE f.id = %s""", (fact_id,)).fetchone())
     pages = [r["text"] for r in conn.execute("SELECT text FROM evidence_page WHERE evidence_file_id = %s ORDER BY page", (evidence_file_id,))]
-    result = verify_fact_evidence(row, row["profile_name"], pages, quote_ok_, date.today(), stated)
+    result = verify_fact_evidence(row, row["profile_name"], pages, quote_ok_, today or date.today(), stated)
     checks = {k: v for k, v in result["checks"].items()}
     conn.execute("INSERT INTO fact_verification (fact_id, evidence_file_id, level, checks) VALUES (%s, %s, %s, %s)",
                  (fact_id, evidence_file_id, result["level"], Jsonb(checks)))
     return result
 
 
-def link_support(conn: Conn, fact_id: int, evidence_file_id: int, page: int, quote: str) -> bool:
+def link_support(conn: Conn, fact_id: int, evidence_file_id: int, page: int, quote: str, *, today: date | None = None) -> bool:
     """Link a file to a fact. The fact counts as document-backed only if the quote is in the file and nothing in it contradicts the fact."""
     same = conn.execute("""SELECT 1 FROM profile_fact f JOIN evidence_file e ON e.profile_id = f.profile_id
                            WHERE f.id = %s AND e.id = %s""", (fact_id, evidence_file_id)).fetchone()
@@ -224,14 +224,14 @@ def link_support(conn: Conn, fact_id: int, evidence_file_id: int, page: int, quo
     score = quote_score(quote, row["text"]) if row else 0.0
     found = score >= QUOTE_THRESHOLD
     ef = must(conn.execute("SELECT expires_on FROM evidence_file WHERE id = %s", (evidence_file_id,)).fetchone())
-    result = _verify(conn, fact_id, evidence_file_id, found, ef["expires_on"])
+    result = _verify(conn, fact_id, evidence_file_id, found, ef["expires_on"], today)
     ok = found and not result["mismatch"]
     conn.execute(
         "INSERT INTO fact_support (fact_id, evidence_file_id, page, quote, verified, score) VALUES (%s, %s, %s, %s, %s, %s)",
         (fact_id, evidence_file_id, page, quote, ok, score))
     if ok:
         expiry = ef["expires_on"] or result.get("expiry")
-        if expiry and expiry < date.today():
+        if expiry and expiry < (today or date.today()):
             # An expired document is on file, but it proves nothing current.
             conn.execute("""UPDATE profile_fact SET valid_until = greatest(valid_until, %s), updated_at = now() WHERE id = %s""", (expiry, fact_id))
             return ok

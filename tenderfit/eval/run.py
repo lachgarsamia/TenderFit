@@ -26,6 +26,7 @@ from tenderfit.db import connect, migrate, must
 from tenderfit.documents import service as docs
 from tenderfit.documents.text import normalise, quote_ok
 from tenderfit.eval import metrics as m
+from tenderfit.eval.dataset import freeze, load
 from tenderfit.ingest.client import FtsClient
 from tenderfit.ingest.importer import run_import
 from tenderfit.llm import LLM, AnthropicLLM, RecordedLLM
@@ -56,6 +57,8 @@ class LotResult:
     after: list[m.Item] = field(default_factory=list)
     affected_pred: set = field(default_factory=set)
     affected_gold: set = field(default_factory=set)
+    procurement: str = ""
+    retrieval_cases: list[dict] = field(default_factory=list)
 
 
 def _db_url(name: str) -> str:
@@ -163,8 +166,8 @@ def _assessment_checks(conn, aid: int, today: date, essential_unread: bool) -> d
             "citations_ok": sum(quote_ok(c["quote"], c["text"]) for c in cites), "stale": stale}
 
 
-def run_config(dataset: Path, cfg: PipelineConfig, llm: LLM, today: date, **assess_kw) -> list[LotResult]:
-    gold = json.loads((dataset / "gold.json").read_text())
+def run_config(dataset: Path, cfg: PipelineConfig, llm: LLM, today: date, *, split: str | None = None, **assess_kw) -> list[LotResult]:
+    gold, _ = load(dataset, split)
     url = fresh_db()
     settings.document_dir = str(dataset.parent.parent / "work" / dataset.name / "documents")
     results = []
@@ -196,8 +199,10 @@ def run_config(dataset: Path, cfg: PipelineConfig, llm: LLM, today: date, **asse
                     results.append(LotResult(notice["id"], lot_no, pname, _items(conn, aid, notice["requirements"], mapping, pname),
                                              chk["provisional"], chk["eligibility"], chk["final_with_unread"], chk["cost"], secs,
                                              chk["citations"], chk["citations_ok"], chk["stale"], extracted, len(mapping), chk["evidence"]))
+                    results[-1].procurement = releases[0]["ocid"]
+                    results[-1].retrieval_cases = retrieval_cases(conn, aid, notice["requirements"], mapping, pname, lot_no)
             for amend in notice.get("amendments", []):
-                if not cfg.name.startswith("B5"):
+                if not (cfg.name.startswith("B5") or cfg.versionrag or cfg.kg):
                     break
                 _import(conn, json.loads((dataset / amend["release"]).read_text()))
                 new_vid = must(conn.execute("SELECT current_version_id v FROM opportunity WHERE id = %s", (opp["id"],)).fetchone())["v"]
@@ -236,6 +241,40 @@ def run_config(dataset: Path, cfg: PipelineConfig, llm: LLM, today: date, **asse
     return results
 
 
+def retrieval_cases(conn, aid: int, gold: list[dict], mapping: dict[str, int], profile: str, lot: str) -> list[dict]:
+    verdicts = {r["requirement_id"]: r["retrieval"] for r in conn.execute(
+        "SELECT requirement_id, retrieval FROM verdict WHERE assessment_id = %s", (aid,))}
+    ids = sorted({h["passage_id"] for hits in verdicts.values() for h in hits})
+    passages = {p["id"]: p for p in conn.execute("""SELECT p.id, p.text, p.page, d.filename AS document
+        FROM passage p JOIN document d ON d.id = p.document_id WHERE p.id = ANY(%s)""", (ids,))}
+    cases = []
+    for req in gold:
+        if req.get("lot") not in (None, lot) or profile not in req.get("verdicts", {}) or not req.get("evidence_passages"):
+            continue
+        ranked = list(dict.fromkeys(h["passage_id"] for h in verdicts.get(mapping.get(req["id"]), [])))
+        cases.append({"gold": req["evidence_passages"], "hops": req.get("hops", 0),
+                      "ranked": [passages[p] for p in ranked if p in passages]})
+    return cases
+
+
+def retrieval_score(results: list[LotResult], multi: bool) -> float | None:
+    cases = [c for r in results for c in r.retrieval_cases if not multi or c["hops"] >= 1]
+    return sum(m.evidence_recall_at_k(c["ranked"], c["gold"]) for c in cases) / len(cases) if cases else None
+
+
+def confidence_intervals(results: list[LotResult], n: int = 10000) -> dict:
+    """Pointwise intervals. Repeated lots/profiles/versions stay together within their procurement."""
+    functions = {"false_met_share_all": m.false_met_share, "accepted_met_error": m.accepted_met_error,
+                 "blocker_flag_recall": m.blocker_flag_recall, "macro_f1": m.macro_f1, "abstention_rate": m.abstention_rate}
+    out = {}
+    for name, fn in functions.items():
+        def metric(sample, fn=fn):
+            return fn([i for r in sample for i in r.items]) if sample and sample[0] is not None else 0.0
+        ci = m.paired_bootstrap(results, metric, lambda r: None, lambda r: r, n=n, cluster=lambda r: r.procurement or r.notice)
+        out[name] = {**ci, "packs": len({r.procurement or r.notice for r in results})}
+    return out
+
+
 def summarise(results: list[LotResult]) -> dict:
     items = [i for r in results for i in r.items]
     hard = [i for i in items if i.hard]
@@ -250,6 +289,10 @@ def summarise(results: list[LotResult]) -> dict:
         "blocker_recall": m.blocker_recall(items),
         "false_blocker_rate": m.false_blocker_rate(items),
         "false_met_rate": m.false_met_rate(items),
+        "false_met_share_all": m.false_met_share(items),
+        "accepted_met_error": m.accepted_met_error(items),
+        "abstention_rate": m.abstention_rate(items),
+        "blocker_flag_recall": m.blocker_flag_recall(items),
         "macro_f1": m.macro_f1(items),
         "macro_f1_hard": m.macro_f1(hard),
         "per_class": m.per_class(items),
@@ -268,7 +311,8 @@ def summarise(results: list[LotResult]) -> dict:
         "missed_change_rate": 1 - aff["recall"] if after else None,
         # Not measured by this harness: they need labels this dataset does not have. None is not zero.
         "condition_accuracy": None,
-        "retrieval_recall_at_5": None,
+        "retrieval_recall_at_5": retrieval_score(results, False),
+        "multi_hop_recall_at_5": retrieval_score(results, True),
         "retrieval_ndcg_at_10": None,
         "citation_entailment": None,
     }
@@ -286,8 +330,11 @@ def _quality(results: list[LotResult]) -> dict:
 def compare(a: list[LotResult], b: list[LotResult], metric, subset=lambda i: True) -> dict:
     ia = {(r.notice, i.req, r.lot, r.profile): i for r in a for i in r.items if subset(i)}
     ib = {(r.notice, i.req, r.lot, r.profile): i for r in b for i in r.items if subset(i)}
-    keys = sorted(set(ia) & set(ib))
-    return m.paired_bootstrap(keys, metric, lambda k: ia[k], lambda k: ib[k], cluster=lambda k: k[0])
+    if set(ia) != set(ib):
+        raise ValueError("paired comparison has unmatched assessment units")
+    keys = sorted(ia)
+    procurement = {r.notice: r.procurement or r.notice for r in a}
+    return m.paired_bootstrap(keys, metric, lambda k: ia[k], lambda k: ib[k], n=10000, cluster=lambda k: procurement[k[0]])
 
 
 def decisions(results: dict[str, list[LotResult]], summary: dict[str, dict]) -> list[str]:
@@ -342,6 +389,10 @@ def report(dataset: Path, summary: dict[str, dict], decision_lines: list[str], n
     lines = [f"# Evaluation: {dataset.name}", "", note, "", "| Metric | " + " | ".join(summary) + " |",
              "|---|" + "---|" * len(summary)]
     lines += [f"| {k} | " + " | ".join(fmt(summary[c][k]) for c in summary) + " |" for k in keys]
+    for arm, values in summary.items():
+        if "confidence_intervals" in values:
+            lines += ["", f"## {arm}: 95% pack-clustered intervals", "", "| Metric | Estimate | Lower | Upper | Packs |", "|---|---:|---:|---:|---:|"]
+            lines += [f"| {metric} | {fmt(ci['diff'])} | {fmt(ci['lo'])} | {fmt(ci['hi'])} | {ci['packs']} |" for metric, ci in values["confidence_intervals"].items()]
     lines += ["", "## Pre-registered decision rules", ""] + [f"- {d}" for d in decision_lines]
     return "\n".join(lines) + "\n"
 
@@ -353,12 +404,24 @@ def main() -> None:
     r.add_argument("dataset", type=Path)
     r.add_argument("--configs", default="B0,B1,B2,B3,B4,B5,B5-full")
     r.add_argument("--live", action="store_true", help="call the model for requests not yet recorded")
+    r.add_argument("--split", choices=("development", "calibration", "test"))
     r.add_argument("--today", type=date.fromisoformat, default=None)
+    for command in ("validate", "freeze-splits"):
+        sub.add_parser(command).add_argument("dataset", type=Path)
     sub.add_parser("regression", help="synthetic amendment suite comparing full, static and dynamic reassessment; no model calls")
     k = sub.add_parser("kappa", help="Cohen's kappa between two annotators' gold files")
     k.add_argument("a", type=Path)
     k.add_argument("b", type=Path)
     a = p.parse_args()
+    if a.cmd == "freeze-splits":
+        print(json.dumps(freeze(a.dataset), indent=2))
+        return
+    if a.cmd == "validate":
+        from tenderfit.eval.dataset import inventory
+        gold = json.loads((a.dataset / "gold.json").read_text())
+        ocids, files = inventory(a.dataset, gold)
+        print(json.dumps({"packs": len(ocids), "procurements": len(set(ocids.values())), "files": len(files), "ready": bool(ocids)}))
+        return
     if a.cmd == "kappa":
         def labels(path):
             g = json.loads(path.read_text())
@@ -372,20 +435,22 @@ def main() -> None:
         from tenderfit.eval.regression import main as regression
         regression()
         return
-    gold = json.loads((a.dataset / "gold.json").read_text())
+    gold, dataset_meta = load(a.dataset, a.split)
     today = a.today or date.fromisoformat(gold.get("today", str(date.today())))
     results, summary = {}, {}
     for name in a.configs.split(","):
         rec = RecordedLLM(Path("eval/recordings") / a.dataset.name / f"{name}.json", live=AnthropicLLM() if a.live else None)
-        results[name] = run_config(a.dataset, BASELINES[name], rec, today)
+        results[name] = run_config(a.dataset, BASELINES[name], rec, today, split=a.split)
         summary[name] = summarise(results[name])
+        summary[name]["confidence_intervals"] = confidence_intervals(results[name])
         print(name, json.dumps(summary[name], default=str))
     out = Path("eval/reports")
     out.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    note = gold.get("note", "")
+    note = gold.get("note", "") + "\n\nRun identity: " + json.dumps(dataset_meta, sort_keys=True)
     (out / f"{a.dataset.name}-{stamp}.md").write_text(report(a.dataset, summary, decisions(results, summary), note))
     meta = run_metadata(a.dataset, gold, a.configs.split(","), a.live, today, settings.llm_model_extract)
+    meta.update(dataset_meta)
     (out / f"{a.dataset.name}-{stamp}.json").write_text(json.dumps(
         {"metadata": meta, "summary": summary, "lots": {k: [asdict(x) for x in v] for k, v in results.items()}}, default=list, indent=1))
     print(f"report: {out / f'{a.dataset.name}-{stamp}.md'}")

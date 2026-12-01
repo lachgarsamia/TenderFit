@@ -2,20 +2,31 @@
 
 Checkpoint: 1 December 2026. User requested implementation of [the supplied specification](RESEARCH_SYSTEM_SPEC.md), with a stop-and-push threshold of 10% remaining account usage.
 
-The initial account reading was 13% remaining in the five-hour window. The next reading was 8%; implementation stopped immediately. No research-system phase has been implemented or evaluated in this checkpoint. No live model calls or benchmark runs were made.
+The user requested an immediate push during validation. No paid model runs are authorised or were made. This is a partial implementation checkpoint; no research phase is declared complete.
 
-## Work preserved
+## Implemented in this checkpoint
 
-The previously completed supplier workspace redesign, opportunity dependency graph, custom TF logo and graph API contract are included in this checkpoint. Their recorded checks: 74 frontend tests, TypeScript/build, Ruff/mypy; 32 targeted backend graph/API/isolation checks, followed by 7 graph/API checks after the final read-only transaction change. The full backend status review earlier found 599 passing and 3 failing tests due to dated seed insurance expiring on 30 November 2026. These failures have not been fixed and the full suite is not claimed green.
+- TenderBench dataset validation, procurement-level partitions, frozen content hashes, explicit split selection, annotation guidelines and preregistration draft.
+- Evidence recall, multi-hop recall, typed-edge PRF and Holm helpers; explicit false-Met denominators and procurement-clustered verdict confidence intervals.
+- Migration 023 and opt-in B6: typed graph extraction in three bounded stages, syntactic source/value checks, supplier scope, historical edge revisions, unchanged-content reuse and two-hop evidence retrieval. Historical evidence is preserved when edges close.
+- Fictional seed evidence uses its authored reference date; real uploads retain current-date validation.
+
+## Validation at immediate push
+
+- 12 pure benchmark/metric tests passed.
+- 35 evaluation/profile/soundness regressions passed.
+- 13 targeted graph/migration tests passed before subsequent historical-evidence and two-hop refinements.
+- Ruff and mypy passed (90 Python modules).
+- Full backend run was still in progress when the user requested the push, with one failure reported so far. Do not claim a green full suite. The newest two-hop test was added after that run started and needs a targeted run.
+- No paid or real-model evaluation, new frontend work, benchmark results or statistical guarantee is claimed.
 
 ## Resume here
 
-1. Check account usage before work; stop feature implementation and push at 10% or less remaining in an applicable account window.
-2. Read the supplied spec and the engineering handoff, architecture and limitations. Preserve current Mode A/Mode B and supplier-isolation boundaries.
-3. Begin Phase 0: extend the dataset schema and harness with procurement-level split validation, split hashes, evidence/KG metrics and pack-clustered reporting. Keep existing dataset compatibility and scripted regression coverage.
-4. Prepare annotation templates and preregistration. Do not manufacture the 40 human-labelled packs, agreement results or held-out benchmark numbers. Existing 24 procurement pilot cases have been exposed and cannot be relabelled as unseen test data.
-5. Fix the date-dependent test fixtures before marking a phase done; run the required checks.
-6. Proceed to opt-in temporal KG, PPR, agent team and calibration in the spec's order, with explicit incomplete status for external data and evaluation dependencies.
+1. Finish the full backend run and inspect its failure; run the latest KG tests, including two-hop retrieval and unchanged-content/incomplete-extraction handling.
+2. Complete Phase 0: human-labelled packs, bespoke profiles, per-field agreement, KG metric integration, nDCG and remaining metric-family intervals. The TenderBench files are deliberately empty drafts; freezing/evaluating empty data is refused.
+3. Complete KG scope: deterministic passage-edge import, merge audit, document/slot disambiguation, removed-passage handling, precise path reuse, timeline and evidence UI. Supersession currently uses an edge pointer. Verification is syntactic, not semantic entailment.
+4. Then proceed with PPR, bounded agent team, calibration and other spec phases. Preserve rules and read-only/supplier boundaries. Do not run paid models without new authorisation.
+5. Monitor account usage and respect the user's stop-and-push threshold at 10% remaining.
 
 ## Differences and questions to resolve before implementation
 

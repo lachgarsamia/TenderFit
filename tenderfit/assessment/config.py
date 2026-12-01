@@ -14,10 +14,12 @@ class PipelineConfig:
     corrective: bool = True  # search again for unresolved references, and abstain when evidence stays insufficient
 
     versionrag: bool = False
+    kg: bool = False
 
 
 # Experiment arms. Each is reachable from a setting; none has been shown to beat another until an experiment says so.
 BASELINES = {
+    "B6": PipelineConfig("B6", corrective=False, kg=True),
     "VersionRAG": PipelineConfig("VersionRAG", versionrag=True),
     "B0": PipelineConfig("B0", rules=False, guard=False, graph=False, corrective=False),
     "B1": PipelineConfig("B1", graph=False, corrective=False),

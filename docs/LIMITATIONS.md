@@ -1,5 +1,9 @@
 # Known limitations
 
+## Research-system progress (December 2026)
+
+TenderBench infrastructure is partially implemented, but the 40 labelled packs, agreement measurements, frozen held-out split and live results do not exist yet. The user has authorised no paid runs. The legacy false-Met metric is conditional on mandatory negative cases; the new `false_met_share_all` and `accepted_met_error` use different, explicit denominators. No calibrated guarantee follows from these helpers. Pointwise bootstrap intervals are not multiple-comparison-adjusted significance tests. Arbitrary per-pack profiles, KG metrics in reports, nDCG gold mapping, per-field kappa and full cost attribution remain unfinished. No research phase is declared complete.
+
 ## Authentication and authorization
 
 Implemented and tested: accounts, sessions, per-supplier membership, supplier taken from the session at every route and job, and direct and indirect isolation tests. **This has not had an independent security review or penetration test, so it should not be described as production-ready.**
@@ -81,3 +85,7 @@ Not implemented:
 - No backups, metrics or alerting are set up. The worker's only monitoring is its logs.
 - Frontend tests cover sign-in, errors, lot navigation and verdict display, with a stubbed server. The browser walkthrough was a one-off script, not in the repository or CI. Tested in a Chromium browser at desktop and 375px widths; not in Safari or Firefox, and not with a screen reader.
 - SSRF, `replay` and the destructive path are covered in `tests/`; the destructive path has only run on throwaway databases.
+
+## Experimental KG limitations
+
+B6 is available explicitly in the evaluation configuration; it is off in the default product. Its verification is syntactic grounding, not entailment. Current entity resolution uses exact normalised keys without merge audit records; document/requirement label ambiguity is not resolved. Existing regex passage edges are not yet copied into KG tables. Supersession is stored as an edge pointer, not a standalone SUPERSEDES relation. Removed passages are not tombstoned, but only evidence attached to the assessed version enters KG retrieval. Changed passage matching uses document label, section and ordinal; renames or reordered sections can break alignment. Duplicate slots need disambiguation. Out-of-order builds require a chronological rebuild. Rules do not read KG values; B6 conservatively recomputes carried verdicts. The timeline UI, PPR, agent team, calibration, and KG comparative evaluation are not implemented. No paid evaluations are authorised.

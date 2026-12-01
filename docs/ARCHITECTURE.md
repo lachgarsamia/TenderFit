@@ -1,5 +1,17 @@
 # Architecture
 
+## Research-system foundation (December 2026)
+
+The evaluation runner now validates local dataset paths, groups partitions by procurement OCID, checks frozen content hashes before database/model work, records split and dataset hashes, and emits pointwise procurement-clustered intervals for verdict metrics (10,000 resamples). Existing datasets remain supported without a manifest. New evidence-recall metrics use filename/page/quote gold; missed extractions count as missed retrieval. Typed-edge PRF and Holm adjustment are pure helpers pending full benchmark integration. See `eval/datasets/tenderbench/README.md` for the incomplete intake and precise metric denominators.
+
+Fictional profile seed evidence is verified as of its authored reference date (14 October 2026). Normal evidence uploads still use the current date. This removes wall-clock drift from seeded regression fixtures without extending an expired policy in real use.
+
+## Experimental temporal knowledge graph
+
+Migration 023 adds scoped nodes, bitemporal edges, per-version source evidence and extraction checkpoints. `kg.extract.prepare` runs bounded node → edge → reference extraction only for explicit B6 assessments. Invalid proposals are retained as unverified and excluded from graph retrieval. Three-stage failures never close an older edge. Unchanged passage content reuses extraction; changed edges retain historical revisions. `kg.temporal.as_of` supports both tender-version and system-time views. Version ordering uses publication date plus release ID. Out-of-order graph builds are refused pending chronological rebuild support.
+
+B6 adds up to two-hop evidence paths to B3, including reverse traversal of DEFINES after USES_TERM. Final retrieval rechecks supplier and version scope. All carried B6 verdicts are recomputed until precise path fingerprints exist. Production defaults remain unchanged. Verification checks source text, endpoint types and explicit values; it does not prove semantic entailment. No numeric rules are populated from this experimental graph.
+
 ## Components
 
 ```mermaid

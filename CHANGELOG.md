@@ -32,3 +32,11 @@ Changes on `release-hardening` compared with `main` at `2b0bce3`. Nothing here h
 - Assessment jobs could be read by any caller.
 - A corrupt evidence upload surfaced as a server error rather than a clear refusal.
 - Changing a fact's value kept the old documents counting as proof. They are now detached, and the screen says so.
+## Research-system foundation (1 December 2026)
+
+- Added procurement-level split validation, frozen dataset hashes, explicit split selection and benchmark intake/preregistration documents.
+- Added evidence recall, multi-hop recall, typed-edge PRF, Holm adjustment and explicitly named false-Met denominators. Verdict report intervals resample procurements 10,000 times.
+- Fixed wall-clock-dependent verification of fictional seed evidence using its authored reference date; real uploads retain current-date validation.
+- Validation: 12 pure benchmark/metric tests and 35 database-backed evaluation/profile/soundness regressions passed. No human labels, paid evaluations or statistical guarantees are claimed.
+
+- Added opt-in B6 temporal KG extraction, typed/value/source checks, scoped historical queries, unchanged-content reuse, and two-hop evidence retrieval. Research UI and comparative evaluation remain pending.

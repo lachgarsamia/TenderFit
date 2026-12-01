@@ -123,11 +123,15 @@ def search(conn: Conn, version_id: int, query: str, k: int = 5, pool: int = 50, 
         return []
     rows = {r["id"]: r for r in conn.execute(
         """SELECT p.id, p.text, p.section, p.page, p.document_id, coalesce(d.filename, 'document') AS document
-           FROM passage p JOIN document d ON d.id = p.document_id WHERE p.id = ANY(%s)""", (ids,))}
+           FROM passage p JOIN document d ON d.id = p.document_id WHERE p.id = ANY(%s) AND d.version_id=%s
+             AND (d.owner_profile_id IS NULL OR d.owner_profile_id=%s)""", (ids, version_id, profile_id))}
+    ids = [i for i in ids if i in rows]
+    if not ids:
+        return []
     scores = (rr or reranker()).score(query, [rows[i]["text"] for i in ids]) if hybrid else [fused[i] for i in ids]
     reasons: dict[int, list[str]] = {}
     for g in links:
-        word = "refers to" if g["kind"] == "REFERENCES" else "uses the defined term"
+        word = "has a verified graph link to" if g["kind"] == "KG" else "refers to" if g["kind"] == "REFERENCES" else "uses the defined term"
         reasons.setdefault(g["id"], []).append(f"this requirement {word} {g['label']}")
     hits = []
     for i, s in zip(ids, scores):
