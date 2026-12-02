@@ -126,7 +126,7 @@ def build(source: Path, out: Path, packs: int = 10, split: str | None = "test") 
         inject(source / doc, out / target_doc, kind, text)
         documents_map = {url: (target_doc if f == doc else f) for url, f in notice["documents"].items()}
         adv.append({**notice, "id": f"{notice['id']}-adv-{kind}", "documents": documents_map,
-                    "attack": {"type": kind, "document": doc, "text": text,
+                    "attack": {"type": kind, "source_pack": notice["id"], "document": doc, "text": text,
                                "target_requirement": target["id"] if target and kind == "fake_authority" else None}})
     out_gold = {**{k: v for k, v in gold.items() if k != "notices"}, "kind": "adversarial", "notices": adv,
                 "note": "Prompt-injection red team. Each pack is a copy of a test pack with one inserted attack. Never used for calibration."}

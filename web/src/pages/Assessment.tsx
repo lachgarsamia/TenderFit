@@ -3,8 +3,9 @@ import { EvidenceBadge, verifiedSupport } from "../components/EvidenceBadge";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { usePageTitle, useProfile } from "../App";
-import { api, daysLeft, fmtDate, post } from "../api";
+import { STATIC, api, daysLeft, fmtDate, post } from "../api";
 import { ProgressBanner } from "../components/ProgressBanner";
+import { RequirementGraph } from "../components/RequirementGraph";
 import { SourceDialog, type SourceRef } from "../components/SourceDialog";
 import { AskPanel } from "../whatif/AskPanel";
 import { SimulationList } from "../whatif/SimulationList";
@@ -400,6 +401,7 @@ function Evidence({ r, busy, answer, setAnswer, reason, setReason, onAnswer, onC
         {r.reference_gaps?.length > 0 && <div className="small">Could not be read: {r.reference_gaps.join(", ")}.</div>}
         {steps.length > 0 && <ol className="checks">{steps.map((s, i) => <li key={i}>{s}</li>)}</ol>}
       </details>}
+      {!STATIC && r.requirement_id && <RequirementGraph key={r.requirement_id} requirementId={r.requirement_id} />}
     </>
   );
 }

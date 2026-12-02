@@ -762,7 +762,9 @@ def _run(conn: Conn, aid: int, lot: dict, ctx: Context, profile_id: int, llm: LL
     config = config or PipelineConfig("B3" if (settings.agent_enabled if agent is None else agent) else "B2",
                                       agent=settings.agent_enabled if agent is None else agent)
     if config.kg:
+        from tenderfit.kg.deterministic import import_version
         from tenderfit.kg.extract import prepare
+        import_version(conn, version_id, profile_id)
         prepare(conn, version_id, profile_id, llm, budget)
     use_agent = config.agent
     calibrated = None

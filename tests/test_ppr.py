@@ -92,3 +92,42 @@ def make_verdict(db, vid, pid):
                       (aid, rid, '[{"passage_id": %d}]' % pid)).fetchone()["id"]
     db.commit()
     return vid_
+
+
+def link_fixture(db, rid, when, owner=None):
+    from tests.test_kg_temporal import hashlib
+    vid, pid, _ = version(db, rid, when, 30)
+    doc = db.execute("SELECT document_id FROM passage WHERE id=%s", (pid,)).fetchone()["document_id"]
+
+    def add(document, ordinal, section, text):
+        return db.execute("INSERT INTO passage (document_id,ordinal,section,page,text,sha256) VALUES (%s,%s,%s,1,%s,%s) RETURNING id",
+                          (document, ordinal, section, text, hashlib.sha256(text.encode()).hexdigest())).fetchone()["id"]
+    source = add(doc, 2, "Delivery", "Deliver to the sites listed in Appendix C.")
+    target = add(doc, 3, "Appendix C", "Appendix C: Leeds and York campuses.")
+    db.execute("INSERT INTO passage_edge (version_id, from_passage_id, to_passage_id, kind, label) VALUES (%s,%s,%s,'REFERENCES','Appendix C')",
+               (vid, source, target))
+    other = db.execute("INSERT INTO business_profile (name) VALUES (%s) RETURNING id", (f"private-{rid}",)).fetchone()["id"]
+    private_doc = db.execute("INSERT INTO document (version_id,origin,access,filename,owner_profile_id) VALUES (%s,'upload','read','mine.pdf',%s) RETURNING id",
+                             (vid, other)).fetchone()["id"]
+    secret = add(private_doc, 1, "Appendix C", "Appendix C: private pricing.")
+    db.execute("INSERT INTO passage_edge (version_id, from_passage_id, to_passage_id, kind, label) VALUES (%s,%s,%s,'REFERENCES','Appendix C')",
+               (vid, source, secret))
+    db.commit()
+    return vid, source, target, secret
+
+
+def test_passage_edges_become_the_deterministic_tier_and_are_followed_forwards_only(db):
+    from tenderfit.kg.deterministic import import_version
+    from tenderfit.kg.temporal import as_of, graph_links
+    vid, source, target, secret = link_fixture(db, "first", "2026-10-01T00:00:00Z")
+    out = import_version(db, vid, None)
+    assert out == {"copied": 1, "skipped": 0}, "the link into another owner's upload is never copied into the public graph"
+    [edge] = as_of(db, vid, None)
+    assert (edge["type"], edge["tier"], edge["status"], edge["quote"]) == ("REFERENCES", "deterministic", "verified", "Appendix C")
+    assert [h["id"] for h in graph_links(db, vid, source, None)] == [target]
+    assert graph_links(db, vid, target, None) == [], "a passage is not linked back to everything that refers to it"
+    assert import_version(db, vid, None) == out  # idempotent
+    v2, s2, t2, _ = link_fixture(db, "second", "2026-10-02T00:00:00Z")
+    import_version(db, v2, None)
+    assert [e["id"] for e in as_of(db, v2, None)] == [edge["id"]], "an unchanged link is extended, not duplicated"
+    assert [h["id"] for h in graph_links(db, v2, s2, None)] == [t2]

@@ -13,17 +13,17 @@ Built on `codex/research-system` without paid model calls. Everything is opt-in 
 | Phase 0 harness: split flag, recall metrics, typed-edge PRF, intervals | Done earlier; `cost_per_lot_usd` and `latency_per_lot_s` added now |
 | Phase 0 data: 40 labelled packs, kappa, frozen splits, baseline runs | **Not code**: needs people and a model budget |
 | 1a KG: extract, verify, temporal, B6, isolation | Done earlier; KG reuse check and seed linking/merge proposals (`kg/resolve.py`) added now |
-| 1a deterministic passage-edge import, timeline/evidence UI | Not done (data endpoint `GET /requirements/{id}/kg` added) |
+| 1a deterministic passage-edge import, timeline/evidence UI | Done: `kg/deterministic.py` (runs with every KG arm); requirement panel in the assessment screen |
 | 1b PPR, B7 | Done (`retrieval/ppr.py`, tests) |
 | 1c corpus graph and market intelligence (stretch) | Not done |
 | 2 agent framework, run tree (migration 024) | Done |
 | 2 orchestrator, verifier, B8 | Done (routing in code; sequential, not queue-parallel) |
-| 2 Profile Builder (migration 025) | Done: backend and API; Profile-screen UI not built |
+| 2 Profile Builder (migration 025) | Done: backend, API and Profile-screen review (accept, edit, reject) |
 | 2 Gap Strategist, `/gap-plan` | Done (pure-Python exact solver instead of OR-Tools) |
 | 2 Clarification Drafter, Market Analyst (optional) | Not done |
 | 3 conformal CRC and LTT, `calibration_run` (migration 026), serving refusal | Done; no λ̂ exists until labelled calibration runs happen |
 | 3 faithfulness benchmark | Metric helper done; the 200 labelled pairs are **not code** |
-| 3 red team | Generator done; the attack-scoring runner and `untrusted()` ablation flag are not done |
+| 3 red team | Done: generator, `eval redteam` scorer and the evaluation-only `untrusted()` ablation; not run live |
 | 7 public benchmarks, report tables with live numbers | **Not code** |
 
 ## Implemented in this checkpoint
@@ -46,7 +46,7 @@ Built on `codex/research-system` without paid model calls. Everything is opt-in 
 
 1. Finish the full backend run and inspect its failure; run the latest KG tests, including two-hop retrieval and unchanged-content/incomplete-extraction handling.
 2. Complete Phase 0: human-labelled packs, bespoke profiles, per-field agreement, KG metric integration, nDCG and remaining metric-family intervals. The TenderBench files are deliberately empty drafts; freezing/evaluating empty data is refused.
-3. Complete KG scope: deterministic passage-edge import, merge audit, document/slot disambiguation, removed-passage handling, precise path reuse, timeline and evidence UI. Supersession currently uses an edge pointer. Verification is syntactic, not semantic entailment.
+3. Complete KG scope: merge audit, document/slot disambiguation, removed-passage handling, precise path reuse. Supersession currently uses an edge pointer. Verification is syntactic, not semantic entailment.
 4. Then proceed with PPR, bounded agent team, calibration and other spec phases. Preserve rules and read-only/supplier boundaries. Do not run paid models without new authorisation.
 5. Monitor account usage and respect the user's stop-and-push threshold at 10% remaining.
 

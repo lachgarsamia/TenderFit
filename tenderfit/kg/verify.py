@@ -40,3 +40,18 @@ def verify(edge: Edge, nodes: dict[str, Node], text: str) -> str | None:
     if edge.type == 'EQUIVALENT_TO' and not re.search(r'equivalent|equivalence', edge.quote, re.I):
         return "equivalence"
     return None
+
+
+def verify_deterministic(edge: Edge, nodes: dict[str, Node], text: str) -> str | None:
+    """Edges copied from the regex passage graph name passages, not values: check endpoints, types and that the
+    reference wording is in the source passage. Their endpoint labels are passage locations, so no label check applies."""
+    source, target = nodes.get(edge.source), nodes.get(edge.target)
+    if source is None or target is None:
+        return "missing_endpoint"
+    allowed_from, allowed_to = ALLOWED[edge.type]
+    if source.type not in allowed_from or target.type not in allowed_to:
+        return "endpoint_types"
+    # The quote is the regex match itself, often short ("Appendix C"), so it must appear exactly, not fuzzily.
+    if not edge.quote or normalise(edge.quote) not in normalise(text):
+        return "quote"
+    return None

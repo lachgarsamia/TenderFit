@@ -10,7 +10,7 @@ from psycopg.types.json import Jsonb
 
 from tenderfit.db import must
 from tenderfit.kg.ontology import Edge, Node
-from tenderfit.kg.verify import verify
+from tenderfit.kg.verify import verify, verify_deterministic
 
 PROMPT_VERSION = "kg-v1"
 
@@ -56,7 +56,7 @@ def publish(conn, version: int, passage: int, slot: str, nodes: list[Node], edge
         AND invalidated_at IS NULL AND valid_to_version IS NULL ORDER BY id""", (p["ocid"], slot, profile)).fetchall()
     proposed = {}
     for e in edges:
-        failed = verify(e, by_id, p["text"])
+        failed = verify(e, by_id, p["text"]) if tier == "llm" else verify_deterministic(e, by_id, p["text"])
         signature = hashlib.sha256(json.dumps([stored[e.source], stored[e.target], e.type, e.quote, tier, failed]).encode()).hexdigest()
         proposed[signature] = (e, failed)
     stamp = datetime.now(timezone.utc)
@@ -112,6 +112,20 @@ def as_of(conn, version: int, profile: int | None, *, known_at: datetime | None 
                         {"v": version, "p": profile, "at": known_at or datetime.now(timezone.utc), "all": include_unverified}).fetchall()
 
 
+def location_label(doc: str, section: str | None, ordinal: int) -> str:
+    """A passage's place in its notice, stable across versions: the label of a deterministic-tier Passage node."""
+    return f"{doc} · {section or 'untitled'} · ¶{ordinal}"
+
+
+DOC_LABEL = "coalesce((SELECT min(r.label) FROM document_ref r WHERE r.document_id = {d}.id), {d}.filename, 'document')"
+
+
+def passage_location(conn, passage: int) -> str | None:
+    row = conn.execute(f"SELECT {DOC_LABEL.format(d='d')} AS doc, p.section, p.ordinal FROM passage p "
+                       "JOIN document d ON d.id = p.document_id WHERE p.id = %s", (passage,)).fetchone()
+    return location_label(row["doc"], row["section"], row["ordinal"]) if row else None
+
+
 def graph_links(conn, version: int, passage: int, profile: int | None, max_hops: int = 2) -> list[dict]:
     edges = as_of(conn, version, profile)
     evidence = conn.execute("""SELECT ev.edge_id,ev.passage_id FROM kg_evidence ev JOIN passage p ON p.id=ev.passage_id
@@ -121,7 +135,10 @@ def graph_links(conn, version: int, passage: int, profile: int | None, max_hops:
     for ev in evidence:
         passages.setdefault(ev["edge_id"], []).append(ev["passage_id"])
     edges = [e for e in edges if e["id"] in passages]
-    frontier = {e["from_node"] for e in edges if passage in passages[e["id"]]}
+    # A deterministic edge is evidenced by both of its passages; it is followed only from its source, never backwards.
+    # Its source node is labelled with the source passage's location, which an extended edge keeps across versions.
+    here = passage_location(conn, passage) if any(e["tier"] != "llm" for e in edges) else None
+    frontier = {e["from_node"] for e in edges if passage in passages[e["id"]] and (e["tier"] == "llm" or e["source"].get("label") == here)}
     seen, hits = set(frontier), {}
     for _ in range(min(max_hops, 2)):
         following = set()
