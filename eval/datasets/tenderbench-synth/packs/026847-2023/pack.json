@@ -1,0 +1,38 @@
+{
+ "id": "026847-2023",
+ "ocid": "ocds-h6vhtk-03fbd1",
+ "title": "HRA M&T Design and Build Contract",
+ "category": "works",
+ "today": "2023-09-11",
+ "deadline": "2023-12-04",
+ "releases": [
+  "releases/026847-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "029665-2023",
+   "release": "releases/029665-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "Time limit for receipt of tenders or requests to participate",
+     "old": "2023-12-04 12:00",
+     "new": "2023-10-30 12:00"
+    }
+   ],
+   "new_deadline": "2023-10-30"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UK"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [],
+ "portal": "https://procontract.due-north.com/Advert/Index?advertId=2127453b-9b50-ee11-8124-005056b64545",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/026847-2023"
+}

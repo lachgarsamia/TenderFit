@@ -13,6 +13,35 @@ TenderBench infrastructure is partially implemented, but the 40 labelled packs, 
 - **Market intelligence.** The corpus is as complete as the imported notices: no 12-month backfill has been run. Award records rely on what releases state; bid counts and supplier size are often missing and are then left out, not estimated. Supplier identity uses the release's id, else its normalised name. Community relevance is word overlap. Summaries and answers are checked for numbers only, not for wording that misreads a row. The Leiden extra (`market`) must be installed for builds.
 - **Public benchmarks** use string-matched title graphs for PPR on MuSiQue, not the LLM-extracted KG, and GraphRAG-Bench is retrieval-only.
 
+## Synthetic-supplier evaluation on real tenders (2 December 2026)
+
+**The tenders are real; the suppliers are synthetic.** These limits apply to `eval/datasets/tenderbench-synth`.
+
+- **Nothing is measured yet.** Requirements need a paid extraction, and documents behind buyer portals need to be downloaded by hand. Only requirements a person has confirmed are scored, and none is confirmed.
+- **Synthetic suppliers test the verdict policy, not the market.** Each requirement is put in one constructed case per supplier, so the cases are cleaner than real supplier files:
+  - one fact per requirement;
+  - no stale wording;
+  - no partial matches.
+
+  Accuracy here is an upper bound on what real suppliers would see.
+- **Controllability.** Each excluded requirement is listed with its reason, and the share excluded is part of the result:
+  - free text;
+  - experience narratives;
+  - several mandatory conditions;
+  - lead times in months;
+  - insurance without a single policy type;
+  - "or equivalent" evidence;
+  - a second requirement on the same fact.
+- **`wrong_policy_type` is Unknown.** The task suggested "Not met or Needs confirmation". The verdict policy gives Unknown, because a policy of another type is not a relevant fact.
+- **Amendments.**
+  - Only corrections that move the deadline alone are scored; corrections that change wording need a person.
+  - The Find a Tender API dates four original notices after their corrections, so those corrections would not become current and are excluded.
+  - That leaves 9 usable corrections in 24 packs.
+- **Assessment dates.** Each pack is assessed on its own date: the dispatch date, or two days before the deadline if that is earlier. Facts are dated relative to it.
+- **Dry-run projection.** It measures extraction request sizes only on the text on disk, which is the notice fields until documents are downloaded. Every downstream figure is an assumption, printed with the projection. The ceiling is bounded by the per-lot cost cap plus one call. The BudgetGuard's own bound, not the projection, is what keeps spend under `EVAL_BUDGET_USD`.
+- **Metamorphic relations cover only the parts without a model:** the rule engine and the guard on a fixed model answer. Whether a live model's verdict is invariant to these changes is not tested.
+- **Gap experiment.** The instances are generated set-cover problems. They show solver optimality, not that cost estimates for real actions are right.
+
 ## Authentication and authorization
 
 Implemented and tested: accounts, sessions, per-supplier membership, supplier taken from the session at every route and job, and direct and indirect isolation tests. **This has not had an independent security review or penetration test, so it should not be described as production-ready.**

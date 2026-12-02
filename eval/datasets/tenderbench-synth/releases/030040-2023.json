@@ -1,0 +1,87 @@
+{
+ "ocid": "ocds-h6vhtk-03fb2f",
+ "id": "030040-2023",
+ "date": "2023-10-11T19:05:07+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "UKRI-3103",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "UKRI-3103 DQW Warm Magnetic Shields (WMS)",
+  "classification": {
+   "scheme": "CPV",
+   "id": "38000000",
+   "description": "Laboratory, optical and precision equipments (excl. glasses)"
+  },
+  "mainProcurementCategory": "goods",
+  "description": "The aim of this document is to specify the requirements for the warm magnetic shield that will be installed within the crab cavities cryomodule. The WMS features 2 mm-thick Mu-Metal sheets with additional and overriding requirements as specified herein. The warm magnetic shield shall be provided according to drawings provided by CERN.",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-10-13T14:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-10-17T14:00:00+01:00"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit for receipt of tenders or requests to participate"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2023-10-13T14:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-10-17T14:00:00+01:00"
+      },
+      "where": {
+       "section": "IV.2.7",
+       "label": "Conditions for opening of tenders"
+      }
+     }
+    ],
+    "description": "The contracting authority considers that this contract may be suitable for economic operators that are small or medium enterprises (SMEs). However, any selection of tenderers will be based solely on the criteria set out for the procurement.\nFor more information about this opportunity, please visit the Delta eSourcing portal at: \n<a href=\"https://ukri.delta-esourcing.com/tenders/UK-UK-Swindon:-Laboratory%2C-optical-and-precision-equipments-%28excl.-glasses%29./2682N2AX69\" target=\"_blank\">https://ukri.delta-esourcing.com/tenders/UK-UK-Swindon:-Laboratory%2C-optical-and-precision-equipments-%28excl.-glasses%29./2682N2AX69</a>\nTo respond to this opportunity, please click here: \n<a href=\"https://ukri.delta-esourcing.com/respond/2682N2AX69\" target=\"_blank\">https://ukri.delta-esourcing.com/respond/2682N2AX69</a>\n GO Reference: GO-20231011-PRO-24160515"
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "UK Research and Innovation",
+   "id": "GB-FTS-34029",
+   "identifier": {
+    "legalName": "UK Research and Innovation"
+   },
+   "address": {
+    "streetAddress": "Polaris House,, North Star Avenue",
+    "locality": "Swindon",
+    "region": "UKK14",
+    "postalCode": "SN2 1FL",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1793442000",
+    "email": "commercial@ukri.org"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.ukri.org"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-34029",
+  "name": "UK Research and Innovation"
+ },
+ "language": "en"
+}

@@ -1,0 +1,74 @@
+{
+ "ocid": "ocds-h6vhtk-03e4c6",
+ "id": "029056-2023",
+ "date": "2023-10-03T09:47:27+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "RM6355",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Safeguarding Support for Covid-19 Inquiry",
+  "classification": {
+   "scheme": "CPV",
+   "id": "85312300",
+   "description": "Guidance and counselling services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "The Cabinet Office intends to put in place contracts for the provision of Emotional Support service for\nuse by the Covid 19 Inquiry.\nThe Inquiry has pledged to be trauma-informed across all of its work. A trauma informed approach\nmeans seeking to reduce the risk of retraumatisation to people who are engaging with the Inquiry.\nEmotional support is one of the key ways of reducing retraumatisation by offering timely, sensitive,\npsychologically informed emotional support to people engaging with the Inquiry\u2019s work. Emotional\nsupport is not counselling or therapy. The focus is on facilitating the person\u2019s engagement with the\nInquiry, creating support plans, facilitating stabilisation, providing psychological containment and\nfacilitating the person\u2019s journey through their engagement process.\nThe contracts shall provide the offer of emotional support for everyone engaging with the Inquiry. The\nfull specification is set out in Contract Schedule 2 (Specification), of the ITT.",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-10-05T15:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-10-11T09:00:00+01:00"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit for receipt of expressions of interest"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Minister for the Cabinet Office (The Covid Inquiry) acting through Crown Commercial Service",
+   "id": "GB-FTS-94038",
+   "identifier": {
+    "legalName": "Minister for the Cabinet Office (The Covid Inquiry) acting through Crown Commercial Service"
+   },
+   "address": {
+    "streetAddress": "9th Fllor, The Capital, Old Hall Street",
+    "locality": "Liverpool",
+    "region": "UK",
+    "postalCode": "L3 9PP",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 3454102222",
+    "email": "supplier@crowncommercial.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.gov.uk/ccs"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-94038",
+  "name": "Minister for the Cabinet Office (The Covid Inquiry) acting through Crown Commercial Service"
+ },
+ "language": "en"
+}

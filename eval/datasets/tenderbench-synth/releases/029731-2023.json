@@ -1,0 +1,227 @@
+{
+ "ocid": "ocds-h6vhtk-040a71",
+ "id": "029731-2023",
+ "date": "2023-10-13T12:10:28+01:00",
+ "tag": [
+  "tender"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "RBC 00001755",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Discharge to Assess  Block Bed Contract",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "85300000",
+   "description": "Social work and related services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "BC requires 4 Discharge to Assess Beds over 17 months with the option to flex an additional 2 beds during the winter months (November to March) under the same contract.",
+  "value": {
+   "amount": 1163000,
+   "currency": "GBP"
+  },
+  "lotDetails": {
+   "maximumLotsBidPerSupplier": Infinity
+  },
+  "lots": [
+   {
+    "id": "1",
+    "title": "Discharge to Assess  Block Bed Contract  within RBC boundary",
+    "description": "RBC requires 4 Discharge to Assess Beds over 17 months with the option to flex an additional 2 beds during the winter months (November to March) under the same contract.Contract evaluation and award will be across two lots - Lot 1 provision within RBC boundary and Lot 2 external to RBC boundary. Primary and preferential focus will be on Lot 1 provision",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Quality assessment",
+       "type": "quality",
+       "description": "50"
+      },
+      {
+       "name": "Cost Assessment",
+       "type": "cost",
+       "description": "50"
+      }
+     ]
+    },
+    "value": {
+     "amount": 1163000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1590
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "2",
+    "title": "Discharge to assess Block Bed Contract outside of RBC boundary",
+    "description": "RBC requires 4 Discharge to Assess Beds over 17 months with the option to flex an additional 2 beds during the winter months (November to March) under the same contract.Contract evaluation and award will be across two lots - Lot 1 provision within RBC boundary and Lot 2 external to RBC boundary. Primary and preferential focus will be on Lot 1 provision, with all other tenders being considered for provision under Lot 2, but only where the bidder can fully demonstrate the person centred and proximity requirements can be sustainably and economically met for the entire contract duration.",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Quality assessment",
+       "type": "quality",
+       "description": "50"
+      },
+      {
+       "name": "Cost Assessment",
+       "type": "cost",
+       "description": "50"
+      }
+     ]
+    },
+    "value": {
+     "amount": 1163000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1590
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "85000000",
+      "description": "Health and social work services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKJ11"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "reading"
+    },
+    "relatedLot": "1"
+   },
+   {
+    "id": "2",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "85000000",
+      "description": "Health and social work services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "United Kingdom"
+    },
+    "relatedLot": "2"
+   }
+  ],
+  "submissionMethod": [
+   "written"
+  ],
+  "documents": [
+   {
+    "documentType": "economicSelectionCriteria",
+    "id": "economic1"
+   },
+   {
+    "documentType": "technicalSelectionCriteria",
+    "id": "technical1"
+   }
+  ],
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "tenderPeriod": {
+   "endDate": "2023-11-08T12:00:00Z"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ]
+  },
+  "awardPeriod": {
+   "startDate": "2023-11-08T12:00:00Z"
+  },
+  "bidOpening": {
+   "date": "2023-11-08T12:00:00Z"
+  },
+  "hasRecurrence": false
+ },
+ "parties": [
+  {
+   "name": "Reading Borough Council",
+   "id": "GB-FTS-94559",
+   "identifier": {
+    "legalName": "Reading Borough Council"
+   },
+   "address": {
+    "streetAddress": "Civic Offices, ",
+    "locality": "Reading",
+    "region": "UK",
+    "postalCode": "RG1 2LU",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "email": "laura.curme@reading.gov.uk",
+    "url": "https://in-tendhost.co.uk/readingbc/aspx/Tenders/Current"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.reading.gov.uk/",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "REGIONAL_AUTHORITY",
+      "description": "Regional or local authority"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "01",
+      "description": "General public services"
+     }
+    ]
+   }
+  },
+  {
+   "name": "High Court of Justice of England and Wales",
+   "id": "GB-FTS-4707",
+   "identifier": {
+    "legalName": "High Court of Justice of England and Wales"
+   },
+   "address": {
+    "streetAddress": "7 Rolls Buildings, Fetter Lane",
+    "locality": "London",
+    "postalCode": "EC4A 1NL",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-94559",
+  "name": "Reading Borough Council"
+ },
+ "language": "en"
+}

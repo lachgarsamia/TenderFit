@@ -1,0 +1,57 @@
+{
+ "id": "026537-2023",
+ "ocid": "ocds-h6vhtk-03e4c6",
+ "title": "Safeguarding Support for Covid-19 Inquiry",
+ "category": "services",
+ "today": "2023-09-07",
+ "deadline": "2023-10-05",
+ "releases": [
+  "releases/026537-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "029056-2023",
+   "release": "releases/029056-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "Time limit for receipt of expressions of interest",
+     "old": "2023-10-05 15:00",
+     "new": "2023-10-11 09:00"
+    }
+   ],
+   "new_deadline": "2023-10-11"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UK"
+  ],
+  "2": [
+   "UK"
+  ],
+  "3": [
+   "UK"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [
+  {
+   "id": "economic1",
+   "type": "economicSelectionCriteria",
+   "url": null,
+   "title": null
+  },
+  {
+   "id": "technical1",
+   "type": "technicalSelectionCriteria",
+   "url": null,
+   "title": null
+  }
+ ],
+ "portal": "https://crowncommercialservice.bravosolution.co.uk",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/026537-2023"
+}

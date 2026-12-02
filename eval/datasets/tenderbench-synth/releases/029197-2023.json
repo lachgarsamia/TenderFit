@@ -1,0 +1,82 @@
+{
+ "ocid": "ocds-h6vhtk-04079b",
+ "id": "029197-2023",
+ "date": "2023-10-04T08:58:59+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "CT1243",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Address Tracing and Mortality Screening \u2013 Member Data Services",
+  "classification": {
+   "scheme": "CPV",
+   "id": "66141000",
+   "description": "Pension fund management services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "The Lothian Pension Fund require a range of Member Data Services to assist the with effective administration of their funds.\nThe two services required are address tracing and mortality screening this allows the Lothian Pension Fund to update member records with the member's correct address and to check the existence of members thus avoiding overpayment of benefits where pensioner members have deceased or alerting the Fund where deferred beneficiaries have died and a benefit may be payable.",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-11-03T14:00:00Z"
+      },
+      "newValue": {
+       "date": "2023-11-06T14:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit"
+      }
+     }
+    ],
+    "description": "To allow sufficient time to review tenders"
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "The City of Edinburgh Council",
+   "id": "GB-FTS-346",
+   "identifier": {
+    "legalName": "The City of Edinburgh Council"
+   },
+   "address": {
+    "streetAddress": "Waverley Court, 4 East Market Street",
+    "locality": "Edinburgh",
+    "region": "UKM75",
+    "postalCode": "EH8 8BG",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1315296432",
+    "email": "Ben.Fulton@edinburgh.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.edinburgh.gov.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00290"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-346",
+  "name": "The City of Edinburgh Council"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000743239"
+  }
+ ],
+ "language": "en"
+}

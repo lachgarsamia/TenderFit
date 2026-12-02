@@ -1,0 +1,87 @@
+{
+ "ocid": "ocds-h6vhtk-03a2ee",
+ "id": "029261-2023",
+ "date": "2023-10-04T14:07:09+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "UKRI-2814",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "UKRI-2814 Optical System Design and Analysis Services",
+  "classification": {
+   "scheme": "CPV",
+   "id": "71320000",
+   "description": "Engineering design services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "The Central Laser Facility (CLF) at the STFC Rutherford Appleton Laboratory is one of the world\u2019s leading laser facilities providing scientists from the UK and Europe with an unparalleled range of state of the art technology. CLF is a partnership between its staff and the large number of members of UK and European universities who use the specialised laser equipment provided to carry out a broad range of experiments in physics, chemistry and biology.\nThe Supplier(s) will predominantly provide engineering resources, to undertake design and development work. For design activities, where appropriate, the Supplier(s) may also be asked to provide risk assessments and method statements supporting their designs through to installation and commissioning. These works, where appropriate, will be undertaken within the Construction Design and Management regulations under which the duty of \"designer\" will be fulfilled by the Supplier(s).",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-10-23T14:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-11-14T14:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.2)",
+       "label": "Time limit for receipt of tenders or requests to participate"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2023-10-23T14:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-11-14T14:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.7)",
+       "label": "Conditions for opening of tenders"
+      }
+     }
+    ],
+    "description": "The contracting authority considers that this contract may be suitable for economic operators that are small or medium enterprises (SMEs). However, any selection of tenderers will be based solely on the criteria set out for the procurement.\nTo view this notice, please click here: \n<a href=\"https://ukri.delta-esourcing.com/delta/viewNotice.html?noticeId=813750394\" target=\"_blank\">https://ukri.delta-esourcing.com/delta/viewNotice.html?noticeId=813750394</a>\n GO Reference: GO-2023104-PRO-24111527"
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "UK Research and Innovation",
+   "id": "GB-FTS-23328",
+   "identifier": {
+    "legalName": "UK Research and Innovation"
+   },
+   "address": {
+    "streetAddress": "Polaris House, North Star Avenue",
+    "locality": "Swindon",
+    "region": "UKK14",
+    "postalCode": "SN2 2FL",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1793442000",
+    "email": "STFCprocurement@ukri.org"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.ukri.org"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-23328",
+  "name": "UK Research and Innovation"
+ },
+ "language": "en"
+}

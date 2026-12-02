@@ -123,9 +123,11 @@ def paired_bootstrap(units: Sequence, metric: Callable[[Sequence], float], a: Ca
             stats.append(d)
     stats.sort()
     if not stats:
-        return {"diff": point, "lo": float("nan"), "hi": float("nan"), "n": 0}
+        return {"diff": point, "lo": float("nan"), "hi": float("nan"), "n": 0, "p": float("nan")}
     lo, hi = stats[int(0.025 * len(stats))], stats[min(len(stats) - 1, int(0.975 * len(stats)))]
-    return {"diff": point, "lo": lo, "hi": hi, "n": len(stats)}
+    # Two-sided bootstrap p-value for "no difference": twice the smaller tail share at zero, for Holm's procedure.
+    p = min(1.0, 2 * min(sum(x <= 0 for x in stats), sum(x >= 0 for x in stats)) / len(stats))
+    return {"diff": point, "lo": lo, "hi": hi, "n": len(stats), "p": p}
 
 
 def false_met_share(items: Sequence[Item]) -> float:

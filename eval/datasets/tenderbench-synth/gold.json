@@ -1,0 +1,15 @@
+{
+ "version": "synth-1",
+ "kind": "real-tenders-synthetic-suppliers",
+ "today": "2023-07-25",
+ "note": "REAL tenders, SYNTHETIC suppliers: expected verdicts are known by construction from the case definitions in tenderfit/eval/synth.py. Only requirements a person confirmed count toward accuracy.",
+ "notices": [],
+ "counts": {
+  "packs": 24,
+  "requirements": 0,
+  "controlled": 0,
+  "not_controllable": 0,
+  "confirmed": 0,
+  "packs_without_requirements": 24
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "id": "027655-2023",
+ "ocid": "ocds-h6vhtk-040204",
+ "title": "Replacement of Aeronautical Ground Lighting (AGL)",
+ "category": "works",
+ "today": "2023-09-19",
+ "deadline": "2023-10-27",
+ "releases": [
+  "releases/027655-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "029049-2023",
+   "release": "releases/029049-2023.json",
+   "unusable": "the API dates the original release after this correction, so the correction would not become the current version",
+   "changes": [
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "Time limit",
+     "old": "2023-10-27 12:00",
+     "new": "2023-11-10 12:00"
+    },
+    {
+     "where": "IV.2.7",
+     "lot": "",
+     "label": "Conditions for opening of tenders",
+     "old": "2023-10-27 12:00",
+     "new": "2023-11-10 12:00"
+    }
+   ],
+   "new_deadline": "2023-11-10"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKM62"
+  ],
+  "2": [
+   "UKM65"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [
+  {
+   "id": "economic1",
+   "type": "economicSelectionCriteria",
+   "url": null,
+   "title": null
+  },
+  {
+   "id": "technical1",
+   "type": "technicalSelectionCriteria",
+   "url": null,
+   "title": null
+  }
+ ],
+ "portal": "http://www.publiccontractsscotland.gov.uk",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/027655-2023"
+}

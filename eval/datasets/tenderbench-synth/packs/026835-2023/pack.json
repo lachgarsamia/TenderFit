@@ -1,0 +1,38 @@
+{
+ "id": "026835-2023",
+ "ocid": "ocds-h6vhtk-03fbc9",
+ "title": "Travel Management Services",
+ "category": "services",
+ "today": "2023-09-11",
+ "deadline": "2023-10-08",
+ "releases": [
+  "releases/026835-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "030137-2023",
+   "release": "releases/030137-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "Time limit for receipt of tenders",
+     "old": "2023-10-08 23:59",
+     "new": "2023-10-15 23:59"
+    }
+   ],
+   "new_deadline": "2023-10-15"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UK"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [],
+ "portal": "https://www.wfd.org/vacancy-supplier/invitation-tender-travel-management-company",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/026835-2023"
+}

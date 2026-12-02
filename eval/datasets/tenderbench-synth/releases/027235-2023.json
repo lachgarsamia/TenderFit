@@ -1,0 +1,366 @@
+{
+ "ocid": "ocds-h6vhtk-03fcc2",
+ "id": "027235-2023",
+ "date": "2023-10-12T12:27:48+01:00",
+ "tag": [
+  "tender"
+ ],
+ "description": "Please see attached documentation.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=744772.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\nA sub-contract clause has been included in this contract. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2363\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nPlease see attached documentation.\n(SC Ref:744772)",
+ "initiationType": "tender",
+ "tender": {
+  "id": "000-GTCF2864",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "The Provision of Building Trades and Drivers Agency Services",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "79600000",
+   "description": "Recruitment services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "Aberdeen City Council is looking for a number of recruitment agencies to source temporary workers for our building trades services and driving requirements.  The resulting Framework Agreement shall be open for use by Aberdeen City Council as well as optional provision to Aberdeenshire Council and the Highland Council as part of the Commercial and Procurement Shared Services.",
+  "value": {
+   "amount": 6000000,
+   "currency": "GBP"
+  },
+  "lotDetails": {
+   "maximumLotsBidPerSupplier": 2
+  },
+  "lots": [
+   {
+    "id": "1",
+    "title": "Building Trades Agency Workers",
+    "description": "Aberdeen City Council is looking to source recruitment agencies who can supply building trades agency workers.\nThe supply of Aberdeen City Council is mandatory.\nSupplying to Aberdeenshire Council and the Highland Council is optional. Additional information: Please see tender documentation.",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Provision of Services",
+       "type": "quality",
+       "description": "50%"
+      },
+      {
+       "name": "Contract Management and Management Information",
+       "type": "quality",
+       "description": "20%"
+      },
+      {
+       "name": "Implementation",
+       "type": "quality",
+       "description": "10%"
+      },
+      {
+       "name": "Community Benefits and Sustainability",
+       "type": "quality",
+       "description": "10%"
+      },
+      {
+       "name": "Environmental Welbeing",
+       "type": "quality",
+       "description": "5%"
+      },
+      {
+       "name": "Fair Work Practices",
+       "type": "quality",
+       "description": "5%"
+      },
+      {
+       "type": "price",
+       "description": "40%"
+      }
+     ]
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "A decision will be made on whether to renew at the end of the contract term."
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "2",
+    "title": "Framework Agreement for the Provision of Building Trades and Drivers Agency Services",
+    "description": "Aberdeen City Council is looking to source recruitment agencies who can supply drivers and driving related roles.\nThe supply of Aberdeen City Council is mandatory.\nSupplying to Aberdeenshire Council and the Highland Council is optional. Additional information: Please see tender documentation.",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Provision of Services",
+       "type": "quality",
+       "description": "50%"
+      },
+      {
+       "name": "Contract Management and Management Information",
+       "type": "quality",
+       "description": "20%"
+      },
+      {
+       "name": "Implementation",
+       "type": "quality",
+       "description": "10%"
+      },
+      {
+       "name": "Community Benefits and Sustainability",
+       "type": "quality",
+       "description": "10%"
+      },
+      {
+       "name": "Environmental Wellbeing",
+       "type": "quality",
+       "description": "5%"
+      },
+      {
+       "name": "Fair Work Practices",
+       "type": "quality",
+       "description": "5%"
+      },
+      {
+       "type": "price",
+       "description": "40%"
+      }
+     ]
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "Decision to be made at the end of the contract term."
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "79600000",
+      "description": "Recruitment services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM5"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Aberdeen"
+    },
+    "relatedLot": "1"
+   },
+   {
+    "id": "2",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "79600000",
+      "description": "Recruitment services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM50"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Aberdeen"
+    },
+    "relatedLot": "2"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission"
+  ],
+  "submissionMethodDetails": "http://publiccontractsscotland.gov.uk",
+  "selectionCriteria": {
+   "criteria": [
+    {
+     "type": "suitability",
+     "description": "See attached documentation.",
+     "appliesTo": [
+      "supplier"
+     ]
+    }
+   ]
+  },
+  "documents": [
+   {
+    "documentType": "economicSelectionCriteria",
+    "id": "economic1"
+   },
+   {
+    "documentType": "technicalSelectionCriteria",
+    "id": "technical1"
+   }
+  ],
+  "contractTerms": {
+   "performanceTerms": "As per tender documentation.",
+   "hasElectronicOrdering": true,
+   "electronicInvoicingPolicy": "allowed",
+   "hasElectronicPayment": true
+  },
+  "otherRequirements": {
+   "requiresStaffNamesAndQualifications": true
+  },
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "techniques": {
+   "hasFrameworkAgreement": true,
+   "frameworkAgreement": {
+    "maximumParticipants": 8
+   }
+  },
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-10-17T12:00:00+01:00"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 120
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-10-17T12:00:00+01:00"
+  },
+  "bidOpening": {
+   "date": "2023-10-17T12:00:00+01:00"
+  },
+  "hasRecurrence": true,
+  "recurrence": {
+   "description": "June 2027"
+  }
+ },
+ "parties": [
+  {
+   "name": "Aberdeen City Council",
+   "id": "GB-FTS-757",
+   "identifier": {
+    "legalName": "Aberdeen City Council"
+   },
+   "address": {
+    "streetAddress": "Woodhill House, Westburn Road",
+    "locality": "Aberdeen",
+    "region": "UKM50",
+    "postalCode": "AB16 5GB",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1467539600",
+    "email": "cpssprocurement@aberdeencity.gov.uk",
+    "url": "http://publiccontractsscotland.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.aberdeencity.gov.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00231",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "REGIONAL_AUTHORITY",
+      "description": "Regional or local authority"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "01",
+      "description": "General public services"
+     }
+    ]
+   }
+  },
+  {
+   "name": "The Highland Council",
+   "id": "GB-FTS-7940",
+   "identifier": {
+    "legalName": "The Highland Council"
+   },
+   "address": {
+    "streetAddress": "Council Headquarters, Glenurquhart Road",
+    "locality": "Inverness",
+    "region": "UKM6",
+    "postalCode": "IV3 5NX",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1463702563",
+    "email": "cpssprocurement@aberdeencity.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.highland.gov.uk/",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00045"
+   }
+  },
+  {
+   "name": "Aberdeenshire Council",
+   "id": "GB-FTS-756",
+   "identifier": {
+    "legalName": "Aberdeenshire Council"
+   },
+   "address": {
+    "streetAddress": "Woodhill House, Westburn Road",
+    "locality": "Aberdeen",
+    "region": "UKM50",
+    "postalCode": "AB16 5GB",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1467539600",
+    "email": "cpssprocurement@aberdeencity.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.aberdeenshire.gov.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00232"
+   }
+  },
+  {
+   "name": "Aberdeen Sheriff Court",
+   "id": "GB-FTS-5546",
+   "identifier": {
+    "legalName": "Aberdeen Sheriff Court"
+   },
+   "address": {
+    "locality": "Aberdeen",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-757",
+  "name": "Aberdeen City Council"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000744772"
+  }
+ ],
+ "language": "en"
+}

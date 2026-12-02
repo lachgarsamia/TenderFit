@@ -1,0 +1,72 @@
+{
+ "ocid": "ocds-h6vhtk-040a71",
+ "id": "030252-2023",
+ "date": "2023-10-13T12:10:28+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "2023/S 000-029731",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Discharge to Assess  Block Bed Contract",
+  "classification": {
+   "scheme": "CPV",
+   "id": "85300000",
+   "description": "Social work and related services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "BC requires 4 Discharge to Assess Beds over 17 months with the option to flex an additional 2 beds during the winter months (November to March) under the same contract.",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-11-08T12:00:00Z"
+      },
+      "newValue": {
+       "date": "2023-10-23T12:00:00+01:00"
+      },
+      "where": {
+       "section": "IV.2.2"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Reading Borough Council",
+   "id": "GB-FTS-94559",
+   "identifier": {
+    "legalName": "Reading Borough Council"
+   },
+   "address": {
+    "streetAddress": "Civic Offices, ",
+    "locality": "Reading",
+    "region": "UK",
+    "postalCode": "RG1 2LU",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "email": "laura.curme@reading.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.reading.gov.uk/"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-94559",
+  "name": "Reading Borough Council"
+ },
+ "language": "en"
+}

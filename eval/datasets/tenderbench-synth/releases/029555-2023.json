@@ -1,0 +1,469 @@
+{
+ "ocid": "ocds-h6vhtk-033cc5",
+ "id": "029555-2023",
+ "date": "2023-10-06T14:44:43+01:00",
+ "tag": [
+  "tender"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "ocds-h6vhtk-033cc5",
+  "legalBasis": {
+   "id": "32014L0025",
+   "scheme": "CELEX"
+  },
+  "title": "Network Rail Eastern Midland Main Line Electrification Partnership Framework",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "45000000",
+   "description": "Construction work"
+  },
+  "mainProcurementCategory": "works",
+  "description": "Network Rail (NR) intends to select suppliers to the Midland Main Line Electrification (MMLE) Partnership Framework for an initial term of 5 years with the option to extend yearly increments up to a further 5 years. \nThe MMLE programme will extend electric operation on the MML through to Nottingham and Sheffield. To help realise early electrification benefits Route Section (between Market Harborough to Wigston South) has been delivered separately from the remaining route sections as a continuation of the existing programme. The scope of this procurement is for the next stage of the electrification between Wigston and Nottingham out to Sheffield. The values for each Lot are estimates only. As such, they are not guaranteed and do not act as a minimum or maximum work value for the programme nor a guarantee as to volume.\nOne key MMLE objective is \u2018delivery on spend per single track kilometre (\u00a3/STK) target\u2019. The recently commissioned London to Corby electrification was delivered at a rate of \u00a33.7m per STK with the application of SPEED principles. The next stage of electrification is targeted to deliver \u00a32.5m per STK. This programme focuses on challenging and driving down the STK rate. Details of all the MMLE objectives can be found in the Strategic Brief.\nThe Framework shall be split into the 4 work disciplines across the following delivery lots: Lot 1 \u2013 Power & Distribution; Lot 2 \u2013 Structures & Civils; Lot 3 \u2013 OLE & Integration; Lot 4 \u2013 Signalling & Telecoms. The values for each Lot are estimates only. As such, they are not guaranteed and do not act as a minimum or maximum work value for the programme nor a guarantee as to volume. There will be 1 Partner plus 2 pre-qualified reserve suppliers appointed to Lots 1, 2, 3 & 4 on the framework. Reserve suppliers have been included to achieve appropriate resilience in delivery and to ensure business contingency. Tenderers may bid for any number of lots, and be awarded on a maximum of 2 different lots. \nThe Partnership Framework includes a performance-based incentive mechanism to drive the STK rate and achieve the other MMLE objectives, including health and safety, decarbonisation and social value. Partners will be incentivised both individually and collectively.\nThere will be an opportunity to comment on the contractual documentation. NR will determine which, if any, changes should result in revisions to the Framework based on the objective merit of the proposed changes. Further detail is set out in the Instructions to Participants. The contractual documentation will not be subject to negotiation. The negotiations will relate to the price element only. Participants will have an opportunity to update their tenders following negotiations. Initial Tenders will be evaluated but feedback will not be shared with participants. Only feedback on Final Tenders will be shared.\nPlease note, that the value ranges of each Lot in the Instructions to Participants are indicative only. Similarly, whilst the Contract Notice states a Framework value cap of \u00a31.2bn, NR currently has internal governance approval for a Framework value of \u00a3950 million (associated with the main elements of the MMLE works as currently envisaged). The higher value included in the Contract Notice is not an absolute cap but is indicative of the potential level to which the original budget could increase if additional works and services to that which is currently envisaged, are required. All values are estimates only, and the final values will depend on the precise works and services required to be delivered, the means of delivery, the way in which projects and project risks materialise, the actual rates of inflation up to completion of the programme, and other factors.",
+  "value": {
+   "amount": 1200000000.0,
+   "currency": "GBP"
+  },
+  "lotDetails": {
+   "maximumLotsBidPerSupplier": 4,
+   "maximumLotsAwardedPerSupplier": 2
+  },
+  "lots": [
+   {
+    "id": "1",
+    "title": "Power & Distribution",
+    "description": "The project includes for wiring the existing route configuration and at the existing line speeds.\nThe works described within this Lot are deemed to include all supporting activities required to deliver the works including but not limited to:\n\u2022\tSite establishment\n\u2022\tDelivery and storage of equipment (access, RRAPs where required)\n\u2022\tEnabling works\n\u2022\tDe-vegetation\n\u2022\tSurveys (intrusive or otherwise)\n\u2022\tRoad closures\n\u2022\tTraffic management\n\u2022\tPassenger Management\n\u2022\tManaging specialist sub-contractors\n\u2022\tSupporting integration of all works through to hand back\n\u2022\tWorking collaboratively with the client team, other interfacing contractors and \n        projects, design consultants engaged by the client, rail industry partners and \n        stakeholders. Additional information: The lot value is for guidance only and is based on the projected spend for the 10 year\nframework duration.",
+    "value": {
+     "amount": 125000000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 3600
+    },
+    "hasRenewal": false,
+    "secondStage": {
+     "minimumCandidates": 5
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": true,
+    "options": {
+     "description": "The initial term of the framework will be 5 years with an option, to extend in yearly increments up to a further 5 years."
+    },
+    "status": "active"
+   },
+   {
+    "id": "2",
+    "title": "Structures & Civils",
+    "description": "The works described within this Lot are deemed to include all supporting activities required to deliver the works including:\n\u2022\tSite establishment\n\u2022\tDelivery and storage of equipment (access, RRAPs where required)\n\u2022\tEnabling works\n\u2022\tDe-vegetation\n\u2022\tSurveys (intrusive or otherwise)\n\u2022\tRoad closures\n\u2022\tTraffic management\n\u2022\tPassenger management\n\u2022\tManaging specialist sub-contractors\n\u2022\tSupporting integration of all works through to hand back\n\u2022\tWorking collaboratively with the Client team, other interfacing Contractors and \n        projects, design consultants engaged by the Client, rail industry partners and \n        stakeholders. Additional information: The lot value is for guidance only and is based on the projected spend for the 10 year\nframework duration.",
+    "value": {
+     "amount": 3400000000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 3600
+    },
+    "hasRenewal": false,
+    "secondStage": {
+     "minimumCandidates": 5
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": true,
+    "options": {
+     "description": "The initial term of the framework will be 5 years with an option, to extend in yearly increments up to a further 5 years."
+    },
+    "status": "active"
+   },
+   {
+    "id": "3",
+    "title": "Overhead Line Equipment (OLE)",
+    "description": "The works described within this Lot are deemed to include all supporting activities required to deliver the works including but not limited to:\n\u2022\tSite establishment\n\u2022\tDelivery and storage of equipment (access, RRAPs where required)\n\u2022\tEnabling works\n\u2022\tDe-vegetation\n\u2022\tSurveys (intrusive or otherwise)\n\u2022\tRoad closures\n\u2022\tTraffic management\n\u2022\tPassenger Management\n\u2022\tManaging specialist sub-contractors\n\u2022\tSupporting integration of all works through to hand back\n\u2022\tWorking collaboratively with the client team, other interfacing Contractors and \n        projects, design consultants engaged by the client, rail industry partners and \n        stakeholders. Additional information: The lot value is for guidance only and is based on the projected spend for the 10-year framework duration with estimated uplifts.",
+    "value": {
+     "amount": 450000000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 3600
+    },
+    "hasRenewal": false,
+    "secondStage": {
+     "minimumCandidates": 5,
+     "maximumCandidates": 5
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": true,
+    "options": {
+     "description": "The initial term of the framework will be 5 years with an option, to extend in yearly increments up to a further 5 years."
+    },
+    "status": "active"
+   },
+   {
+    "id": "4",
+    "title": "Signalling & Telecoms",
+    "description": "The works described within this Lot are deemed to include all supporting activities required to deliver the works including but not limited to:\n\u2022\tSite establishment\n\u2022\tDelivery and storage of equipment (access, RRAPs where required)\n\u2022\tEnabling works\n\u2022\tDe-vegetation\n\u2022\tSurveys (intrusive or otherwise)\n\u2022\tRoad closures\n\u2022\tTraffic management\n\u2022\tPassenger Management\n\u2022\tManaging specialist sub-contractors\n\u2022\tSupporting integration of all works through to hand back\n\u2022\tWorking collaboratively with the client team, other interfacing Contractors and projects, design consultants engaged by the client, rail industry partners and stakeholders. Additional information: The lot value is for guidance only and is based on the projected spend for the 10-year framework duration with estimated uplifts.",
+    "value": {
+     "amount": 100000000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 3600
+    },
+    "hasRenewal": false,
+    "secondStage": {
+     "minimumCandidates": 5,
+     "maximumCandidates": 5
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": true,
+    "options": {
+     "description": "The initial term of the framework will be 5 years with an option, to extend in yearly increments up to a further 5 years."
+    },
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "45100000",
+      "description": "Site preparation work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45200000",
+      "description": "Works for complete or part construction and civil engineering work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45210000",
+      "description": "Building construction work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45213320",
+      "description": "Construction work for buildings relating to railway transport"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45213321",
+      "description": "Railway station construction work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45221112",
+      "description": "Railway bridge construction work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45300000",
+      "description": "Building installation work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "71332000",
+      "description": "Geotechnical engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "relatedLot": "1"
+   },
+   {
+    "id": "2",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "45100000",
+      "description": "Site preparation work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45200000",
+      "description": "Works for complete or part construction and civil engineering work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45210000",
+      "description": "Building construction work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45213320",
+      "description": "Construction work for buildings relating to railway transport"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45213321",
+      "description": "Railway station construction work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45221112",
+      "description": "Railway bridge construction work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45300000",
+      "description": "Building installation work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "71332000",
+      "description": "Geotechnical engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "relatedLot": "2"
+   },
+   {
+    "id": "3",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "45100000",
+      "description": "Site preparation work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45200000",
+      "description": "Works for complete or part construction and civil engineering work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45210000",
+      "description": "Building construction work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45213320",
+      "description": "Construction work for buildings relating to railway transport"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45213321",
+      "description": "Railway station construction work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45221112",
+      "description": "Railway bridge construction work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45300000",
+      "description": "Building installation work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "71332000",
+      "description": "Geotechnical engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "relatedLot": "3"
+   },
+   {
+    "id": "4",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "45100000",
+      "description": "Site preparation work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45200000",
+      "description": "Works for complete or part construction and civil engineering work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45210000",
+      "description": "Building construction work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45213320",
+      "description": "Construction work for buildings relating to railway transport"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45213321",
+      "description": "Railway station construction work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45221112",
+      "description": "Railway bridge construction work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45300000",
+      "description": "Building installation work"
+     },
+     {
+      "scheme": "CPV",
+      "id": "71332000",
+      "description": "Geotechnical engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "relatedLot": "4"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission",
+   "written"
+  ],
+  "submissionMethodDetails": "https://networkrail.bravosolution.co.uk/esop/guest/go/opportunity/detail?opportunityId=57084",
+  "selectionCriteria": {
+   "criteria": [
+    {
+     "type": "suitability",
+     "description": "Holding a PCL (an NR Principle Contractors Licence) is required by successful suppliers to provide works pursuant to the MMLE programme. \nLot 3 OLE Tenderers must hold a PCL from the outset. Applicants that do not hold a PCL must submit an application for one in order to be successful in this procurement. \nFor all other Lots suppliers who do not hold a PCL will be required to apply for one by the award date shown in specified in the Procurement Event Timetable set out in the Instructions to Participants or communicated through BravoNR (if these dates are not the same, the dates communicated through BravoNR shall take precedence).",
+     "appliesTo": [
+      "supplier"
+     ]
+    }
+   ]
+  },
+  "documents": [
+   {
+    "documentType": "economicSelectionCriteria",
+    "id": "economic1"
+   },
+   {
+    "documentType": "technicalSelectionCriteria",
+    "id": "technical1"
+   }
+  ],
+  "contractTerms": {
+   "performanceTerms": "As detailed in the procurement documents."
+  },
+  "otherRequirements": {
+   "requiresStaffNamesAndQualifications": true
+  },
+  "procurementMethod": "selective",
+  "procurementMethodDetails": "Negotiated procedure with prior call for competition",
+  "techniques": {
+   "hasFrameworkAgreement": true,
+   "frameworkAgreement": {
+    "maximumParticipants": 12,
+    "periodRationale": "Extended term is necessary due to: 1) upfront investment 2) Cultural/Organisational\nAlignment 3) Programme Flexibility 4) Working Practices 5) Standardisation 6)Skills\nShortage."
+   }
+  },
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-12-01T12:00:00Z"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 270
+   }
+  },
+  "hasRecurrence": false,
+  "reviewDetails": "NR will observe a standstill period following award of the MMLE Partner Framework. NR shall conduct itself in accordance with the Utilities Contracts Regulations 2016 in respect of any appeals.\nNetwork Rail expressly reserves the right:\n(i) not to award or enter into any contract as a result of the procurement process commenced by the publication of this notice;\n(ii) to make whatever changes it may see fit to the content and structure of the tendering competition;\n(iii) to award one or more public contract(s) in relation to part only of the requirements covered by this notice; and/or\n(iv) to award a contract(s) in stages."
+ },
+ "parties": [
+  {
+   "name": "Network Rail Infrastructure Ltd",
+   "id": "GB-FTS-77771",
+   "identifier": {
+    "legalName": "Network Rail Infrastructure Ltd"
+   },
+   "address": {
+    "streetAddress": "Waterloo General Office",
+    "locality": "London",
+    "region": "UK",
+    "postalCode": "SE1 8SW",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Megan Stirrup",
+    "telephone": "+44 1908781000",
+    "email": "megan.stirrup@networkrail.co.uk",
+    "url": "https://networkrail.bravosolution.co.uk/esop/guest/go/opportunity/detail?opportunityId=57084"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.networkrail.co.uk/",
+    "classifications": [
+     {
+      "scheme": "TED_CE_ACTIVITY",
+      "id": "RAILWAY_SERVICES",
+      "description": "Railway services"
+     }
+    ]
+   }
+  },
+  {
+   "name": "High Court of England and Wales Royal Courts of Justice",
+   "id": "GB-FTS-80887",
+   "identifier": {
+    "legalName": "High Court of England and Wales Royal Courts of Justice"
+   },
+   "address": {
+    "streetAddress": "Strand",
+    "locality": "London",
+    "postalCode": "WC1A 2LL",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody",
+    "mediationBody"
+   ]
+  },
+  {
+   "name": "Cabinet Office",
+   "id": "GB-FTS-137",
+   "identifier": {
+    "legalName": "Cabinet Office"
+   },
+   "address": {
+    "streetAddress": "70 Whitehall",
+    "locality": "London",
+    "postalCode": "SW1A 2AS",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewContactPoint"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-77771",
+  "name": "Network Rail Infrastructure Ltd"
+ },
+ "language": "en"
+}

@@ -1,0 +1,60 @@
+{
+ "id": "031065-2023",
+ "ocid": "ocds-h6vhtk-040dcc",
+ "title": "Small Works Build Higher Framework",
+ "category": "works",
+ "today": "2023-10-20",
+ "deadline": "2023-11-20",
+ "releases": [
+  "releases/031065-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "031188-2023",
+   "release": "releases/031188-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "SQ Questionnaire",
+     "lot": "ALL Lots",
+     "label": "SQ Questionnaire",
+     "old": "Question 1: a) Employer's (Compulsory) Liability Insurance - \u00a310,000,000 (10 milliion pounds)Question 2: b) Public Liability Insurance - \u00a310,000,000 (10 million pounds)Question 3: c) Professional Indemnity Insurance - \u00a310,000,000 (10 million pounds)Question 81: 7.1 Insurance. Please confirm whether you already have, or can commit to obtain, prior to the commencement of the contract, the levels of insurance cover indicated below: Employer's (Compulsory) Liability Insurance = \u00a310,000,000.00Question 82: Please self-certify whether you already have, or commit to obtain, prior to the commencement of the contract, the levels of insurance cover indicated below: Public Liability Insurance = \u00a310,000,000.00Question 83: Please certifiy whether you already have , or can commit to obtain, prior ot the commencement of the contract the levels of insurance cover indicated below: Professional Indemnity Insurance = \u00a310,000,000.00Question 84: Please self-certifiy whether you already have, or can commit to obtain, prior to the commencement of the contract the levels of insurance cover indicated below: Product Liability Insurance = \u00a310,000,000.00",
+     "new": "Question 1: a) Employer's (Compulsory) Liability Insurance - \u00a35,000,000 (5 milliion pounds)Question 2: b) Public Liability Insurance - \u00a35,000,000 (5 million pounds)Question 3: c) Professional Indemnity Insurance - \u00a35,000,000 (5 million pounds)Question 81: 7.1 Insurance. Please confirm whether you already have, or can commit to obtain, prior to the commencement of the contract, the levels of insurance cover indicated below: Employer's (Compulsory) Liability Insurance = \u00a35,000,000.00Question 82: Please self-certify whether you already have, or commit to obtain, prior to the commencement of the contract, the levels of insurance cover indicated below: Public Liability Insurance = \u00a35,000,000.00Question 83: Please certifiy whether you already have , or can commit to obtain, prior ot the commencement of the contract the levels of insurance cover indicated below: Professional Indemnity Insurance = \u00a35,000,000.00Question 84: Please self-certifiy whether you already have, or can commit to obtain, prior to the commencement of the contract the levels of insurance cover indicated below: Product Liability Insurance = \u00a35,000,000.00"
+    }
+   ],
+   "new_deadline": null
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKG31"
+  ],
+  "2": [
+   "UKG31"
+  ],
+  "3": [
+   "UKG31"
+  ],
+  "4": [
+   "UKG31"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [
+  {
+   "id": "economic1",
+   "type": "economicSelectionCriteria",
+   "url": null,
+   "title": null
+  },
+  {
+   "id": "technical1",
+   "type": "technicalSelectionCriteria",
+   "url": null,
+   "title": null
+  }
+ ],
+ "portal": "https://in-tendhost.co.uk/universityofbirmingham/aspx/Home",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/031065-2023"
+}

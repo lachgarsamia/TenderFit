@@ -1,0 +1,58 @@
+{
+ "id": "028282-2023",
+ "ocid": "ocds-h6vhtk-04039f",
+ "title": "Ceredigion Tree Works Framework 2023",
+ "category": "services",
+ "today": "2023-09-26",
+ "deadline": "2023-10-26",
+ "releases": [
+  "releases/028282-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "030358-2023",
+   "release": "releases/030358-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "Time limit",
+     "old": "2023-10-26 12:00",
+     "new": "2023-11-09 12:00"
+    },
+    {
+     "where": "IV.2.7",
+     "lot": "",
+     "label": "Conditions for opening of tenders",
+     "old": "2023-10-26 12:00",
+     "new": "2023-11-09 12:00"
+    }
+   ],
+   "new_deadline": "2023-11-09"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKL1"
+  ],
+  "2": [
+   "UKL1"
+  ],
+  "3": [
+   "UKL1"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [
+  {
+   "id": "technical1",
+   "type": "technicalSelectionCriteria",
+   "url": null,
+   "title": null
+  }
+ ],
+ "portal": "https://etenderwales.bravosolution.co.uk/",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/028282-2023"
+}

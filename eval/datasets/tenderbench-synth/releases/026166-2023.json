@@ -1,0 +1,195 @@
+{
+ "ocid": "ocds-h6vhtk-03fa08",
+ "id": "026166-2023",
+ "date": "2023-09-05T11:05:21+01:00",
+ "tag": [
+  "tender"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "ocds-h6vhtk-03fa08",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "705616451 - Provision and Fixing of Military Pattern Memorials for Armed Forces Personnel",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "44921300",
+   "description": "Limestone"
+  },
+  "mainProcurementCategory": "goods",
+  "description": "The authority has a requirement, under a call-off contract, for the provision of Service Pattern Memorials made from Portland stone (in best quality Basebed Portland stone), Karin Granite and Nebresina Limestone for deceased armed forces personnel. There may be circumstances where other materials and/or memorial dimensions maybe required. The requirement also includes the arrangement of dispatch and fixing of all memorials (both within and outside UK).",
+  "value": {
+   "amount": 600000.0,
+   "currency": "GBP"
+  },
+  "lots": [
+   {
+    "id": "1",
+    "description": "The approximate annual requirement is for 60 Portland headstones, 15 Karin Granite headstones and up to 25 Nabresina Limestone Urn Plot Markers per year although this could increase or decrease. The estimated total value excluding VAT is in between \u00a31 GBP and \u00a3600,00 GBP. Full details of the requirement (including specifications for memorial sizes, shapes, carving of letters, service crests, regimental badges and religious emblems) can be found in the Statement of Requirement which is contained in the DEFFORM 47 - Invitation to Tender (ITT) document which is available in the Attachments Area on the Defence Sourcing Portal (see www.contracts.mod.uk) using project code 705616451. The contract duration is 24 months with the option for the authority, at its discretion, to extend the duration of the contract in monthly or annual increments up to a total of 48 months. It is a mandatory requirement that contractors are members of the National Association of Memorial Masons (NAMM) or an equivalent association and are registered on a nationally recognised fixing register such as the register of qualified memorial fixers (RQMF) or the British Register of Accredited Memorial Masons (BRAMM). No business what so ever is guaranteed under any resulting framework agreement or contract, indeed there is no guarantee that any framework or contract will be put in place in relation to this notice. No compensation etc. will be paid if a tender or resulting framework agreement is withdrawn for any reason. Bidders should take apart in this process only on the basis that they fully understand and accept this position. Suppliers interested in this requirement should register on the Defence Sourcing Portal (DSP) at https://contracts.mod.uk/web/login.html, where they will be able to access the tender documents using Project code 705616451, complete all questions and submit their tender documents via the DSP in accordance with the instructions in the DEFFORM 47 \u2013 ITT document by 10.00 a.m. on 10 Oct 2023. Any tender Clarification Questions should also be submitted through the DSP using the messaging facility. Additional information: All documents associated with this procurement can be accessed FOC from the Defence Sourcing Portal (DSP) https://contracts.mod.uk/web/login.html using project number 705616451.",
+    "contractPeriod": {
+     "durationInDays": 720
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "There is an enduring requirement"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": true,
+    "options": {
+     "description": "The contract is for a duration of 24 months with the options (at the Authority's discretion) to extend the contract by up to an additional 24 months to 48 months (2+1+1)."
+    },
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "44912100",
+      "description": "Granite"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "relatedLot": "1"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission",
+   "written"
+  ],
+  "submissionMethodDetails": "https://contracts.mod.uk/esop/guest/go/opportunity/detail?opportunityId=56804",
+  "selectionCriteria": {
+   "criteria": [
+    {
+     "type": "suitability",
+     "description": "Suppliers must be a member of the National Association of Memorial Masons (NAMM) or an equivalent trade association and must be registered on a nationally recognised fixing register such as the Register of Qualified Memorial Fixers (RQMF) or the British Register of Accredited Memorial Masons (BRAMM).",
+     "appliesTo": [
+      "supplier"
+     ]
+    }
+   ]
+  },
+  "documents": [
+   {
+    "documentType": "economicSelectionCriteria",
+    "id": "economic1"
+   },
+   {
+    "documentType": "technicalSelectionCriteria",
+    "id": "technical1"
+   }
+  ],
+  "contractTerms": {
+   "performanceTerms": "As detailed in the ITT documents",
+   "hasElectronicOrdering": true,
+   "electronicInvoicingPolicy": "allowed",
+   "hasElectronicPayment": true
+  },
+  "otherRequirements": {
+   "requiresStaffNamesAndQualifications": true
+  },
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "techniques": {
+   "hasFrameworkAgreement": true,
+   "frameworkAgreement": {
+    "maximumParticipants": 1
+   }
+  },
+  "tenderPeriod": {
+   "endDate": "2023-10-10T10:00:00+01:00"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 90
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-10-10T10:00:00+01:00"
+  },
+  "bidOpening": {
+   "date": "2023-10-10T10:00:00+01:00"
+  },
+  "hasRecurrence": true,
+  "recurrence": {
+   "description": "24 or 48 months"
+  }
+ },
+ "parties": [
+  {
+   "name": "Ministry of Defence",
+   "id": "GB-FTS-91836",
+   "identifier": {
+    "legalName": "Ministry of Defence"
+   },
+   "address": {
+    "locality": "Gloucester",
+    "region": "UK",
+    "postalCode": "GL3 1HW",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Elisabeth Harding",
+    "email": "Elizabeth.Harding784@mod.gov.uk",
+    "url": "https://contracts.mod.uk/esop/guest/go/opportunity/detail?opportunityId=56804"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://contracts.mod.uk/esop/guest/go/opportunity/detail?opportunityId=56804",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "MINISTRY",
+      "description": "Ministry or any other national or federal authority, including their regional or local subdivisions"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "02",
+      "description": "Defence"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Elisabeth Harding",
+   "id": "GB-FTS-91837",
+   "identifier": {
+    "legalName": "Elisabeth Harding"
+   },
+   "address": {
+    "streetAddress": "Innsworth House | Imjin Barracks | Gloucester | GL3 1HW",
+    "locality": "Gloucester",
+    "postalCode": "GL3 1HW",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 3001584582",
+    "email": "Elizabeth.Harding784@mod.gov.uk"
+   },
+   "roles": [
+    "reviewBody"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-91836",
+  "name": "Ministry of Defence"
+ },
+ "language": "en"
+}

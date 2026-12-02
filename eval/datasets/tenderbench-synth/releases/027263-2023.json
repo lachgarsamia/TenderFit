@@ -1,0 +1,508 @@
+{
+ "ocid": "ocds-h6vhtk-03a2ee",
+ "id": "027263-2023",
+ "date": "2023-10-04T14:07:10+01:00",
+ "tag": [
+  "tender"
+ ],
+ "description": "The contracting authority considers that this contract may be suitable for economic operators that are small or medium enterprises (SMEs). However, any selection of tenderers will be based solely on the criteria set out for the procurement.\nTo view this notice, please click here: \n<a href=\"https://ukri.delta-esourcing.com/delta/viewNotice.html?noticeId=803057570\" target=\"_blank\">https://ukri.delta-esourcing.com/delta/viewNotice.html?noticeId=803057570</a>\n GO Reference: GO-2023914-PRO-23879665",
+ "initiationType": "tender",
+ "tender": {
+  "id": "UKRI-2814",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "UKRI-2814 Optical System Design and Analysis Services",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "71320000",
+   "description": "Engineering design services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "The Central Laser Facility (CLF) at the STFC Rutherford Appleton Laboratory is one of the world\u2019s leading laser facilities providing scientists from the UK and Europe with an unparalleled range of state of the art technology. CLF is a partnership between its staff and the large number of members of UK and European universities who use the specialised laser equipment provided to carry out a broad range of experiments in physics, chemistry and biology.\nThe Supplier(s) will predominantly provide engineering resources, to undertake design and development work. For design activities, where appropriate, the Supplier(s) may also be asked to provide risk assessments and method statements supporting their designs through to installation and commissioning. These works, where appropriate, will be undertaken within the Construction Design and Management regulations under which the duty of \"designer\" will be fulfilled by the Supplier(s).",
+  "value": {
+   "amount": 4000000,
+   "currency": "GBP"
+  },
+  "lotDetails": {
+   "maximumLotsBidPerSupplier": Infinity
+  },
+  "lots": [
+   {
+    "id": "1",
+    "title": "Lot 1 - Electrical Building Services",
+    "description": "A Maximum of one supplier will be awarded a place on this Lot within this framework. The maximum value for the requirement, across all Lots is: \u00a34,000,000.00 GBP excl VAT across the potential 4 year duration. Please note that there is no guaranteed spend or volume of orders against each Lot. Each Contract will be on a call-off basis. When the UKRI have a requirement to place a call-off order under a specific Lot, they shall request a quote from the awarded Supplier of the relevant Lot. UKRI shall review the quote and may place an individual order, however, UKRI reserve the right not to proceed to order at their discretion.\nLot 1 - Electrical building services\nActivities required;\nBuilding services electrical single and 3 phase low voltage distribution.\nCable routing and support\nCat 6 cabling and network design\nCompliance and Understanding of BS 7671\nKey Software - AutoCAD Electrical, EPLAN, Vault\nDeliverables:\n2D Autocad drawings (in native format so compatible with Vault database).\nCable routing, type and termination to electrical panels\nCable Identification (ID),\nBill of Materials (BOM) for Cable support and containment\nPlease see the tender documentation for the full requirement. To access the documents and Bid for this specific Lot please visit; https://ukri.delta-esourcing.com/respond/8P4V6ZR748\nPlease note that there are separate links in order to bid for the different Lots on this framework. Bidders can bid for as many Lots as they wish.",
+    "value": {
+     "amount": 4000000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "2",
+    "title": "Lot 2 Electrical Interlocks - Laser Systems",
+    "description": "A Maximum of one supplier will be awarded a place on this Lot within this framework. The maximum value for the requirement, across all Lots is: \u00a34,000,000.00 GBP excl VAT across the potential 4 year duration. Please note that there is no guaranteed spend or volume of orders against each Lot. Each Contract will be on a call-off basis. When the UKRI have a requirement to place a call-off order under a specific Lot, they shall request a quote from the awarded Supplier of the relevant Lot. UKRI shall review the quote and may place an individual order, however, UKRI reserve the right not to proceed to order at their discretion.\nLot 2 - Electrical Interlocks - Laser Systems\nActivities required:\nInterlock systems to BS EN 61508 and BS EN 61511\nPilz Safety PLC Systems\nCompliance and Understanding of BS 7671\nKey Software - Pilz Software PAS4000, PASvisu\nDeliverables:\n2D Autocad drawings (in native format so compatible with Vault database).\nSafety Assessments including but not limited to Safety Integrity Level (SIL) rating\nSoftware (in native format)\nPlease see the tender documentation for the full requirement. To access the documents and Bid for this specific Lot please visit; https://ukri.delta-esourcing.com/respond/54ZBEPB55E\nPlease note that there are separate links in order to bid for the different Lots on this framework. Bidders can bid for as many Lots as they wish.",
+    "value": {
+     "amount": 4000000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "3",
+    "title": "Lot 3 Electrical Service - High Voltage Systems",
+    "description": "A Maximum of one supplier will be awarded a place on this Lot within this framework. The maximum value for the requirement, across all Lots is: \u00a34,000,000.00 GBP excl VAT across the potential 4 year duration. Please note that there is no guaranteed spend or volume of orders against each Lot. Each Contract will be on a call-off basis. When the UKRI have a requirement to place a call-off order under a specific Lot, they shall request a quote from the awarded Supplier of the relevant Lot. UKRI shall review the quote and may place an individual order, however, UKRI reserve the right not to proceed to order at their discretion.\nLot 3 - Electrical Service - High Voltage Systems\nActivities Required:\nHigh voltage DC pulsed power supply systems (capacitor based) up to 22kV\nElectromagnet power supplies\nCompliance and Understanding of BS 7671\nKey Software\nAutoCAD Electrical, EPLAN, Vault\nDeliverables:\n2D Autocad drawings (in native format so compatible with Vault database).\nSafety Assessments and Design Mitigations\nRequirements and Specification Documentation\nPlease see the tender documentation for the full requirement. To access the documents and Bid for this specific Lot please visit; https://ukri.delta-esourcing.com/respond/8SR2RDTX68\nPlease note that there are separate links in order to bid for the different Lots on this framework. Bidders can bid for as many Lots as they wish.",
+    "value": {
+     "amount": 4000000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "4",
+    "title": "Lot 4 Electrical Service - PLC",
+    "description": "A Maximum of one supplier will be awarded a place on this Lot within this framework. The maximum value for the requirement, across all Lots is: \u00a34,000,000.00 GBP excl VAT across the potential 4 year duration. Please note that there is no guaranteed spend or volume of orders against each Lot. Each Contract will be on a call-off basis. When the UKRI have a requirement to place a call-off order under a specific Lot, they shall request a quote from the awarded Supplier of the relevant Lot. UKRI shall review the quote and may place an individual order, however, UKRI reserve the right not to proceed to order at their discretion.\nLot 4 - Electrical Service - PLC\nActivities required:\nSCADA\nPLCs, Specifically Siemens S7 series\nKey Software\nAutosave, TIA Portal, Vault\nDeliverables:\n2D Autocad drawings (in native format so compatible with Vault database).\nPLC code to IEC 61131-3\nPlease see the tender documentation for the full requirement. To access the documents and Bid for this specific Lot please visit; https://ukri.delta-esourcing.com/respond/XV7W3ST2FR\nPlease note that there are separate links in order to bid for the different Lots on this framework. Bidders can bid for as many Lots as they wish.",
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "5",
+    "title": "Lot 5 Analysis",
+    "description": "A Maximum of one supplier will be awarded a place on this Lot within this framework. The maximum value for the requirement, across all Lots is: \u00a34,000,000.00 GBP excl VAT across the potential 4 year duration. Please note that there is no guaranteed spend or volume of orders against each Lot. Each Contract will be on a call-off basis. When the UKRI have a requirement to place a call-off order under a specific Lot, they shall request a quote from the awarded Supplier of the relevant Lot. UKRI shall review the quote and may place an individual order, however, UKRI reserve the right not to proceed to order at their discretion.\nLot 5 - Analysis\nActivities required\nComputational Fluid Dynamics Modelling\nFinite Element Analysis - Heat Transfer Modelling\nDynamic Modal Analysis\nFinite Element Analysis - Static Structural\nDesign by Analysis in accordance with Pressure Equipment Directive PED (and BS:EN13345)\nGeneral Finite Element Analysis\nDesign of passive and active cooling systems\nDesign of LN2 cryostat cooling systems\nKey Software\nAnsys\nDeliverables:\nDesign and Analysis Reports and Presentations\nAnsys models (including all boundary condition, mesh and result data)\nSupporting Empirical calculations\nDesign recommendations (provided to CLF for modelling and detail design)\nProcess & Instrumentation Diagrams\n3D CAD models in step format\n2D General Assembly and manufacturing drawings\nPlease see the tender documentation for the full requirement. To access the documents and Bid for this specific Lot please visit; https://ukri.delta-esourcing.com/respond/347NU69464\nPlease note that there are separate links in order to bid for the different Lots on this framework. Bidders can bid for as many Lots as they wish.",
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "6",
+    "title": "Lot 6 Mechanical Building Services - Water",
+    "description": "A Maximum of one supplier will be awarded a place on this Lot within this framework. The maximum value for the requirement, across all Lots is: \u00a34,000,000.00 GBP excl VAT across the potential 4 year duration. Please note that there is no guaranteed spend or volume of orders against each Lot. Each Contract will be on a call-off basis. When the UKRI have a requirement to place a call-off order under a specific Lot, they shall request a quote from the awarded Supplier of the relevant Lot. UKRI shall review the quote and may place an individual order, however, UKRI reserve the right not to proceed to order at their discretion.\nLot 6 - Mechanical Building Services - Water\nActivities required:\nBuilding services engineering for water systems\nChilled water systems, primary and secondary\nKey Software\nPreferably Solid Edge linked to Teamcentre\nDeliverables:\n3D CAD models preferably in native Solid Edge format (to be compatible with assemblies and Teamcentre database). A concession may be made for this Lot to software more commonly used in industry (e.g. Revit) as long as data can be transferred in solid body form to step file to be added to the Solid Edge models.\nInstallation Drawings\nInstallation Instructions, including Risk Assessments and Method Statements (RAMS)\nIntegration with existing building water service management system\nFlow and thermal calculations\nSafety Assessments\nPlease see the tender documentation for the full requirement. To access the documents and Bid for this specific Lot please visit; https://ukri.delta-esourcing.com/respond/8336H6T9U2\nPlease note that there are separate links in order to bid for the different Lots on this framework. Bidders can bid for as many Lots as they wish.",
+    "value": {
+     "amount": 4000000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "7",
+    "title": "Lot 7 Mechanical Building Services - Gas",
+    "description": "A Maximum of one supplier will be awarded a place on this Lot within this framework. The maximum value for the requirement, across all Lots is: \u00a34,000,000.00 GBP excl VAT across the potential 4 year duration. Please note that there is no guaranteed spend or volume of orders against each Lot. Each Contract will be on a call-off basis. When the UKRI have a requirement to place a call-off order under a specific Lot, they shall request a quote from the awarded Supplier of the relevant Lot. UKRI shall review the quote and may place an individual order, however, UKRI reserve the right not to proceed to order at their discretion.\nLot 7 - Mechanical Building Services - Gas\nActivities required:\nCompressed air systems\nHigh pressure gas delivery systems to 350bar(g)\nCompressed nitrogen gas systems\nExhaust Systems\nCompressed oxygen delivery systems\nKey Software\nPreferably Solid Edge linked to Teamcentre\nDeliverables:\n3D CAD models preferably in native Solid Edge format (to be compatible with assemblies and Teamcentre database). A concession may be made for this Lot to software more commonly used in industry (e.g. Revit) as long as data can be transferred in solid body form to step file to be added to the Solid Edge models.\nInstallation Drawings\nInstallation and Commissioning Instructions, including Risk Assessments and Method Statements (RAMS)\nPressure and Flow Calculations\nSafety Assessments and compliance with Pressure System Safety Regulations (PSSR).\nPlease see the tender documentation for the full requirement. To access the documents and Bid for this specific Lot please visit; https://ukri.delta-esourcing.com/respond/8TS2E327GE\nPlease note that there are separate links in order to bid for the different Lots on this framework. Bidders can bid for as many Lots as they wish.",
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "8",
+    "title": "Lot 8 Mechanical Building Services - Vacuum",
+    "description": "A Maximum of one supplier will be awarded a place on this Lot within this framework. The maximum value for the requirement, across all Lots is: \u00a34,000,000.00 GBP excl VAT across the potential 4 year duration. Please note that there is no guaranteed spend or volume of orders against each Lot. Each Contract will be on a call-off basis. When the UKRI have a requirement to place a call-off order under a specific Lot, they shall request a quote from the awarded Supplier of the relevant Lot. UKRI shall review the quote and may place an individual order, however, UKRI reserve the right not to proceed to order at their discretion.\nLot 8 - Mechanical Building Services - Vacuum\nActivities required:\nRoughing vacuum systems (comprising of CF seals)\nHigh vacuum pipework systems (turbo, backing systems and pipework)\nKey Software\nPreferably Solid Edge linked to Teamcentre\nDeliverables:\n3D CAD models in native Solid Edge format (to be compatible with assemblies and Teamcentre database)\nManufacturing Drawings in native Solid Edge format (to be compatible with assemblies and Teamcentre database)\nFabrication Drawings in native Solid Edge format (to be compatible with assemblies and Teamcentre database)\nManufacturing specifications (to CLF template)\nPlease see the tender documentation for the full requirement. To access the documents and Bid for this specific Lot please visit; https://ukri.delta-esourcing.com/respond/JAPQ962377\nPlease note that there are separate links in order to bid for the different Lots on this framework. Bidders can bid for as many Lots as they wish.",
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "9",
+    "title": "Lot 9 Ballistic Shield and Chambers",
+    "description": "A Maximum of one supplier will be awarded a place on this Lot within this framework. The maximum value for the requirement, across all Lots is: \u00a34,000,000.00 GBP excl VAT across the potential 4 year duration. Please note that there is no guaranteed spend or volume of orders against each Lot. Each Contract will be on a call-off basis. When the UKRI have a requirement to place a call-off order under a specific Lot, they shall request a quote from the awarded Supplier of the relevant Lot. UKRI shall review the quote and may place an individual order, however, UKRI reserve the right not to proceed to order at their discretion.\nLot 9 - Ballistic shield and chambers\nActivities required:\nAnalysis to determine stored energy in pressure systems and potential energy of fragments/windows in pressure boundary\nAnalysis to determine minimum shield thickness\nAnalysis to determine potential acoustic hazard presented by release of stored energy\nKey Software\nAnsys, empirical calculation, other\nDeliverables:\nDesign and Analysis Reports and Presentations\nAnsys models (including all boundary conditions, mesh and result data)\nDesign recommendations (provided to CLF for modelling and detail design)\nPlease see the tender documentation for the full requirement. To access the documents and Bid for this specific Lot please visit; https://ukri.delta-esourcing.com/respond/456J47CN6C\nPlease note that there are separate links in order to bid for the different Lots on this framework. Bidders can bid for as many Lots as they wish.",
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "10",
+    "title": "Lot 10 Data Acquisition Systems",
+    "description": "A Maximum of one supplier will be awarded a place on this Lot within this framework. The maximum value for the requirement, across all Lots is: \u00a34,000,000.00 GBP excl VAT across the potential 4 year duration. Please note that there is no guaranteed spend or volume of orders against each Lot. Each Contract will be on a call-off basis. When the UKRI have a requirement to place a call-off order under a specific Lot, they shall request a quote from the awarded Supplier of the relevant Lot. UKRI shall review the quote and may place an individual order, however, UKRI reserve the right not to proceed to order at their discretion.\nLot 10 - Data Acquisition Systems\nWe require development of data management and control systems for high throughput data (GB/s) generated by high power lasers running at 10Hz. For this, we need:\nData Acquisition Systems (DAQ) for high throughput scientific data (software/platforms; EPICS, AreaDetector, Apache Kafka, Python, FlatBuffers)\nData Management Software Development for high data volumes (Apache Kafka, Python, HDF5, NeXus)\nExperiment Specification and Orchestration system (BlueSky)\nData visualisation systems (Javascript, React framework, Grafana or similar data visualisation tool)\nExperiment control front-end/GUI (React, or Blazor)\nDeliverables:\nSoftware program that meets the requirement specification\nUser guide and other documentation\nCode quality and maintainability\nTesting (as required)\nPlease see the tender documentation for the full requirement. To access the documents and Bid for this specific Lot please visit; https://ukri.delta-esourcing.com/respond/G6P6M778C4\nPlease note that there are separate links in order to bid for the different Lots on this framework. Bidders can bid for as many Lots as they wish.",
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "11",
+    "title": "Lot 11 Software Training",
+    "description": "A Maximum of one supplier will be awarded a place on this Lot within this framework. The maximum value for the requirement, across all Lots is: \u00a34,000,000.00 GBP excl VAT across the potential 4 year duration. Please note that there is no guaranteed spend or volume of orders against each Lot. Each Contract will be on a call-off basis. When the UKRI have a requirement to place a call-off order under a specific Lot, they shall request a quote from the awarded Supplier of the relevant Lot. UKRI shall review the quote and may place an individual order, however, UKRI reserve the right not to proceed to order at their discretion.\nLot 11 - Software Training\nTraining topics required:\nExperimental Physics and Industrial Control System (EPICS)\nAgile Software Development\nApache Kafka\nC# - Dotnet Blazor\nDeliverables:\nOn-site training sessions\nVirtual training) sessions\nTraining Materials and Documentation\nPlease see the tender documentation for the full requirement. To access the documents and Bid for this specific Lot please visit; https://ukri.delta-esourcing.com/respond/J9R89534M2\nPlease note that there are separate links in order to bid for the different Lots on this framework. Bidders can bid for as many Lots as they wish.",
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "71320000",
+      "description": "Engineering design services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKJ14"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Oxfordshire"
+    },
+    "relatedLot": "1"
+   },
+   {
+    "id": "2",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "71300000",
+      "description": "Engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKJ14"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Oxfordshire"
+    },
+    "relatedLot": "2"
+   },
+   {
+    "id": "3",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "71300000",
+      "description": "Engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKJ14"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Oxfordshire"
+    },
+    "relatedLot": "3"
+   },
+   {
+    "id": "4",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "71300000",
+      "description": "Engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKJ14"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Oxfordshire"
+    },
+    "relatedLot": "4"
+   },
+   {
+    "id": "5",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "71300000",
+      "description": "Engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKJ14"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Oxfordshire"
+    },
+    "relatedLot": "5"
+   },
+   {
+    "id": "6",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "71300000",
+      "description": "Engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKJ14"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Oxfordshire"
+    },
+    "relatedLot": "6"
+   },
+   {
+    "id": "7",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "71300000",
+      "description": "Engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKJ14"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Oxfordshire"
+    },
+    "relatedLot": "7"
+   },
+   {
+    "id": "8",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "71300000",
+      "description": "Engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKJ14"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Oxfordshire"
+    },
+    "relatedLot": "8"
+   },
+   {
+    "id": "9",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "71300000",
+      "description": "Engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKJ14"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Oxfordshire"
+    },
+    "relatedLot": "9"
+   },
+   {
+    "id": "10",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "71300000",
+      "description": "Engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKJ14"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Oxfordshire"
+    },
+    "relatedLot": "10"
+   },
+   {
+    "id": "11",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "71300000",
+      "description": "Engineering services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKJ14"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Oxfordshire"
+    },
+    "relatedLot": "11"
+   }
+  ],
+  "submissionMethod": [
+   "written"
+  ],
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-10-23T14:00:00+01:00"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 90
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-10-23T14:00:00+01:00"
+  },
+  "bidOpening": {
+   "date": "2023-10-23T14:00:00+01:00"
+  },
+  "hasRecurrence": false,
+  "contractTerms": {
+   "electronicInvoicingPolicy": "allowed"
+  }
+ },
+ "parties": [
+  {
+   "name": "UK Research and Innovation",
+   "id": "GB-FTS-23328",
+   "identifier": {
+    "legalName": "UK Research and Innovation"
+   },
+   "address": {
+    "streetAddress": "Polaris House, North Star Avenue",
+    "locality": "Swindon",
+    "region": "UKK14",
+    "postalCode": "SN2 2FL",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1793442000",
+    "email": "STFCprocurement@ukri.org",
+    "url": "https://ukri.delta-esourcing.com/"
+   },
+   "roles": [
+    "buyer",
+    "centralPurchasingBody"
+   ],
+   "details": {
+    "url": "http://www.ukri.org",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "BODY_PUBLIC",
+      "description": "Body governed by public law"
+     },
+     {
+      "scheme": "COFOG",
+      "description": "Government research and innovation"
+     }
+    ]
+   }
+  },
+  {
+   "name": "UK Research & Innovation",
+   "id": "GB-FTS-23329",
+   "identifier": {
+    "legalName": "UK Research & Innovation"
+   },
+   "address": {
+    "streetAddress": "Science & Technology Facilities Council, Rutherford Appleton Laboratory, Harwell",
+    "locality": "Oxford",
+    "postalCode": "OX11 0QX",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1235446553"
+   },
+   "roles": [
+    "reviewBody"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-23328",
+  "name": "UK Research and Innovation"
+ },
+ "language": "en"
+}

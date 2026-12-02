@@ -1,0 +1,44 @@
+{
+ "id": "029642-2023",
+ "ocid": "ocds-h6vhtk-03b7e2",
+ "title": "2023 -  Aberdeen City - Whole Family Support Services",
+ "category": "services",
+ "today": "2023-10-09",
+ "deadline": "2023-11-17",
+ "releases": [
+  "releases/029642-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "029646-2023",
+   "release": "releases/029646-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "Time limit",
+     "old": "2023-11-17 12:00",
+     "new": "2023-11-20 12:00"
+    }
+   ],
+   "new_deadline": "2023-11-20"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKM50"
+  ],
+  "2": [
+   "UKM50"
+  ],
+  "3": [
+   "UKM50"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [],
+ "portal": "http://www.publictendersscotland.publiccontractsscotland.gov.uk",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/029642-2023"
+}

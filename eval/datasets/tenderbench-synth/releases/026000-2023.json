@@ -1,0 +1,164 @@
+{
+ "ocid": "ocds-h6vhtk-03f992",
+ "id": "026000-2023",
+ "date": "2023-10-04T10:08:38+01:00",
+ "tag": [
+  "tender"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "ocds-h6vhtk-03f992",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "UHD - Chiller Resilience at Poole General Hospital",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "45331231",
+   "description": "Installation work of refrigeration equipment"
+  },
+  "mainProcurementCategory": "works",
+  "description": "Supply and Installation of Theatre Chiller at Poole General Hospital",
+  "value": {
+   "amount": 120000.0,
+   "currency": "GBP"
+  },
+  "lots": [
+   {
+    "id": "1",
+    "description": "University Hospital Dorset are looking for an experienced contractor to carry out supply and installation of a chiller unit to provide resilience for an existing Theatre Chiller at Poole General Hospital",
+    "value": {
+     "amount": 120000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 150
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "deliveryAddresses": [
+     {
+      "region": "UKK24"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Poole Dorset"
+    },
+    "relatedLot": "1"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission",
+   "written"
+  ],
+  "submissionMethodDetails": "https://health-family.force.com/s/Welcome",
+  "communication": {
+   "atypicalToolUrl": "https://health-family.force.com/s/Welcome"
+  },
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-10-04T14:00:00+01:00"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 180
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-09-04T12:00:00+01:00"
+  },
+  "bidOpening": {
+   "date": "2023-09-04T12:00:00+01:00"
+  },
+  "hasRecurrence": false,
+  "contractTerms": {
+   "electronicInvoicingPolicy": "allowed"
+  }
+ },
+ "parties": [
+  {
+   "name": "University Hospitals Dorset NHS Foundation Trust",
+   "id": "GB-FTS-78955",
+   "identifier": {
+    "legalName": "University Hospitals Dorset NHS Foundation Trust"
+   },
+   "address": {
+    "streetAddress": "Management Offices, Poole Hospital, Longfleet Road",
+    "locality": "POOLE",
+    "region": "UKK24",
+    "postalCode": "BH15 2JB",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Craig Miles",
+    "telephone": "+44 3000198529",
+    "email": "craig.miles@uhd.nhs.uk",
+    "url": "https://health-family.force.com/s/Welcome"
+   },
+   "roles": [
+    "buyer",
+    "centralPurchasingBody",
+    "reviewContactPoint"
+   ],
+   "details": {
+    "url": "https://www.uhd.nhs.uk/",
+    "buyerProfile": "https://www.uhd.nhs.uk/",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "BODY_PUBLIC",
+      "description": "Body governed by public law"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "07",
+      "description": "Health"
+     }
+    ]
+   }
+  },
+  {
+   "name": "The High Court",
+   "id": "GB-FTS-1661",
+   "identifier": {
+    "legalName": "The High Court"
+   },
+   "address": {
+    "streetAddress": "The Strand",
+    "locality": "London",
+    "postalCode": "WC2A 2LL",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody",
+    "mediationBody"
+   ],
+   "details": {
+    "url": "https://www.judiciary.uk/courts-and-tribunals/high-court/"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-78955",
+  "name": "University Hospitals Dorset NHS Foundation Trust"
+ },
+ "language": "en"
+}

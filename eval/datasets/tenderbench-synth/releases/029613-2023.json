@@ -1,0 +1,212 @@
+{
+ "ocid": "ocds-h6vhtk-0408cd",
+ "id": "029613-2023",
+ "date": "2023-10-17T10:17:35+01:00",
+ "tag": [
+  "tender"
+ ],
+ "description": "In section I.2), it is stated that this procurement is a joint procedure and Contract award is by a Central Purchasing Body. This Contract is not a joint Contract, it is a Central Purchasing Body Contract operated by Business Services Organisation, Procurement and Logistics Service on behalf of the participant listed in I.1). The Contracting Authority will identify the Most Economically Advantageous Tender(s) (MEAT) on the basis of the information provided within the Tender Documents. The evaluation process incorporating Quality, Price and Compliance are provided as part of the Tender Evaluation Methodology and Marking Scheme (TEMMS) (SS20b).",
+ "initiationType": "tender",
+ "tender": {
+  "id": "5002195",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Computer Aided Dispatch System (CAD) for Northern Ireland Ambulance Service (NIAS)",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "72000000",
+   "description": "IT services: consulting, software development, Internet and support"
+  },
+  "mainProcurementCategory": "services",
+  "description": "Computer Aided Dispatch System (CAD) for Northern Ireland Ambulance Service",
+  "value": {
+   "amount": 5208086.0,
+   "currency": "GBP"
+  },
+  "lots": [
+   {
+    "id": "1",
+    "description": "Computer Aided Dispatch System (CAD) for Northern Ireland Ambulance Service. Additional information: The value in II.2.6 is the highest value which has been calculated on the basis of 7 year Contract with the option of 24 month extension period(s) and contingency for potential optional requirements, extension period(s), increased quantities and indexation required during the Contract Period.",
+    "value": {
+     "amount": 5208086.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 2520
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "The Contract will be awarded for a duration of 84 months, with the option of extending for any period or periods up to and including 24 months.  The Contract is subject to renewal dependent on Client requirements"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "72200000",
+      "description": "Software programming and consultancy services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "72300000",
+      "description": "Data services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "72700000",
+      "description": "Computer network services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "72210000",
+      "description": "Programming services of packaged software products"
+     },
+     {
+      "scheme": "CPV",
+      "id": "72230000",
+      "description": "Custom software development services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "72260000",
+      "description": "Software-related services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "72250000",
+      "description": "System and support services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0"
+     }
+    ],
+    "relatedLot": "1"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission"
+  ],
+  "submissionMethodDetails": "https://etendersni.gov.uk/epps",
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-11-06T15:00:00Z"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "endDate": "2024-04-04T23:59:59+01:00"
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-11-06T15:30:00Z"
+  },
+  "bidOpening": {
+   "date": "2023-11-06T15:30:00Z"
+  },
+  "hasRecurrence": false,
+  "reviewDetails": "PaLS will incorporate a standstill period at the point information on the award of the Contract is communicated to Tenderers. That notification will provide full information on the award decision. The standstill period, which will be for a minimum of 10 calendar days provides time for unsuccessful tenderers to challenge the award decision before the Contract is entered into. The Public Contract Regulations 2015 provide for aggrieved parties who have been harmed or are at risk of harm by a breach of the rules to take action in the High Court, England, Wales and Northern Ireland."
+ },
+ "parties": [
+  {
+   "name": "Procurement and Logistics Service on behalf of Northern Ireland Ambulance Service",
+   "id": "GB-FTS-94496",
+   "identifier": {
+    "legalName": "Procurement and Logistics Service on behalf of Northern Ireland Ambulance Service"
+   },
+   "address": {
+    "streetAddress": "14-16 Great Victoria Street",
+    "locality": "Belfast",
+    "region": "UKN",
+    "postalCode": "BT2 7BA",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "ict.sourcinghscni.net",
+    "email": "ict.sourcing@hscni.net",
+    "url": "https://etendersni.gov.uk/epps"
+   },
+   "roles": [
+    "buyer",
+    "centralPurchasingBody"
+   ],
+   "details": {
+    "url": "https://etendersni.gov.uk/epps",
+    "buyerProfile": "https://etendersni.gov.uk/epps",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "BODY_PUBLIC",
+      "description": "Body governed by public law"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "07",
+      "description": "Health"
+     }
+    ]
+   }
+  },
+  {
+   "name": "NI Ambulance Service Trust",
+   "id": "GB-FTS-2596",
+   "identifier": {
+    "legalName": "NI Ambulance Service Trust"
+   },
+   "address": {
+    "streetAddress": "Knockbracken Healthcare Park, Saintfield Road",
+    "locality": "Belfast",
+    "region": "UK",
+    "postalCode": "BT8 8SG",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "email": "ict.sourcing@hscni.net"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://etendersni.gov.uk/epps",
+    "buyerProfile": "https://etendersni.gov.uk/epps"
+   }
+  },
+  {
+   "name": "Business Services Organisation Procurement and Logistics Service",
+   "id": "GB-FTS-3882",
+   "identifier": {
+    "legalName": "Business Services Organisation Procurement and Logistics Service"
+   },
+   "address": {
+    "locality": "Belfast",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-94496",
+  "name": "Procurement and Logistics Service on behalf of Northern Ireland Ambulance Service"
+ },
+ "language": "en"
+}

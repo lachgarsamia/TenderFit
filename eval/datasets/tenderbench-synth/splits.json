@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "state": "draft",
+  "partitions": {
+    "development": [
+      "ocds-h6vhtk-03fa08",
+      "ocds-h6vhtk-03e9d3",
+      "ocds-h6vhtk-03f992",
+      "ocds-h6vhtk-03fb2f"
+    ],
+    "calibration": [],
+    "test": [
+      "ocds-h6vhtk-03fa93",
+      "ocds-h6vhtk-03fbd1",
+      "ocds-h6vhtk-040b88",
+      "ocds-h6vhtk-03e4c6",
+      "ocds-h6vhtk-040204",
+      "ocds-h6vhtk-040e74",
+      "ocds-h6vhtk-03cf75",
+      "ocds-h6vhtk-04033a",
+      "ocds-h6vhtk-03fbc9",
+      "ocds-h6vhtk-033cc5",
+      "ocds-h6vhtk-03fcc2",
+      "ocds-h6vhtk-040dcc",
+      "ocds-h6vhtk-03a2ee",
+      "ocds-h6vhtk-03a407",
+      "ocds-h6vhtk-04039f",
+      "ocds-h6vhtk-04079b",
+      "ocds-h6vhtk-04088f",
+      "ocds-h6vhtk-0408cd",
+      "ocds-h6vhtk-03b7e2",
+      "ocds-h6vhtk-040a71"
+    ]
+  },
+  "files": {}
+}

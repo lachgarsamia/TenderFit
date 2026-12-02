@@ -1,0 +1,334 @@
+{
+ "ocid": "ocds-h6vhtk-04039f",
+ "id": "028282-2023",
+ "date": "2023-10-13T17:04:01+01:00",
+ "tag": [
+  "tender"
+ ],
+ "description": "NOTE: The authority is using eTenderwales to carry out this procurement process. To obtain further information record your interest on Sell2Wales at https://www.sell2wales.gov.wales/search/search_switch.aspx?ID=135080\n(WA Ref:135080)\nThe buyer considers that this contract is suitable for consortia.",
+ "initiationType": "tender",
+ "tender": {
+  "id": "itt_105820",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Ceredigion Tree Works Framework 2023",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "77211500",
+   "description": "Tree-maintenance services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "Ceredigion County Council is seeking to appoint suitably qualified and competent Suppliers for the provision of tree works throughout the County.  The framework will run from 01 December 2023 to 30 November 2025, with a possible extension of up to 2 years in yearly stages, subject to agreement. The maximum duration of the framework will be 4 years.\nThe framework is divided into the following lots:\nLot 1A Ceredigion North Planned Works\nLot 1B Ceredigion South Planned Works\nLot 2 Ceredigion Urgent & Emergency Works\nThe Council intends to appoint up to 6 suppliers on each Lot, with up to 2 reserves per Lot.\nTenderers may submit for one, or a number of Lots. Tenderers must ensure that they have the capacity to deliver all works should they select to bid for more than one Lot.",
+  "lotDetails": {
+   "maximumLotsBidPerSupplier": Infinity
+  },
+  "lots": [
+   {
+    "id": "1",
+    "title": "Ceredigion Tree Works Framework 2023",
+    "description": "Tree works in north of Ceredigion",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Quality",
+       "type": "quality",
+       "description": "300"
+      },
+      {
+       "type": "price",
+       "description": "700"
+      }
+     ]
+    },
+    "contractPeriod": {
+     "durationInDays": 720
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "Option of up to 2 extensions of up to 12 months each"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "2",
+    "title": "Lot 1B Ceredigion South Planned Works",
+    "description": "Tree works in south of Ceredigion",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Quality",
+       "type": "quality",
+       "description": "300"
+      },
+      {
+       "type": "price",
+       "description": "700"
+      }
+     ]
+    },
+    "contractPeriod": {
+     "durationInDays": 720
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "Option of up to 2 extensions of up to 12 months each"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "3",
+    "title": "Lot 2 Ceredigion Urgent & Emergency Works",
+    "description": "Urgent and emergency tree works in Ceredigion",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Quality",
+       "type": "quality",
+       "description": "300"
+      },
+      {
+       "type": "price",
+       "description": "700"
+      }
+     ]
+    },
+    "contractPeriod": {
+     "durationInDays": 720
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "Option of up to 2 extensions of up to 12 months each"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "77211300",
+      "description": "Tree-clearing services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "77211400",
+      "description": "Tree-cutting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "77211600",
+      "description": "Tree seeding"
+     },
+     {
+      "scheme": "CPV",
+      "id": "77200000",
+      "description": "Forestry services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKL1"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Ceredigion"
+    },
+    "relatedLot": "1"
+   },
+   {
+    "id": "2",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "77211300",
+      "description": "Tree-clearing services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "77211400",
+      "description": "Tree-cutting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "77211600",
+      "description": "Tree seeding"
+     },
+     {
+      "scheme": "CPV",
+      "id": "77200000",
+      "description": "Forestry services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKL1"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Ceredigion"
+    },
+    "relatedLot": "2"
+   },
+   {
+    "id": "3",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "77211300",
+      "description": "Tree-clearing services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "77211400",
+      "description": "Tree-cutting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "77211600",
+      "description": "Tree seeding"
+     },
+     {
+      "scheme": "CPV",
+      "id": "77200000",
+      "description": "Forestry services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKL1"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Ceredigion"
+    },
+    "relatedLot": "3"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission"
+  ],
+  "submissionMethodDetails": "https://etenderwales.bravosolution.co.uk/",
+  "documents": [
+   {
+    "documentType": "technicalSelectionCriteria",
+    "id": "technical1"
+   }
+  ],
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "techniques": {
+   "hasFrameworkAgreement": true,
+   "frameworkAgreement": {
+    "maximumParticipants": 18
+   }
+  },
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-10-26T12:00:00+01:00"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en",
+    "cy"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 90
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-10-26T12:00:00+01:00"
+  },
+  "bidOpening": {
+   "date": "2023-10-26T12:00:00+01:00"
+  },
+  "hasRecurrence": false,
+  "contractTerms": {
+   "hasElectronicOrdering": true,
+   "electronicInvoicingPolicy": "allowed",
+   "hasElectronicPayment": true
+  }
+ },
+ "parties": [
+  {
+   "name": "Cyngor Sir Ceredigion County Council",
+   "id": "GB-FTS-1556",
+   "identifier": {
+    "legalName": "Cyngor Sir Ceredigion County Council"
+   },
+   "address": {
+    "streetAddress": "Canolfan Rheidol, Rhoddfa Padarn",
+    "locality": "Aberystwyth",
+    "region": "UKL1",
+    "postalCode": "SY23 3UE",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1545570881",
+    "email": "ymholiadau.caffael@ceredigion.gov.uk",
+    "url": "https://etenderwales.bravosolution.co.uk/"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.ceredigion.gov.uk",
+    "buyerProfile": "https://www.sell2wales.gov.wales/search/Search_AuthProfile.aspx?ID=AA0491",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "REGIONAL_AUTHORITY",
+      "description": "Regional or local authority"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "01",
+      "description": "General public services"
+     }
+    ]
+   }
+  },
+  {
+   "name": "High Court",
+   "id": "GB-FTS-111",
+   "identifier": {
+    "legalName": "High Court"
+   },
+   "address": {
+    "streetAddress": "Royal Courts of Justice, The Strand",
+    "locality": "London",
+    "postalCode": "WC2A 2LL",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 2079477501"
+   },
+   "roles": [
+    "reviewBody"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-1556",
+  "name": "Cyngor Sir Ceredigion County Council"
+ },
+ "language": "en"
+}

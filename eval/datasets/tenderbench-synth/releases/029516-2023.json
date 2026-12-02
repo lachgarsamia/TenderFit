@@ -1,0 +1,193 @@
+{
+ "ocid": "ocds-h6vhtk-04088f",
+ "id": "029516-2023",
+ "date": "2023-10-06T12:05:12+01:00",
+ "tag": [
+  "tender"
+ ],
+ "description": "The contracting authority considers that this contract may be suitable for economic operators that are small or medium enterprises (SMEs). However, any selection of tenderers will be based solely on the criteria set out for the procurement.\nIt will be the supplier's responsibility to obtain any necessary documents in order to submit a response by the closing date and time.\nThe contracting authority reserves the right not to award any or part of the contract which is the subject of this contract notice and reserves the right to terminate the procurement process at any time.\nThe contracting authority will not be liable for any costs incurred by those expressing an interest in tendering for this contract opportunity.\nThe contracting authority will consider variant bids, evaluating them (so far as the variant or the evaluation of the variant is in the opinion of the contracting authority practicable) on the same basis as a conforming bid, but shall not be obliged to accept any such bid in preference to a conforming bid even if the variant bid scores more highly. No variant will be considered unless the bidder simultaneously submits a conforming bid.\nFor more information about this opportunity, please visit the Delta eSourcing portal at: \n<a href=\"https://litmustms.co.uk/tenders/UK-UK-Birmingham:-School-catering-services./D575F4BYS6\" target=\"_blank\">https://litmustms.co.uk/tenders/UK-UK-Birmingham:-School-catering-services./D575F4BYS6</a>\nTo respond to this opportunity, please click here: \n<a href=\"https://litmustms.co.uk/respond/D575F4BYS6\" target=\"_blank\">https://litmustms.co.uk/respond/D575F4BYS6</a>\n GO Reference: GO-2023106-PRO-24132236",
+ "initiationType": "tender",
+ "tender": {
+  "id": "ocds-h6vhtk-04088f",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Waverley Education Foundation ~ Catering Tender",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "55524000",
+   "description": "School catering services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "The successful Supplier will be required to provide Catering services for Waverley Education Foundation.",
+  "value": {
+   "amount": 2280000,
+   "currency": "GBP"
+  },
+  "lots": [
+   {
+    "id": "1",
+    "description": "Waverley School is larger than the average-sized school. It is an all through school for pupils aged 4-19 currently there are circa 1,800 pupils on role and within Waverley Studio College a further 250 pupils. \nWaverley School moved into a brand-new purpose-built facility in 2013 and has continued to thrive. It is the Executive Principal\u2019s and the Trustee\u2019s aim to continue to build on this and wish to employ a suitably skilled, flexible and experienced catering contractor who will recognise the changes that have taken place over the past few years, providing advice, innovation and expertise.  This will be a major benefit to the school and will contribute significantly towards the Client\u2019s ongoing objectives.\nThe contract covers the scope for the provision of all catering services, which also includes all hospitality and free issue requirements.  \nThe contract being offered will commence on 1st April 2024 for 3 years, with the potential to extend for up to a further 3 years and will be on a guaranteed performance basis. \nThe tender project is seeking to appoint a Contractor whose initiative and innovation will be welcomed for the provision of all catering services within the Foundation.  The high-quality service levels proposed, should maintain excellent standards throughout, resulting in a new food service offer with consistent high standards of food operations across both Schools.\nRegular customer and parental engagement (using digital platforms and social media) will be required to ensure this is the case moving into the contract term.\nThese new standards of operation should meet the needs of the pupil\u2019s moving forwards into this contract term.  The current range of foods needs to be expanded along with the service provision. It is one of the objectives of this tender that the successful contractor will utilise a truly local supply chain to source all fresh produce, namely being:\nBakery Products\nMeat\nFruit and Vegetables\nDairy Products\nThe Supplier will be expected to introduce exciting new food concepts in partnership with the Client for the future.  The proposed food concept should create an improved ambiance within the dining rooms and a more pleasant dining experience for both the students and staff. It is the expectation that the menus for both the Primary and Secondary Students will support and encourage uptake of the catering service.\nThe Client has taken the decision that all meat served will be certified by the Halal Monitoring Committee (HMC UK).  The Halal Monitoring Committee is an independent, not for profit, registered charity organisation whose main aim is to certify the production of genuine Halal food.  HMC complies with the UK Laws for food production, as well as Islamic dietary compliance Laws.  HMC promotes animal welfare, issues of food safety, hygiene and quality in compliance with UK Law and within the teachings of the Islamic faith.  HMC works with companies who are involved in the production and supply of Halal food, to independently certify all products to provide assurance to the Muslim community that all food meets the high standards of Halal.\nThe terms and conditions of employment and recognition offered to the catering operatives should be both progressive and forward thinking ensuring that the staffing establishment is complete at all times and staff turnover is kept to a minimum.\nThe current cost of the contract including all UFSM\u2019s and FSMs is circa \u00a3380.000.00 plus VAT per annum.\nPlease see SQ document for more information.",
+    "value": {
+     "amount": 2280000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "startDate": "2024-04-01T00:00:00+01:00",
+     "endDate": "2030-03-31T23:59:59+01:00"
+    },
+    "hasRenewal": false,
+    "secondStage": {
+     "minimumCandidates": 5,
+     "maximumCandidates": 10
+    },
+    "selectionCriteria": {
+     "description": "A minimum of 5 suppliers and a maximum of 10 suppliers will be taken forward to the tender stage of the process. Where less than 5 suppliers meet the minimum standards, only those that meet the minimum standards will be taken through to the tender stage. Where more than 5 suppliers meet the minimum standard, those suppliers with the highest scores will proceed to the tender stage."
+    },
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "deliveryAddresses": [
+     {
+      "region": "UKG31"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Birmingham"
+    },
+    "relatedLot": "1"
+   }
+  ],
+  "submissionMethod": [
+   "written"
+  ],
+  "documents": [
+   {
+    "documentType": "economicSelectionCriteria",
+    "id": "economic1"
+   },
+   {
+    "documentType": "technicalSelectionCriteria",
+    "id": "technical1"
+   }
+  ],
+  "procurementMethod": "selective",
+  "procurementMethodDetails": "Restricted procedure",
+  "procedure": {
+   "isAccelerated": true,
+   "acceleratedRationale": "Contract start date"
+  },
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-10-27T12:00:00+01:00"
+  },
+  "secondStage": {
+   "invitationDate": "2023-11-13T00:00:00Z"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ]
+  },
+  "hasRecurrence": false,
+  "contractTerms": {
+   "hasElectronicOrdering": true,
+   "electronicInvoicingPolicy": "allowed",
+   "hasElectronicPayment": true
+  }
+ },
+ "parties": [
+  {
+   "name": "Waverley Education Foundation",
+   "id": "GB-FTS-94451",
+   "identifier": {
+    "legalName": "Waverley Education Foundation"
+   },
+   "address": {
+    "streetAddress": "Waverley School, 311 Yardley Green Road",
+    "locality": "Birmingham",
+    "region": "UKG31",
+    "postalCode": "B9 5QA",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1276673880",
+    "email": "tenders@litmuspartnership.co.uk",
+    "url": "https://litmustms.co.uk/respond/D575F4BYS6"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.waverley.bham.sch.uk/",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "BODY_PUBLIC",
+      "description": "Body governed by public law"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "09",
+      "description": "Education"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Waverley Studio College",
+   "id": "GB-FTS-94452",
+   "identifier": {
+    "legalName": "Waverley Studio College"
+   },
+   "address": {
+    "streetAddress": "470 Belchers Lane",
+    "locality": "Birmingham",
+    "region": "UKG31",
+    "postalCode": "B9 5SX",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "email": "tenders@litmuspartnership.co.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.waverleystudiocollege.co.uk/"
+   }
+  },
+  {
+   "name": "Waverley School",
+   "id": "GB-FTS-94453",
+   "identifier": {
+    "legalName": "Waverley School"
+   },
+   "address": {
+    "streetAddress": "311 Yardley Green Road",
+    "locality": "Birmingham",
+    "postalCode": "B9 5QA",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-94451",
+  "name": "Waverley Education Foundation"
+ },
+ "language": "en"
+}

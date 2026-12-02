@@ -1,0 +1,61 @@
+{
+ "id": "027979-2023",
+ "ocid": "ocds-h6vhtk-03a407",
+ "title": "Security Services and Cash Collection",
+ "category": "services",
+ "today": "2023-09-22",
+ "deadline": "2023-10-23",
+ "releases": [
+  "releases/027979-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "030154-2023",
+   "release": "releases/030154-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "Time limit",
+     "old": "2023-10-23 12:00",
+     "new": "2023-10-30 12:00"
+    },
+    {
+     "where": "IV.2.6",
+     "lot": "",
+     "label": "Minimum time frame during which the tenderer must maintain the tender",
+     "old": "2024-05-10",
+     "new": "2024-05-10"
+    },
+    {
+     "where": "IV.2.7",
+     "lot": "",
+     "label": "Conditions for opening of tenders",
+     "old": "2023-10-23 12:00",
+     "new": "2023-10-30 12:00"
+    }
+   ],
+   "new_deadline": "2023-10-30"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKM"
+  ],
+  "2": [
+   "UKM"
+  ],
+  "3": [
+   "UKM"
+  ],
+  "4": [
+   "UKM"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [],
+ "portal": "https://www.publictendersscotland.publiccontractsscotland.gov.uk/",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/027979-2023"
+}

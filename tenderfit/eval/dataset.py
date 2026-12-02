@@ -15,7 +15,7 @@ def local_file(root: Path, name: str) -> Path:
 
 def inventory(root: Path, gold: dict) -> tuple[dict[str, str], dict[str, str]]:
     """Return notice→OCID and path→SHA256. All versions of a pack must have the same OCID."""
-    files = {"gold.json"}
+    files = {"gold.json"} | {f"profiles/{f.name}" for f in sorted((root / "profiles").glob("*.json"))}  # synthetic suppliers
     ocids = {}
     for notice in gold["notices"]:
         if notice["id"] in ocids:

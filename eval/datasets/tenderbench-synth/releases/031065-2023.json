@@ -1,0 +1,270 @@
+{
+ "ocid": "ocds-h6vhtk-040dcc",
+ "id": "031065-2023",
+ "date": "2023-10-20T14:32:35+01:00",
+ "tag": [
+  "tender"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "FRAM831/23",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Small Works Build Higher Framework",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "45453100",
+   "description": "Refurbishment work"
+  },
+  "mainProcurementCategory": "works",
+  "description": "The University of Birmingham wishes to establish a University of Birmingham Build Higher Framework for the provision of Small Works with an individual project value range of \u00a30 - \u00a350,000 with the ability to support other HE and FE Sector Organisations, Schools and Academies, and to develop local initiatives for University projects.  The Framework will cover various specialist repairs and refurbishment projects and is divided in to the following Lots:Lot 1 - Small Building WorksLot 2 - Civils Works (including roads, footpaths, utilities and accessibility)Lot 3 - Mechanical WorksLot 4 - Electrical Works",
+  "value": {
+   "amount": 1000000,
+   "currency": "GBP"
+  },
+  "lotDetails": {
+   "maximumLotsBidPerSupplier": Infinity
+  },
+  "lots": [
+   {
+    "id": "1",
+    "title": "Small Building Works",
+    "description": "Various specialist repairs and refurbishment projects, typically in a value range with an upper limit of \u00a350,000 per project.",
+    "contractPeriod": {
+     "durationInDays": 2520
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "At the end of 3 years, with 2 further 2 year extensions based on performance.  This enhances the project deliverables while increasing the securing of best value."
+    },
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "2",
+    "title": "Civils Works",
+    "description": "Civils Works, including roads, footpaths, utilities and accessibility",
+    "contractPeriod": {
+     "durationInDays": 2520
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "Renewel options after 3 years for 2 further periods of two years."
+    },
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "3",
+    "title": "Mechanical Works",
+    "description": "Mechanical Works typically in a value range with an upper limit of \u00a350,000 per project.",
+    "contractPeriod": {
+     "durationInDays": 2520
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "3 years with 2 further periods of 2 years thereafter."
+    },
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "4",
+    "title": "Electrical Works",
+    "description": "Electrical Works typically in a value range with an upper limit of \u00a350,000 per project.",
+    "contractPeriod": {
+     "durationInDays": 2520
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "After three years, two further periods of two years."
+    },
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "45400000",
+      "description": "Building completion work"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKG31"
+     }
+    ],
+    "relatedLot": "1"
+   },
+   {
+    "id": "2",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "45112000",
+      "description": "Excavating and earthmoving work"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKG31"
+     }
+    ],
+    "relatedLot": "2"
+   },
+   {
+    "id": "3",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "45350000",
+      "description": "Mechanical installations"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKG31"
+     }
+    ],
+    "relatedLot": "3"
+   },
+   {
+    "id": "4",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "45310000",
+      "description": "Electrical installation work"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKG31"
+     }
+    ],
+    "relatedLot": "4"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission",
+   "written"
+  ],
+  "submissionMethodDetails": "https://in-tendhost.co.uk/universityofbirmingham/aspx/Home",
+  "documents": [
+   {
+    "documentType": "economicSelectionCriteria",
+    "id": "economic1"
+   },
+   {
+    "documentType": "technicalSelectionCriteria",
+    "id": "technical1"
+   }
+  ],
+  "procurementMethod": "selective",
+  "procurementMethodDetails": "Restricted procedure",
+  "techniques": {
+   "hasFrameworkAgreement": true,
+   "frameworkAgreement": {
+    "maximumParticipants": Infinity,
+    "periodRationale": "To enhance project deliverables and deliver a pipeline of projects allowing the Unversity of Birmingham to secure best value and provide other operators in the education space the opportunity to utilise the Framework."
+   }
+  },
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-11-20T17:00:00Z"
+  },
+  "secondStage": {
+   "invitationDate": "2023-12-04T00:00:00Z"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ]
+  },
+  "hasRecurrence": false
+ },
+ "parties": [
+  {
+   "name": "The University of Birmingham",
+   "id": "GB-FTS-95910",
+   "identifier": {
+    "legalName": "The University of Birmingham"
+   },
+   "address": {
+    "streetAddress": "Aston Webb, B Block",
+    "locality": "Edgbaston, Birmingham",
+    "region": "UKG31",
+    "postalCode": "B15 2TT",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Lee Lynch",
+    "email": "l.m.lynch@bham.ac.uk",
+    "url": "https://in-tendhost.co.uk/universityofbirmingham/aspx/Home"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://in-tendhost.co.uk/universityofbirmingham/aspx/Home",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "BODY_PUBLIC",
+      "description": "Body governed by public law"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "09",
+      "description": "Education"
+     }
+    ]
+   }
+  },
+  {
+   "name": "University of Birmingham",
+   "id": "GB-FTS-95911",
+   "identifier": {
+    "legalName": "University of Birmingham"
+   },
+   "address": {
+    "streetAddress": "Edgbaston, Birmingham",
+    "locality": "Birmingham",
+    "postalCode": "B15 2TT",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody"
+   ],
+   "details": {
+    "url": "http://www.bham.ac.uk"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-95910",
+  "name": "The University of Birmingham"
+ },
+ "language": "en"
+}

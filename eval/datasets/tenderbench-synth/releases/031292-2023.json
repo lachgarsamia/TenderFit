@@ -1,0 +1,311 @@
+{
+ "ocid": "ocds-h6vhtk-040e74",
+ "id": "031292-2023",
+ "date": "2023-10-24T11:06:05+01:00",
+ "tag": [
+  "tender"
+ ],
+ "description": "RESPONDING TO THIS NOTICE;<br/>Any supplier may be disqualified who does not respond to the following in the requisite manner:<br/>1) Submission of expression of interest and procurement specific information. This procurement exercise will be conducted on the eTendering portal at http://health.atamis.co.uk<br/>Candidates wishing to be considered for this procurement exercise must register, and provide additional procurement specific information (if requested) through the eTendering portal as follows:<br/>1.1) If not already registered, Candidates should register on the eTendering portal at http://health.atamis.co.uk and click the link to register:<br/>- agree to the user agreement<br/>- populate company details<br/>1.2) Once registered, candidates must register interest as follows:<br/>- log to the portal<br/>- select \"Find Opportunities\" from the supplier home screen, use the \"Sort by:\" facility to find this opportunity and select the bold blue title to select<br/>- review opportunity details and click \"Register Interest\"<br/>- as you select the opportunity, you can review documents, send clarification messages, submit the response or decline to respond (if you decide not to participate in the opportunity)<br/>1.3) There is a supplier user guide on using the system and Candidates can contact the Atamis helpdesk at supporthealth@atamis.co.uk or by calling 0800 9956035 for technical assistance when completing responses.<br/>2) General supplier information.<br/>To manage and assess supplier information the Contracting Authority requests candidates provide their<br/>company profile in the Government's Supplier Registration Service (which has replaced sid4gov), as follows:<br/>2.1) If not already registered (the previous sid4gov password, login and details will still<br/>be on the system), candidates must go to the following web page https://supplierregistration.cabinetoffice.gov.uk<br/>and select \"Register\" at the top of the page.<br/>Key in details as requested to search for your company. If you do not have a D-U-N-S\u00ae Number, click on the link at the right of the page to obtain a number from D&B.<br/>Candidates must obtain a Dun & Bradstreet (D&B) D-U-N-S\u00ae Number to enable registration on the system.<br/>2.2) Once registration is complete you are able to create and update your company profile. Candidates should ensure all the mandatory fields of their profile are completed and up to date for each procurement exercise.<br/>D&B data will be supplied automatically by D&B.<br/>2.3) For further help or information concerning this telephone +44 (0) 161 413 7982 or via the<br/>message function on the website.<br/>OTHER CONTRACTING AUTHORITIES<br/>The framework agreement is for the benefit of other participating NHS bodies (whether acting individually, or on behalf of, or together as members of any consortia) along with any other non-NHS bodies which the participants deem necessary for the delivery of services or goods to NHS bodies, local authorities, other government departments or non-departmental public bodies charged with the delivery of healthcare or health related services.",
+ "initiationType": "tender",
+ "tender": {
+  "id": "CM/PHR/22/5678",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "NHS Branded Medicines Framework for North of England and Midlands and East of England - 1 March 2024",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "33600000",
+   "description": "Pharmaceutical products"
+  },
+  "mainProcurementCategory": "goods",
+  "description": "Project Title: NHS Branded Medicines Framework for North of England and Midlands and East - 1 March 2024<br/> <br/>Offer reference number: CM/PHR/22/5678<br/> <br/>CM/PHR/22/5678/01 - NHS Framework for NORTH OF ENGLAND Branded Medicines - Tranche B. Period of framework: 1 March 2024 to 31 August 2025 with an option or options to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 24 months.<br/><br/>CM/PHR/22/5678/02 - NHS Framework for NORTH OF ENGLAND Branded Medicines (to transition to Tranche B) Period of framework: 1 March 2024 to 31 August 2025 with an option or options to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 24 months.<br/><br/>CM/PHR/22/5678/03 - NHS Framework for MIDLANDS AND EAST of England Branded Medicines - Tranche A. Period of framework: 1 March 2024 to 31 August 2026 with an option or options to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 12 months.<br/><br/>CM/PHR/22/5678/04 - NHS Framework for MIDLANDS AND EAST of England Branded Medicines (to transition to Tranche B). Period of framework: 1 March 2024 to 31 August 2025 with an option or options to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 12 months.",
+  "value": {
+   "amount": 1833333000.0,
+   "currency": "GBP"
+  },
+  "lotDetails": {
+   "maximumLotsBidPerSupplier": Infinity
+  },
+  "lots": [
+   {
+    "id": "1",
+    "title": "CM/PHR/22/5678/01",
+    "description": "CM/PHR/22/5678/01 - NHS Framework for North of England Branded Medicines - Tranche B. Period of framework: 1 March 2024 to 31 August 2025 with an option or options to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 24 months.",
+    "value": {
+     "amount": 377682000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "startDate": "2024-03-01T00:00:00Z",
+     "endDate": "2025-08-31T23:59:59+01:00"
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": true,
+    "options": {
+     "description": "There will be an option to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 24 months"
+    },
+    "status": "active"
+   },
+   {
+    "id": "2",
+    "title": "CM/PHR/22/5678/02",
+    "description": "NHS Framework for North of England Branded Medicines - Lot 2. (to transition to Tranche B) Period of framework: 1 March 2024 to 31 August 2025 with an option or options to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 24 months.",
+    "value": {
+     "amount": 823674000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "startDate": "2024-03-01T00:00:00Z",
+     "endDate": "2025-08-31T23:59:59+01:00"
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": true,
+    "options": {
+     "description": "There will be an option to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 24 months"
+    },
+    "status": "active"
+   },
+   {
+    "id": "3",
+    "title": "CM/PHR/22/5678/03",
+    "description": "CM/PHR/22/5678/03 - NHS Framework for MIDLANDS AND EAST of England Branded Medicines - Tranche A. Period of framework: 1 March 2024 to 31 August 2026 with an option or options to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 12 months",
+    "value": {
+     "amount": 138947000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "startDate": "2024-03-01T00:00:00Z",
+     "endDate": "2026-08-31T23:59:59+01:00"
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": true,
+    "options": {
+     "description": "There will be an option to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 12 months"
+    },
+    "status": "active"
+   },
+   {
+    "id": "4",
+    "title": "CM/PHR/22/5678/04",
+    "description": "CM/PHR/22/5678/04 - NHS Framework for MIDLANDS AND EAST of England Branded Medicines (to transition to Tranche B). Period of framework: 1 March 2024 to 31 August 2025 with an option or options to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 12 months",
+    "value": {
+     "amount": 493031000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "startDate": "2024-03-01T00:00:00Z",
+     "endDate": "2025-08-31T23:59:59+01:00"
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": true,
+    "options": {
+     "description": "There will be an option to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 12 months"
+    },
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "33600000",
+      "description": "Pharmaceutical products"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Please refer to Document No. 10 in the ITO Documents for the list of Purchasing Points"
+    },
+    "relatedLot": "1"
+   },
+   {
+    "id": "2",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "33600000",
+      "description": "Pharmaceutical products"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Please refer to Document No. 10 in the ITO Documents for the list of Purchasing Points"
+    },
+    "relatedLot": "2"
+   },
+   {
+    "id": "3",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "33600000",
+      "description": "Pharmaceutical products"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Please refer to Document No. 10 in the ITO Documents for the list of Purchasing Points"
+    },
+    "relatedLot": "3"
+   },
+   {
+    "id": "4",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "33600000",
+      "description": "Pharmaceutical products"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Please refer to Document No. 10 in the ITO Documents for the list of Purchasing Points"
+    },
+    "relatedLot": "4"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission",
+   "written"
+  ],
+  "submissionMethodDetails": "https://health-family.force.com/s/Welcome",
+  "communication": {
+   "atypicalToolUrl": "https://health-family.force.com/s/Welcome"
+  },
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "techniques": {
+   "hasFrameworkAgreement": true,
+   "frameworkAgreement": {
+    "maximumParticipants": Infinity
+   }
+  },
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-11-24T13:00:00Z"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "endDate": "2024-02-22T23:59:59Z"
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-11-24T13:00:00Z"
+  },
+  "bidOpening": {
+   "date": "2023-11-24T13:00:00Z",
+   "address": {
+    "streetAddress": "Runcorn"
+   },
+   "description": "Commercial Medicines Unit Employee"
+  },
+  "hasRecurrence": false,
+  "contractTerms": {
+   "hasElectronicOrdering": true,
+   "hasElectronicPayment": true
+  }
+ },
+ "parties": [
+  {
+   "name": "NHS England",
+   "id": "GB-FTS-3022",
+   "identifier": {
+    "legalName": "NHS England"
+   },
+   "address": {
+    "streetAddress": "Quarry House, Quarry Hill",
+    "locality": "Leeds",
+    "region": "UK",
+    "postalCode": "LS2 7UE",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Collette Patrick",
+    "email": "collette.patrick@nhs.net",
+    "url": "https://health-family.force.com/s/Welcome"
+   },
+   "roles": [
+    "buyer",
+    "centralPurchasingBody"
+   ],
+   "details": {
+    "url": "https://www.england.nhs.uk/",
+    "buyerProfile": "https://www.england.nhs.uk/",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "MINISTRY",
+      "description": "Ministry or any other national or federal authority, including their regional or local subdivisions"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "07",
+      "description": "Health"
+     }
+    ]
+   }
+  },
+  {
+   "name": "The High Court",
+   "id": "GB-FTS-1661",
+   "identifier": {
+    "legalName": "The High Court"
+   },
+   "address": {
+    "streetAddress": "The Strand",
+    "locality": "London",
+    "postalCode": "WC2A 2LL",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody"
+   ],
+   "details": {
+    "url": "https://www.judiciary.uk/courts-and-tribunals/high-court/"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-3022",
+  "name": "NHS England"
+ },
+ "language": "en"
+}

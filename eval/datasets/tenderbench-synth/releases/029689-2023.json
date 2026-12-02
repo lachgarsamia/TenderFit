@@ -1,0 +1,111 @@
+{
+ "ocid": "ocds-h6vhtk-033cc5",
+ "id": "029689-2023",
+ "date": "2023-10-09T13:31:43+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "2023/S 000-029555",
+  "legalBasis": {
+   "id": "32014L0025",
+   "scheme": "CELEX"
+  },
+  "title": "Network Rail Eastern Midland Main Line Electrification Partnership Framework",
+  "classification": {
+   "scheme": "CPV",
+   "id": "45000000",
+   "description": "Construction work"
+  },
+  "mainProcurementCategory": "works",
+  "description": "Network Rail (NR) intends to select suppliers to the Midland Main Line Electrification (MMLE) Partnership Framework for an initial term of 5 years with the option to extend in yearly increments up to a further 5 years.\nThe MMLE programme will extend electric operation on the MML through to Nottingham and Sheffield. To help realise early electrification benefits, Route Section 1 (between Market Harborough to Wigston South) has been delivered separately from the remaining route sections as a continuation of the existing programme. \nThe scope of this procurement is for the next stage of the electrification between Wigston and Nottingham out to Sheffield. \nOne key MMLE objective is 'delivery on spend per single track kilometre (\u00a3/STK) target'. The recently commissioned London to Corby electrification was delivered at a rate of \u00a33.7m per STK with the application of SPEED principles. The next stage of electrification is committed to achieving a rate of \u00a32.5m per STK through collective delivery of the MMLE objectives, using of the partnering arrangements. \nThe Framework shall be split into the 4 work disciplines across the following delivery lots: Lot 1 - Power & Distribution; Lot 2 - Structures & Civils; Lot 3 - OLE & Integration; Lot 4 - Signalling & Telecoms. There will be 1 Partner plus up to 2 pre-qualified reserve suppliers appointed to Lots 1, 2, 3 & 4. Reserve suppliers have been included to achieve appropriate resilience in delivery and to ensure business contingency. It is intended that reserve suppliers are not awarded a framework in the first instance, but should a framework supplier become insolvent, fall below required performance levels or other such event, then a reserve supplier would be engaged. The detail of this process will be confirmed at the ITT stage of the procurement.\nTenderers may bid for any number of lots, and be awarded on a maximum of 2 different lots.\nThe Partnership Framework includes a performance-based incentive mechanism to achieve the target STK rate and other MMLE objectives, including health and safety, decarbonisation and social value. Partners will be incentivised both individually and collectively.\nThere will be an opportunity to comment on the contractual documentation at the ITT stage of the procurement. NR will determine which, if any, changes should result in revisions to the Framework based on the objective merit of the proposed changes. The contractual documentation will not be subject to negotiation. Any negotiations will relate to the price element only. Participants will have an opportunity to update their tenders following negotiations. \nPlease note, that the value ranges of each Lot and total estimated value included in this contract notice are indicative only. Despite the \u00a31.2 billion figure included in section II.1.5, NR currently has internal governance approval for a framework value of \u00a3950 million (associated with the main elements of the MMLE works as currently envisaged). The higher value included in this contract notice is not an absolute cap but is indicative of the potential level to which the original budget could increase if additional works and services to that which is currently envisaged, are required. All values are estimates only, and the final values will depend on the precise works and services required to be delivered, the means of delivery, the way in which projects and project risks materialise, the actual rates of inflation up to completion of the programme, and other factors. As such, they are not guaranteed and do not act as a minimum or maximum work value for the programme nor a guarantee as to volume.",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "text": "Value excluding VAT: \u00a33,400,000,000"
+      },
+      "newValue": {
+       "text": "Value excluding VAT: \u00a3250,000,000"
+      },
+      "where": {
+       "section": "II.2.6"
+      },
+      "relatedLot": "2"
+     },
+     {
+      "oldValue": {
+       "text": "Value excluding VAT: \u00a3450,000,000"
+      },
+      "newValue": {
+       "text": "Value excluding VAT: \u00a3425,000,000"
+      },
+      "where": {
+       "section": "II.2.6"
+      },
+      "relatedLot": "3"
+     },
+     {
+      "oldValue": {
+       "text": "Value excluding VAT: \u00a3100,000,000"
+      },
+      "newValue": {
+       "text": "Value excluding VAT: \u00a380,000,000"
+      },
+      "where": {
+       "section": "II.2.6"
+      },
+      "relatedLot": "4"
+     },
+     {
+      "oldValue": {
+       "text": "Network Rail (NR) intends to select suppliers to the Midland Main Line Electrification (MMLE) Partnership Framework for an initial term of 5 years with the option to extend yearly increments up to a further 5 years.\nThe MMLE programme will extend electric operation on the MML through to Nottingham and Sheffield. To help realise early electrification benefits Route Section (between Market Harborough to Wigston South) has been delivered separately from the remaining route sections as a continuation of the existing programme. The scope of this procurement is for the next stage of the electrification between Wigston and Nottingham out to Sheffield. The values for each Lot are estimates only. As such, they are not guaranteed and do not act as a minimum or maximum work value for the programme nor a guarantee as to volume.\nOne key MMLE objective is \u2018delivery on spend per single track kilometre (\u00a3/STK) target\u2019. The recently commissioned London to Corby electrification was delivered at a rate of \u00a33.7m per STK with the application of SPEED principles. The next stage of electrification is targeted to deliver \u00a32.5m per STK. This programme focuses on challenging and driving down the STK rate. Details of all the MMLE objectives can be found in the Strategic Brief.\nThe Framework shall be split into the 4 work disciplines across the following delivery lots: Lot 1 \u2013 Power & Distribution; Lot 2 \u2013 Structures & Civils; Lot 3 \u2013 OLE & Integration; Lot 4 \u2013 Signalling & Telecoms. The values for each Lot are estimates only. As such, they are not guaranteed and do not act as a minimum or maximum work value for the programme nor a guarantee as to volume. There will be 1 Partner plus 2 pre-qualified reserve suppliers appointed to Lots 1, 2, 3 & 4 on the framework. Reserve suppliers have been included to achieve appropriate resilience in delivery and to ensure business contingency. Tenderers may bid for any number of lots, and be awarded on a maximum of 2 different lots.\nThe Partnership Framework includes a performance-based incentive mechanism to drive the STK rate and achieve the other MMLE objectives, including health and safety, decarbonisation and social value. Partners will be incentivised both individually and collectively.\nThere will be an opportunity to comment on the contractual documentation. NR will determine which, if any, changes should result in revisions to the Framework based on the objective merit of the proposed changes. Further detail is set out in the Instructions to Participants. The contractual documentation will not be subject to negotiation. The negotiations will relate to the price element only. Participants will have an opportunity to update their tenders following negotiations. Initial Tenders will be evaluated but feedback will not be shared with participants. Only feedback on Final Tenders will be shared.\nPlease note, that the value ranges of each Lot in the Instructions to Participants are indicative only. Similarly, whilst the Contract Notice states a Framework value cap of \u00a31.2bn, NR currently has internal governance approval for a Framework value of \u00a3950 million (associated with the main elements of the MMLE works as currently envisaged). The higher value included in the Contract Notice is not an absolute cap but is indicative of the potential level to which the original budget could increase if additional works and services to that which is currently envisaged, are required. All values are estimates only, and the final values will depend on the precise works and services required to be delivered, the means of delivery, the way in which projects and project risks materialise, the actual rates of inflation up to completion of the programme, and other factors."
+      },
+      "newValue": {
+       "text": "Network Rail (NR) intends to select suppliers to the Midland Main Line Electrification (MMLE) Partnership Framework for an initial term of 5 years with the option to extend in yearly increments up to a further 5 years.\nThe MMLE programme will extend electric operation on the MML through to Nottingham and Sheffield. To help realise early electrification benefits, Route Section 1 (between Market Harborough to Wigston South) has been delivered separately from the remaining route sections as a continuation of the existing programme. \nThe scope of this procurement is for the next stage of the electrification between Wigston and Nottingham out to Sheffield. \nOne key MMLE objective is 'delivery on spend per single track kilometre (\u00a3/STK) target'. The recently commissioned London to Corby electrification was delivered at a rate of \u00a33.7m per STK with the application of SPEED principles. The next stage of electrification is committed to achieving a rate of \u00a32.5m per STK through collective delivery of the MMLE objectives, using of the partnering arrangements. \nThe Framework shall be split into the 4 work disciplines across the following delivery lots: Lot 1 - Power & Distribution; Lot 2 - Structures & Civils; Lot 3 - OLE & Integration; Lot 4 - Signalling & Telecoms. There will be 1 Partner plus up to 2 pre-qualified reserve suppliers appointed to Lots 1, 2, 3 & 4. Reserve suppliers have been included to achieve appropriate resilience in delivery and to ensure business contingency. It is intended that reserve suppliers are not awarded a framework in the first instance, but should a framework supplier become insolvent, fall below required performance levels or other such event, then a reserve supplier would be engaged. The detail of this process will be confirmed at the ITT stage of the procurement.\nTenderers may bid for any number of lots, and be awarded on a maximum of 2 different lots.\nThe Partnership Framework includes a performance-based incentive mechanism to achieve the target STK rate and other MMLE objectives, including health and safety, decarbonisation and social value. Partners will be incentivised both individually and collectively.\nThere will be an opportunity to comment on the contractual documentation at the ITT stage of the procurement. NR will determine which, if any, changes should result in revisions to the Framework based on the objective merit of the proposed changes. The contractual documentation will not be subject to negotiation. Any negotiations will relate to the price element only. Participants will have an opportunity to update their tenders following negotiations. \nPlease note, that the value ranges of each Lot and total estimated value included in this contract notice are indicative only. Despite the \u00a31.2 billion figure included in section II.1.5, NR currently has internal governance approval for a framework value of \u00a3950 million (associated with the main elements of the MMLE works as currently envisaged). The higher value included in this contract notice is not an absolute cap but is indicative of the potential level to which the original budget could increase if additional works and services to that which is currently envisaged, are required. All values are estimates only, and the final values will depend on the precise works and services required to be delivered, the means of delivery, the way in which projects and project risks materialise, the actual rates of inflation up to completion of the programme, and other factors. As such, they are not guaranteed and do not act as a minimum or maximum work value for the programme nor a guarantee as to volume."
+      },
+      "where": {
+       "section": "II.1.4"
+      }
+     }
+    ],
+    "description": "The short description and values for the Lots in the contract notice published on 6th October 2023 have been updated in this corrigendum to align with the figures included in the PQQ Instructions. The value included for Lot 2 in the contract notice contained an additional 0 by mistake. This typo has been corrected and interested organisations should be guided by the estimated Lot values in this Corrigendum (as reflected in the procurement documents) rather than the Contract Notice published on 6th October 2023. If interested organisations have any queries, they should follow the clarification process set out in the Instructions available at https://www.networkrail.bravosolution.co.uk/."
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Network Rail Infrastructure Ltd",
+   "id": "GB-FTS-79855",
+   "identifier": {
+    "legalName": "Network Rail Infrastructure Ltd"
+   },
+   "address": {
+    "streetAddress": "Waterloo General Offices",
+    "locality": "London",
+    "region": "UK",
+    "postalCode": "SE1 8SW",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1908781000",
+    "email": "megan.stirrup@networkrail.co.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.networkrail.co.uk/",
+    "buyerProfile": "https://www.networkrail.bravosolution.co.uk/"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-79855",
+  "name": "Network Rail Infrastructure Ltd"
+ },
+ "language": "en"
+}

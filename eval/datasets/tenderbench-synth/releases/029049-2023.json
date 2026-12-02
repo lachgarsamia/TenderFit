@@ -1,0 +1,95 @@
+{
+ "ocid": "ocds-h6vhtk-040204",
+ "id": "029049-2023",
+ "date": "2023-10-03T09:10:31+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "HIA-01570",
+  "legalBasis": {
+   "id": "32014L0025",
+   "scheme": "CELEX"
+  },
+  "title": "Replacement of Aeronautical Ground Lighting (AGL)",
+  "classification": {
+   "scheme": "CPV",
+   "id": "45235000",
+   "description": "Construction work for airfields, runways and manoeuvring surfaces"
+  },
+  "mainProcurementCategory": "works",
+  "description": "Replacement of Aeronautical Ground Lighting (AGL):\nLot 1 - Inverness Airport\nLot 2 - Kirkwall Airport",
+  "amendments": [
+   {
+    "id": "3",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-10-27T12:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-11-10T12:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2023-10-27T12:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-11-10T12:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.7",
+       "label": "Conditions for opening of tenders"
+      }
+     }
+    ],
+    "description": "Project team agrees to an extension following requests from tenderers to extend the deadline."
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Highlands and Islands Airports Limited",
+   "id": "GB-FTS-100",
+   "identifier": {
+    "legalName": "Highlands and Islands Airports Limited"
+   },
+   "address": {
+    "streetAddress": "Head Office, Inverness Airport",
+    "locality": "Inverness",
+    "region": "UKM6",
+    "postalCode": "IV2 7JB",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1667462445",
+    "email": "procurement@hial.co.uk",
+    "faxNumber": "+44 1667464300"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.hial.co.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA13542"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-100",
+  "name": "Highlands and Islands Airports Limited"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000745079"
+  }
+ ],
+ "language": "en"
+}

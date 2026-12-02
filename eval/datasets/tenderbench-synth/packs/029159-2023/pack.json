@@ -1,0 +1,38 @@
+{
+ "id": "029159-2023",
+ "ocid": "ocds-h6vhtk-04079b",
+ "title": "Address Tracing and Mortality Screening \u2013 Member Data Services",
+ "category": "services",
+ "today": "2023-10-03",
+ "deadline": "2023-11-03",
+ "releases": [
+  "releases/029159-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "029197-2023",
+   "release": "releases/029197-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "Time limit",
+     "old": "2023-11-03 14:00",
+     "new": "2023-11-06 14:00"
+    }
+   ],
+   "new_deadline": "2023-11-06"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKM75"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [],
+ "portal": "https://www.publictendersscotland.publiccontractsscotland.gov.uk/esop/pts-host/public/pts/web/login.html",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/029159-2023"
+}

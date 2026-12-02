@@ -1,0 +1,220 @@
+{
+ "ocid": "ocds-h6vhtk-03b7e2",
+ "id": "029642-2023",
+ "date": "2023-10-09T09:24:50+01:00",
+ "tag": [
+  "tender"
+ ],
+ "description": "1.The Council shall obtain a Creditsafe credit check and will score bidders accordingly:\n71 - 100 Very Low Risk \u2013 Accept\n51 - 70 Low Risk - Accept\n30 - 50 Moderate Risk \u2013 subject to further discussion internally with the option to reject.\n21-29 High Risk \u2013 subject to further discussion internally with the option to reject.\n1-20 Very High Risk \u2013 Reject.\n*The following applies if no credit check can be undertaken:\n2. Please state current turnover (if contract value is over 50% of reported turnover, further discussion will be had internally with the option to reject).\n3. If you are under no obligation to publish accounts on Companies House and/or do not have a comprehensive credit rating then provide audited financial accounts for the previous two years. Both quick and current ratios should be a minimum of 1:1.5 for the two successive years. Bidders whose ratios do not meet the minimum criteria will be rejected. Bidders who can provide audited accounts but chose not to do so shall be rejected.\n4. Bidders who have been trading for less than one year and cannot provide audited accounts must submit the cash flow for the current year and a letter from the bank outlining the current cash and credit position for the current year and subsequent year. This will be subject to internal discussion with the option to reject.\n5. If bidder still does not meet the financial criteria for consideration but has a parent company that does, the firm may still be eligible for consideration where their submission is supported by a parent company guarantee.\nIt is a requirement of this contract that bidders hold, or can commit to obtain prior to the commencement of any subsequently awarded contract, the types and levels of insurance indicated below:\nEmployer\u2019s Liability Insurance = GBP10m\nPublic Liability Insurance = GBP5m\nThe buyer is using PCS-Tender to conduct this ITT exercise. The Project code is 25296. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2343\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nSpecific Community Benefits objectives for this procurement are as follows:\n-Fair Work First (FWF)\n-Carbon Reduction\n-Support for Kinship Carers (Lots 1 and 2)\n(SC Ref:746207)",
+ "initiationType": "tender",
+ "tender": {
+  "id": "ocds-h6vhtk-03b7e2",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "2023 -  Aberdeen City - Whole Family Support Services",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "85000000",
+   "description": "Health and social work services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "Aberdeen City Council is seeking to commission whole family support services.\nThe aim is to provide a more integrated approach of support provisions to children, young people (0-18 years) and families whose home address is within the Aberdeen City boundary and times when a child is living outside on a temporary basis. To strengthen and coordinate early intervention services to children, young people, and families with the following needs:\n-Families exposed to trauma\n-Children in conflict with the law\n-Children on the edge of care\n-Children with disabilities\nAs part of the stakeholder engagement, those with lived experience were asked to complete a short questionnaire (supported by their services). The themes which were identified as important to those with lived experience included:\n-Support Services in community\n-Emotional support for parents and children\n-Affordable activities for Children\n-Financial and practical support\n-Support with children who are not attending school\n-Early mental health support\n-Support with sensory needs and children with neurodiversity/ learning disability\nThe contract term is for two years with a three-year optional extension (2+1+1+1).",
+  "value": {
+   "amount": 7036312,
+   "currency": "GBP"
+  },
+  "lots": [
+   {
+    "id": "1",
+    "title": "Fit Like Family Wellbeing",
+    "description": "Aberdeen City Council require a Service Provider to provide a service for:\n1.Fit Like Family Wellbeing Team\n2.New Scots Early Involvement Support\nThe Service Provider will work with the Fit Like Partnership to deliver on the core aims and principles in a coordinated integrated system of support. Meeting families where they are at and offer support with a family first, strength-based approach.\nThe Service Provider will provide targeted help for families, children and young people which reduce the need for social work by supporting their identified needs, including but not limited to:\n-Parenting routines and boundaries, financial concerns, lack of access to employability skills, unsatisfactory living conditions and low-level mental health issues impacting on confidence and self-esteem.\n-Providing whole family support to families with children who have unmet additional support needs which are social in nature and require support to avoid escalation into Social Work with Disabilities team.  Working in collaboration with local improvement groups to improve pathways and support for children and their families with ASN & Disabilities. Examples of the level of need include (but are not limited to):\n-a young person/child and family with a diagnosis/awaiting diagnosis;\n-where there is more than one child/young person in the household with a disability;\n-where parents need help in managing routines. These services are not aimed at children and young people who could be described as \u201cstruggling at school\u201d.\n-Supporting children and young people to re-engage with education/life when their mental health/life circumstances get in the way\n-Support to young people who are impacted directly or indirectly by alcohol and substance use\n-Children & Young people Mental health issues (anxiety & Low mood) & emotional regulation support\n-Family Stress, behavioural support needs, child parent violence, self-injury\n-Access to social activities, peer interaction\n-Sibling needs \u2013 whole family support\n-Separated Families, working across households and considering the needs of blended families and their children\u2019s needs.\n-Families advocating their child\u2019s needs and navigate the systems to ensure that they can access the right support.\n-Practical help, and transport support.\n-Financial advice supporting families access wider care services\n-Linking in with community supports to facilitate soft touch connection for parents Additional information: The initial term is for two years, above figure is based on a maximum 5 years. The contract will be 2+1+1+1.\nCore Annual funding is GBP577000 per annum. Years 1 and 2 include additional funding of GBP194613 in relation to the support of New Scots.",
+    "value": {
+     "amount": 3079613,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 720
+    },
+    "status": "active"
+   },
+   {
+    "id": "2",
+    "title": "Targeted Family Support",
+    "description": "Aberdeen City Council require targeted help for families, children and young people services are those which reduce the need for social work Intervention with children, young people and their families by supporting those:\n-at the margin of statutory social work involvement\n-at risk of becoming looked after by the local authority and/or subject to compulsory measures from the Children's Panel\n-who need continued support following a period of social work involvement\n-Children/young people in Conflict with the Law\nBased on current service provision and an expectation that more efficient ways of working will generate more capacity, Service Providers will be expected to work with a minimum of 93 services users at any one time. Additional information: Annual contract value GBP400500.  Initial two year term, plus 3x1 year optional extensions, i.e., 2+1+1+1.\nAbove estimated value figure of GBP2002500 is maximum contract value for full 5 years.",
+    "value": {
+     "amount": 2002500,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 720
+    },
+    "status": "active"
+   },
+   {
+    "id": "3",
+    "title": "Priority Families",
+    "description": "Aberdeen City Council is seeking to procure a Priority Families Service.\nThe key aim is to:\nImprove whole family outcomes through the delivery of family intervention support to families affected by complex and multiple issues which impact on their life outcomes.\nFamilies will be resident in Aberdeen City Council tenancies and be affected by a range of adverse issues and life experiences which impact on their ability to achieve successful life outcomes. The service will provide a significant opportunity for referred families to take time to reflect, assess and commit to proactively build on their strengths to make the necessary changes to improve their lives.\nReferral criteria will typically include anti-social and/or risk-taking behaviour including exploitation, offending, poor mental health/long- term low mood significantly impacting on self-motivation, family functioning and ability to carry out tasks, family breakdown, child/adult conflict, low school attendance and exclusions, communication issues, social isolation, trauma and poor parenting experience.\nThere are 3 key features to the model to which the successful Service Provider will adhere:\n1.Intensive and consistent support by a dedicated Practitioner, appropriate to the level of assessed need.\n2.Small caseloads to ensure Practitioners have the necessary capacity and time to dedicate to families and avoid drift.\n3.A persistent, assertive and practical, hands-on approach to sustaining engagement, support and continued progress. Additional information: The above estimated value figure is for 5 years.  Years 1 and 2 include additional funding of GBP164199 to provide support New Scots.\nAnnual Core Funding is GBP\n2+1+1+1",
+    "value": {
+     "amount": 1954199,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 720
+    },
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "85000000",
+      "description": "Health and social work services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM50"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Aberdeen City"
+    },
+    "relatedLot": "1"
+   },
+   {
+    "id": "2",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "85000000",
+      "description": "Health and social work services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM50"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Aberdeen City"
+    },
+    "relatedLot": "2"
+   },
+   {
+    "id": "3",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "85000000",
+      "description": "Health and social work services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM50"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Aberdeen City"
+    },
+    "relatedLot": "3"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission"
+  ],
+  "submissionMethodDetails": "http://www.publictendersscotland.publiccontractsscotland.gov.uk",
+  "otherRequirements": {
+   "reductionCriteria": "Bidders must confirm that they are appropriately registered with the Care Inspectorate for the services required.\nBidders will be required to provide examples that demonstrate that they have the relevant experience to deliver the services as described. A minimum of two examples will be required."
+  },
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "awardCriteriaDetails": "Open Procedure.\nThe contract will be awarded using MEAT. Quality to Price ratio is 80:20",
+  "tenderPeriod": {
+   "endDate": "2023-11-17T12:00:00Z"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ]
+  }
+ },
+ "parties": [
+  {
+   "name": "Aberdeen City Council",
+   "id": "GB-FTS-757",
+   "identifier": {
+    "legalName": "Aberdeen City Council"
+   },
+   "address": {
+    "streetAddress": "Woodhill House, Westburn Road",
+    "locality": "Aberdeen",
+    "region": "UKM50",
+    "postalCode": "AB16 5GB",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1467539600",
+    "email": "SocialCareCPSS@aberdeencity.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.aberdeencity.gov.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00231",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "REGIONAL_AUTHORITY",
+      "description": "Regional or local authority"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "01",
+      "description": "General public services"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Aberdeen Sheriff Court",
+   "id": "GB-FTS-2502",
+   "identifier": {
+    "legalName": "Aberdeen Sheriff Court"
+   },
+   "address": {
+    "streetAddress": "Castle Street",
+    "locality": "Aberdeen",
+    "postalCode": "AB10 1WP",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1224657200"
+   },
+   "roles": [
+    "reviewBody"
+   ],
+   "details": {
+    "url": "http://www.scotcourts.gov.uk"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-757",
+  "name": "Aberdeen City Council"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000746207"
+  }
+ ],
+ "language": "en"
+}

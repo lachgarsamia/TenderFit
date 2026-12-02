@@ -1,0 +1,144 @@
+{
+ "ocid": "ocds-h6vhtk-03fcc2",
+ "id": "030095-2023",
+ "date": "2023-10-12T12:27:47+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "000-GTCF2864",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "The Provision of Building Trades and Drivers Agency Services",
+  "classification": {
+   "scheme": "CPV",
+   "id": "79600000",
+   "description": "Recruitment services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "Aberdeen City Council is looking for a number of recruitment agencies to source temporary workers for our building trades services and driving requirements.  The resulting Framework Agreement shall be open for use by Aberdeen City Council as well as optional provision to Aberdeenshire Council and the Highland Council as part of the Commercial and Procurement Shared Services.",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-10-17T12:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-10-24T12:00:00+01:00"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2023-10-17T12:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-10-24T12:00:00+01:00"
+      },
+      "where": {
+       "section": "IV.2.7",
+       "label": "Conditions for opening of tenders"
+      }
+     }
+    ],
+    "description": "To allow extra time for bidders at request."
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Aberdeen City Council",
+   "id": "GB-FTS-757",
+   "identifier": {
+    "legalName": "Aberdeen City Council"
+   },
+   "address": {
+    "streetAddress": "Woodhill House, Westburn Road",
+    "locality": "Aberdeen",
+    "region": "UKM50",
+    "postalCode": "AB16 5GB",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1467539600",
+    "email": "cpssprocurement@aberdeencity.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.aberdeencity.gov.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00231"
+   }
+  },
+  {
+   "name": "The Highland Council",
+   "id": "GB-FTS-7940",
+   "identifier": {
+    "legalName": "The Highland Council"
+   },
+   "address": {
+    "streetAddress": "Council Headquarters, Glenurquhart Road",
+    "locality": "Inverness",
+    "region": "UKM6",
+    "postalCode": "IV3 5NX",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1463702563",
+    "email": "cpssprocurement@aberdeencity.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.highland.gov.uk/",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00045"
+   }
+  },
+  {
+   "name": "Aberdeenshire Council",
+   "id": "GB-FTS-756",
+   "identifier": {
+    "legalName": "Aberdeenshire Council"
+   },
+   "address": {
+    "streetAddress": "Woodhill House, Westburn Road",
+    "locality": "Aberdeen",
+    "region": "UKM50",
+    "postalCode": "AB16 5GB",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1467539600",
+    "email": "cpssprocurement@aberdeencity.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.aberdeenshire.gov.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00232"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-757",
+  "name": "Aberdeen City Council"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000744772"
+  }
+ ],
+ "language": "en"
+}
