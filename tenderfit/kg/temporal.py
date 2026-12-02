@@ -137,3 +137,22 @@ def graph_links(conn, version: int, passage: int, profile: int | None, max_hops:
         frontier = following - seen
         seen |= following
     return [hits[k] for k in sorted(hits)][:20]
+
+
+def reusable(conn, verdict: int, old_version: int, new_version: int, passage: int, profile: int | None) -> bool:
+    """A carried verdict stays valid only if every verified edge it could have read is still current at the new version, and
+    no new verified edge now starts at the requirement's own passage. A closed or superseded edge on its path reopens it."""
+    if old_version == new_version:
+        return True
+    read = {r["passage_id"] for r in conn.execute("SELECT passage_id FROM verdict_citation WHERE verdict_id=%s", (verdict,))}
+    row = conn.execute("SELECT retrieval FROM verdict WHERE id=%s", (verdict,)).fetchone()
+    read |= {e["passage_id"] for e in (row["retrieval"] if row and row["retrieval"] else []) if e.get("passage_id")}
+    before = {e["id"] for e in as_of(conn, old_version, profile)}
+    used = {r["edge_id"] for r in conn.execute(
+        "SELECT edge_id FROM kg_evidence WHERE version_id=%s AND passage_id = ANY(%s)", (old_version, sorted(read)))} & before
+    now = {e["id"] for e in as_of(conn, new_version, profile)}
+    if used - now:
+        return False
+    touching = {r["edge_id"] for r in conn.execute(
+        "SELECT edge_id FROM kg_evidence WHERE version_id=%s AND passage_id=%s", (new_version, passage))} & now
+    return touching <= before

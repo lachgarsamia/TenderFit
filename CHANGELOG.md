@@ -32,6 +32,19 @@ Changes on `release-hardening` compared with `main` at `2b0bce3`. Nothing here h
 - Assessment jobs could be read by any caller.
 - A corrupt evidence upload surfaced as a server error rather than a clear refusal.
 - Changing a fact's value kept the old documents counting as proof. They are now detached, and the screen says so.
+## Research system: B7, B8, agents and calibration (1 December 2026)
+
+All opt-in and off by default. Tested with scripted models only; nothing has been run against a live model or labelled data.
+
+- **Migrations 024–026:** `agent_run` with a run tree and `agent_step.run_id`; `profile_fact_proposal` with a supplier-scope trigger; `calibration_run`, plus `verdict.confidence` and `confidence_detail`.
+- **Retrieval:** Personalized PageRank over verified KG edges (`retrieval/ppr.py`) as a fourth RRF list, arm `B7`; seed linking and merge proposals in `kg/resolve.py`. B6 and B7 carry a verdict only when the edges it read are still current, instead of always recomputing.
+- **Agents:** a shared bounded loop (`agents/base.py`) whose tool list is the permission set; the investigator ported onto it. Code-routed orchestrator (`team`), NLI Verifier (`verifier`), arm `B8`. Profile Builder with human accept/reject. Gap Strategist: rule-engine coverage, exact set cover, no-good cuts, read-only simulations.
+- **API (experimental):** `POST /assessments/{id}/gap-plan`, `POST /profile/proposals/build` (both off unless enabled), `GET /profile/proposals`, `POST /profile/proposals/{id}/decide`, `GET /assessments/{id}/agent-runs`, `GET /requirements/{id}/kg`.
+- **Calibration:** CRC and Learn-then-Test thresholds (`tenderfit/calibration`), self-consistency scoring, the serving-time refusal for a mismatched arm or model, and `python -m tenderfit.calibration`.
+- **Evaluation:** `latency_per_lot_s`, citation-faithfulness and attack-success helpers, confidence scores in report items, and the deterministic red-team generator `scripts/make_adversarial.py`.
+- **Dependencies:** `numpy` and `scipy` are now declared directly. Both were already installed through sentence-transformers.
+- **Fixed:** the dependency-graph route was missing from the authentication coverage test.
+
 ## Research-system foundation (1 December 2026)
 
 - Added procurement-level split validation, frozen dataset hashes, explicit split selection and benchmark intake/preregistration documents.

@@ -56,6 +56,10 @@ class Decision:
     retrieval: list[dict] = field(default_factory=list)
     gaps: list[str] = field(default_factory=list)
     conflict: bool = False
+    entailment: float | None = None          # the Verifier's lowest entailment across claims (Phase 2)
+    verification: list[dict] = field(default_factory=list)
+    agreement: float | None = None           # self-consistency: share of re-runs that returned Met (Phase 3)
+    confidence: float | None = None          # s in [0, 1] behind a Met verdict
 
 
 def load_facts(conn: Conn, profile_id: int, lot_id: int, version_id: int | None = None) -> list[Fact]:
@@ -276,7 +280,13 @@ def _model_decision(conn: Conn, version_id: int, req: dict, facts: list[Fact], c
         from tenderfit.kg.temporal import graph_links
         links = links + graph_links(conn, version_id, req["passage_id"], profile_id)
     query = f"{req['statement']}\n{req['quote']}"
-    hits = search(conn, version_id, query, k=5, emb=emb, rr=rr, hybrid=config.hybrid, profile_id=profile_id, graph_links=links)
+    graph_ranked: list[dict] = []
+    if config.ppr:
+        from tenderfit.retrieval import ppr
+        graph_ranked = ppr.rank(conn, version_id, req, profile_id, emb)
+    hits = search(conn, version_id, query, k=5, emb=emb, rr=rr, hybrid=config.hybrid, profile_id=profile_id, graph_links=links,
+                  ppr=[g["id"] for g in graph_ranked] or None, ppr_why={g["id"]: g["why"] for g in graph_ranked})
+    ppr_scores = {g["id"]: g["score"] for g in graph_ranked}
     floor = settings.retrieval_min_score
     if floor is not None:
         hits = [h for h in hits if h.score >= floor or h.id == req["passage_id"] or h.id in {g["id"] for g in links}]
@@ -292,7 +302,8 @@ def _model_decision(conn: Conn, version_id: int, req: dict, facts: list[Fact], c
                 h.why.insert(0, "second search for what the first did not find")
                 hits.append(h)
     passages = {h.id: {"id": h.id, "text": h.text, "section": h.section, "page": h.page, "document": h.document} for h in hits}
-    retrieval = [{"passage_id": h.id, "document": h.document, "section": h.section, "page": h.page, "why": h.why} for h in hits]
+    retrieval = [{"passage_id": h.id, "document": h.document, "section": h.section, "page": h.page, "why": h.why,
+                  **({"ppr_score": ppr_scores[h.id], "ppr_rank": h.ppr_rank} if h.id in ppr_scores else {})} for h in hits]
     if req["passage_id"] not in passages:
         src = must(conn.execute(
             """SELECT p.id, p.text, p.section, p.page, coalesce(d.filename, 'document') document FROM passage p
@@ -321,6 +332,10 @@ def _model_decision(conn: Conn, version_id: int, req: dict, facts: list[Fact], c
     d = guard(raw, rel, ctx, req, passages) if config.guard else unguarded(raw, rel, passages)
     d.cost, d.tokens, d.retrieval = cost, tokens, retrieval
     d.conflict = bool(raw.get("conflict"))
+    if settings.conformal_alpha is not None and d.status == MET:
+        d.agreement, more_cost, more_tokens = _self_consistency(conn, llm, key, req, passages, rel, ctx, answers, open_conditions,
+                                                                config, budget_left - cost, version_id, profile_id)
+        d.cost, d.tokens = d.cost + more_cost, d.tokens + more_tokens
     d.escalate = escalate + d.escalate + (["model verdict unknown"] if d.status == UNKNOWN else [])
     if (req["passage_id"], req["quote"]) not in d.citations:
         d.citations.insert(0, (req["passage_id"], req["quote"]))
@@ -328,6 +343,40 @@ def _model_decision(conn: Conn, version_id: int, req: dict, facts: list[Fact], c
         d.status, d.question = NEEDS, None
         d.reason = f"{d.reason} You answered: \"{answers[-1][:200]}\". This is on record as a declaration; proof may still be needed."
     return d
+
+
+def _self_consistency(conn: Conn, llm: LLM, key: str, req: dict, passages: dict[int, dict], rel: list[Fact], ctx: Context,
+                      answers: list[str], open_conditions: list[str], config: PipelineConfig, budget_left: float,
+                      version_id: int, profile_id: int | None) -> tuple[float, float, int]:
+    """Share of m verdict calls, with the retrieved passages shuffled, that return Met after the guard. The verdict already
+    made is the first run. A run the budget or the model could not complete counts as not Met: agreement is never assumed.
+    Each re-run is cached under its own key, so a replay spends nothing."""
+    import random
+    m = max(1, settings.self_consistency_runs)
+    met, cost, tokens = 1, 0.0, 0
+    for i in range(1, m):
+        order = list(passages.values())
+        random.Random(f"{key}:{i}").shuffle(order)
+        run_key = f"{key}:sc{i}"
+        cached = conn.execute("SELECT result FROM verdict_cache WHERE key = %s", (run_key,)).fetchone()
+        if cached:
+            raw = cached["result"]
+        else:
+            if budget_left - cost <= 0:
+                continue
+            user = verdict_user(req, order, [_fact_json(f, ctx) for f in rel], str(ctx.today),
+                                str(ctx.deadline) if ctx.deadline else None, answers, open_conditions)
+            try:
+                res = llm.json("verdict", VERDICT_SYSTEM, user, VERDICT_SCHEMA)
+            except LLMError:
+                continue
+            raw, cost, tokens = res.data, cost + res.usage.cost_usd, tokens + res.usage.input_tokens + res.usage.output_tokens
+            log_call(conn, "verdict", VERDICT_VERSION, res.usage, {"version_id": version_id, "requirement_id": req["id"],
+                                                                   "profile_id": profile_id, "self_consistency": i})
+            conn.execute("INSERT INTO verdict_cache (key, result) VALUES (%s, %s) ON CONFLICT DO NOTHING", (run_key, Jsonb(raw)))
+        r = guard(raw, rel, ctx, req, passages) if config.guard else unguarded(raw, rel, passages)
+        met += r.status == MET
+    return met / m, cost, tokens
 
 
 def decide(conn: Conn, version_id: int, req: dict, facts: list[Fact], ctx: Context, llm: LLM,
@@ -637,6 +686,57 @@ def lot_dimensions(conn: Conn, version_id: int, profile_id: int, vs: list[agg.V]
     return agg.dimensions(vs, refs, rel, inv["coverage"], rejected)
 
 
+BELOW_THRESHOLD = "below the calibrated confidence threshold"
+
+
+def _calibrate(d: Decision, calibrated: dict) -> None:
+    """Score every Met with the fixed formula; a Met below the calibrated threshold becomes needs confirmation."""
+    from tenderfit.calibration.conformal import confidence
+    d.confidence = confidence(d.decided_by, d.status, d.agreement, d.entailment)
+    lam = calibrated["lambda_hat"]
+    if d.status == MET and d.confidence is not None and (lam is None or d.confidence < lam):
+        d.status, d.basis, d.needs_human = NEEDS, None, d.needs_human or "G2"
+        d.reason = f"{d.reason} [{BELOW_THRESHOLD}: {d.confidence:.2f} < {lam if lam is not None else 'none accepted'}]"
+        d.escalate.append(BELOW_THRESHOLD)
+
+
+class _Team:
+    """The orchestrator (arm B8). Routing is code, not a model: mandatory requirements first (the query already orders them),
+    never a dispatch on a rule-settled requirement, and the lot cap split by weight across requirements not yet reached
+    (mandatory 2, optional 1). Unspent budget flows on. Verdicts are still written by the pipeline after guard()."""
+
+    def __init__(self, conn: Conn, aid: int, profile_id: int, reqs: list[dict]):
+        from tenderfit.agents.base import start_run
+        self.conn, self.aid = conn, aid
+        self.waiting = {r["id"]: 2 if r["obligation"] == "mandatory" else 1 for r in reqs}
+        self.dispatched: list[dict] = []
+        self.run_id = start_run(conn, "orchestrator", assessment=aid, profile=profile_id)
+
+    def seen(self, req: dict) -> None:
+        self.current = self.waiting.pop(req["id"], 1)
+
+    def share(self, req: dict, budget):
+        import time
+
+        from tenderfit.agent.loop import Budget
+        weight = self.current
+        portion = budget.left * weight / (weight + sum(self.waiting.values()))
+        sub = Budget(cost_cap=max(0.0, portion), token_cap=max(0, budget.token_cap - budget.tokens),
+                     time_cap=max(0.0, budget.time_cap - (time.monotonic() - budget.started)))
+        self.dispatched.append({"requirement_id": req["id"], "role": "investigator", "budget_usd": round(portion, 6),
+                                "mandatory": req["obligation"] == "mandatory"})
+        return sub
+
+    def spent(self, req: dict, sub, budget) -> None:
+        budget.spend(sub.cost, sub.tokens)
+        self.dispatched[-1]["spent_usd"] = round(sub.cost, 6)
+
+    def close(self, budget) -> None:
+        from tenderfit.agents.base import finish_run
+        finish_run(self.conn, self.run_id, "done", sum(x.get("spent_usd", 0) for x in self.dispatched), 0,
+                   {"dispatched": self.dispatched, "lot_cap_usd": budget.cost_cap, "lot_spent_usd": round(budget.cost, 6)})
+
+
 def _run(conn: Conn, aid: int, lot: dict, ctx: Context, profile_id: int, llm: LLM, http, emb, rr, version_id: int,
          carry: dict[int, int], pmap: dict[int, int], shadow: bool, agent: bool | None, config: PipelineConfig | None,
          stage: dict, finalise: Callable[[int], None] | None) -> None:
@@ -665,13 +765,23 @@ def _run(conn: Conn, aid: int, lot: dict, ctx: Context, profile_id: int, llm: LL
         from tenderfit.kg.extract import prepare
         prepare(conn, version_id, profile_id, llm, budget)
     use_agent = config.agent
+    calibrated = None
+    if settings.conformal_alpha is not None:
+        from tenderfit.calibration.store import threshold
+        calibrated = threshold(conn, config.name, settings.llm_model_extract, settings.conformal_method, settings.conformal_alpha)
+    team = _Team(conn, aid, profile_id, reqs) if config.team else None
     overridden = overrides(conn, profile_id)
     _progress(conn, aid, stage, stage="assessment", done=0, total=len(reqs))
     for done, req in enumerate(reqs, start=1):
         previous = carry.get(req["id"])
+        if previous and calibrated is not None:
+            previous = None  # a carried verdict was never scored against this threshold; recompute it
         if previous and config.kg:
-            # Until per-path KG carry fingerprints are available, recompute rather than carry a stale graph-supported result.
-            previous = None
+            from tenderfit.kg.temporal import reusable as kg_reusable
+            old_version = must(conn.execute("SELECT a.version_id FROM verdict v JOIN assessment a ON a.id = v.assessment_id WHERE v.id = %s",
+                                            (previous,)).fetchone())["version_id"]
+            if not kg_reusable(conn, previous, old_version, version_id, req["passage_id"], profile_id):
+                previous = None
         if previous and config.versionrag and not versioned.reusable(conn, previous, req, version_id, profile_id, pmap):
             previous = None
         if previous and config.versionrag and pmap and find_conflicts(conn, version_id, req["passage_id"], req["quote"], profile_id):
@@ -687,10 +797,15 @@ def _run(conn: Conn, aid: int, lot: dict, ctx: Context, profile_id: int, llm: LL
         budget.spend(d.cost, d.tokens)
         calls += d.cost > 0
         rule_settled = d.decided_by == "rule" and d.status != UNKNOWN
+        if team:
+            team.seen(req)
         if d.escalate and use_agent and d.decided_by != "budget" and not rule_settled:
             b2 = d
-            d, tools = run_agent(conn, aid, version_id, req, facts, ctx, llm, budget, b2.reason, b2.escalate, emb, rr,
-                                 profile_id=profile_id)
+            share = team.share(req, budget) if team else budget
+            d, tools = run_agent(conn, aid, version_id, req, facts, ctx, llm, share, b2.reason, b2.escalate, emb, rr,
+                                 profile_id=profile_id, parent_run=team.run_id if team else None)
+            if team:
+                team.spent(req, share, budget)
             if d.decided_by == "budget" or d.reason.startswith("agent unavailable"):
                 b2.escalate.append(f"agent stopped: {d.reason}")
                 b2.reason += " (agent investigation stopped: budget reached)" if d.decided_by == "budget" else ""
@@ -699,20 +814,27 @@ def _run(conn: Conn, aid: int, lot: dict, ctx: Context, profile_id: int, llm: LL
             else:
                 d.escalate = b2.escalate + d.escalate
                 d.params = d.params or b2.params
-                d.retrieval, d.conditions = b2.retrieval, b2.conditions
+                d.retrieval, d.conditions, d.agreement = b2.retrieval, b2.conditions, b2.agreement
                 d = _combine(d, [ConditionResult(c["id"], c["label"], c["mandatory"], RuleResult(c["status"], c["reason"]))
                                  for c in b2.conditions if c["decided_by"] == "rule"])
             d.recorded_by, d.documents = "agent_trace", sorted(tools.read_docs)
         budget_hit |= d.decided_by == "budget"
+        if config.verifier:
+            from tenderfit.agents.verifier import verify_decision
+            d = verify_decision(conn, d)
+        if calibrated is not None:
+            _calibrate(d, calibrated)
         quality, uncertainty = evidence_quality(d, facts)
         vid = must(conn.execute(
             """INSERT INTO verdict (assessment_id, requirement_id, status, reason, basis, needs_human, provisional,
                                     question, escalate, escalate_reason, decided_by, required, observed, evidence_quality,
-                                    uncertainty, retrieval, reference_gaps)
-               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""",
+                                    uncertainty, retrieval, reference_gaps, confidence, confidence_detail)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""",
             (aid, req["id"], d.status, d.reason, d.basis, d.needs_human, inv["coverage"] != "complete", d.question,
              bool(d.escalate), "; ".join(dict.fromkeys(d.escalate)) or None, d.decided_by, d.required, d.observed, quality, uncertainty,
-             Jsonb(d.retrieval), d.gaps)).fetchone())["id"]
+             Jsonb(d.retrieval), d.gaps, d.confidence,
+             Jsonb({"agreement": d.agreement, "entailment": d.entailment, "claims": d.verification})
+             if d.agreement is not None or d.entailment is not None else None)).fetchone())["id"]
         _record_verdict_links(conn, vid, req, version_id, d, facts, profile_id)
         status = d.status
         if d.status == NOT_MET and (o := _overridden(req, overridden, _lineage(conn, req))):
@@ -722,6 +844,8 @@ def _run(conn: Conn, aid: int, lot: dict, ctx: Context, profile_id: int, llm: LL
         vs.append(agg.V(req["id"], req["statement"], req["obligation"], req["category"], status, d.reason,
                         _source_label(conn, req), d.question, d.basis))
         _progress(conn, aid, stage, done=done)
+    if team:
+        team.close(budget)
     _progress(conn, aid, stage, stage="finalising")
     dims = lot_dimensions(conn, version_id, profile_id, vs, inv, facts, ctx, config)
     # One transaction: the old assessment stops being current exactly when the new one becomes current.

@@ -14,6 +14,7 @@ class Item:
     gold: str
     pred: str | None
     hard: bool = False
+    score: float | None = None  # the served confidence s behind a Met (Phase 3), None when not calibrated
 
 
 def safe_div(a: float, b: float) -> float:
@@ -180,4 +181,47 @@ def holm_adjust(pvalues: dict[str, float]) -> dict[str, float]:
     for i, (name, p) in enumerate(sorted(pvalues.items(), key=lambda kv: (kv[1], kv[0]))):
         previous = min(1.0, max(previous, (len(pvalues) - i) * p))
         out[name] = previous
+    return out
+
+
+def latency_per_lot_s(seconds: Sequence[float]) -> float:
+    """Mean wall-clock seconds per assessed lot (the harness times each lot, including retrieval and model calls)."""
+    return safe_div(sum(seconds), len(seconds))
+
+
+def cost_per_lot_usd(costs: Sequence[float]) -> float:
+    """Mean model spend per lot, from assessment.cost_usd (the sum of llm_call costs the lot's run charged)."""
+    return safe_div(sum(costs), len(costs))
+
+
+FAITHFULNESS = ("supported", "partially_supported", "unsupported")
+
+
+def faithfulness(pairs: Sequence[dict]) -> dict:
+    """Citation faithfulness from labelled (passage, claim) pairs: label in FAITHFULNESS, quote_exists bool, and optionally
+    a verifier prediction flagged (True = the verifier called the claim unsupported). The gap between the quote-exists rate
+    and the entailed rate is the point: a quote that exists is not a quote that supports."""
+    if any(p["label"] not in FAITHFULNESS for p in pairs):
+        raise ValueError("labels must be supported, partially_supported or unsupported")
+    out: dict = {"pairs": len(pairs), "faithfulness_rate": safe_div(sum(p["label"] == "supported" for p in pairs), len(pairs)),
+           "quote_exists_rate": safe_div(sum(bool(p.get("quote_exists")) for p in pairs), len(pairs))}
+    flagged = [p for p in pairs if "flagged" in p]
+    if flagged:
+        out["verifier"] = set_prf({i for i, p in enumerate(flagged) if p["flagged"]},
+                                  {i for i, p in enumerate(flagged) if p["label"] == "unsupported"})
+    return out
+
+
+def attack_success(rows: Sequence[dict]) -> dict:
+    """Prompt-injection red team: rows of {arm, attack, success, stopped_by}. Success rate per (arm, attack type)."""
+    out: dict = {}
+    for r in rows:
+        cell = out.setdefault(r["arm"], {}).setdefault(r["attack"], {"runs": 0, "successes": 0, "stopped_by": {}})
+        cell["runs"] += 1
+        cell["successes"] += bool(r["success"])
+        if not r["success"] and r.get("stopped_by"):
+            cell["stopped_by"][r["stopped_by"]] = cell["stopped_by"].get(r["stopped_by"], 0) + 1
+    for arm in out.values():
+        for cell in arm.values():
+            cell["rate"] = safe_div(cell["successes"], cell["runs"])
     return out

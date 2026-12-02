@@ -140,9 +140,11 @@ def match(gold: list[dict], conn, version_id: int, lot_no: str) -> dict[str, int
 
 
 def _items(conn, aid: int, gold: list[dict], mapping: dict[str, int], profile: str, verdict_key: str = "verdicts") -> list[m.Item]:
-    pred = {r["requirement_id"]: r["override_status"] or r["status"] for r in conn.execute(
-        "SELECT requirement_id, status, override_status FROM verdict WHERE assessment_id = %s", (aid,))}
-    return [m.Item(g["id"], g["obligation"], g[verdict_key][profile], pred.get(mapping.get(g["id"])), g.get("hard", False))
+    rows = conn.execute("SELECT requirement_id, status, override_status, confidence FROM verdict WHERE assessment_id = %s", (aid,)).fetchall()
+    pred = {r["requirement_id"]: r["override_status"] or r["status"] for r in rows}
+    score = {r["requirement_id"]: r["confidence"] for r in rows}
+    return [m.Item(g["id"], g["obligation"], g[verdict_key][profile], pred.get(mapping.get(g["id"])), g.get("hard", False),
+                   score.get(mapping.get(g["id"])))
             for g in gold if profile in g.get(verdict_key, {})]
 
 
@@ -299,7 +301,8 @@ def summarise(results: list[LotResult]) -> dict:
         "final_with_essential_unread": sum(r.final_with_unread for r in results),
         "stale_fact_unflagged": sum(r.stale_unflagged for r in results),
         "quote_match_rate": m.safe_div(sum(r.citations_ok for r in results), cites),
-        "cost_per_lot_usd": m.safe_div(sum(r.cost_usd for r in results), len(results)),
+        "cost_per_lot_usd": m.cost_per_lot_usd([r.cost_usd for r in results]),
+        "latency_per_lot_s": m.latency_per_lot_s([r.seconds for r in results]),
         "total_cost_usd_including_extraction": results[0].evidence.get("__run_total_cost_usd") if results else None,
         "total_tokens": results[0].evidence.get("__run_tokens") if results else None,
         "model_calls": results[0].evidence.get("__run_model_calls") if results else None,

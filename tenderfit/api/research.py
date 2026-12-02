@@ -1,0 +1,148 @@
+"""Experimental research endpoints (Phases 1a-3). Each is off unless an operator turns it on, and none writes a verdict."""
+from datetime import date
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+
+from tenderfit.agent.loop import Budget
+from tenderfit.api.assessments import enqueue_assess
+from tenderfit.api.deps import Identity, current_profile, current_user
+from tenderfit.config import settings
+from tenderfit.db import connect
+from tenderfit.profile import service as profiles
+from tenderfit.simulation.changes import SimulationConflict, SimulationNotFound
+
+router = APIRouter()
+
+
+def _enabled(flag: bool, name: str) -> None:
+    if not flag:
+        raise HTTPException(404, f"{name} is an experiment and is not enabled on this server")
+
+
+class ActionIn(BaseModel):
+    change: dict
+    cost_gbp: Annotated[float, Field(ge=0)]
+    lead_days: Annotated[int, Field(ge=0)]
+    rationale: str = Field(default="", max_length=500)
+    estimated: bool = True
+
+
+class GapPlanIn(BaseModel):
+    actions: list[ActionIn] | None = Field(default=None, max_length=20)
+
+
+@router.post("/assessments/{assessment_id}/gap-plan")
+def gap_plan(assessment_id: int, body: GapPlanIn, profile_id: int = Depends(current_profile)):
+    """The cheapest verified set of profile actions that clears the lot's failing mandatory requirements, checked by the rule
+    engine in read-only simulations. Give actions to cost your own options; otherwise the model proposes them."""
+    _enabled(settings.gap_plan_enabled, "the gap planner")
+    from tenderfit.agents import gap
+    from tenderfit.llm import default_llm
+    with connect() as conn:
+        try:
+            given = [a.model_dump() for a in body.actions] if body.actions is not None else None
+            return gap.plan(conn, profile_id, assessment_id, llm=None if given is not None else default_llm(), actions=given,
+                            budget=Budget(cost_cap=settings.simulation_agent_session_usd))
+        except SimulationNotFound as e:
+            raise HTTPException(404, str(e)) from None
+        except SimulationConflict as e:
+            raise HTTPException(409, str(e)) from None
+
+
+@router.post("/profile/proposals/build")
+def build_proposals(profile_id: int = Depends(current_profile)):
+    """Read the supplier's uploaded files and propose facts. Nothing enters the profile until a person accepts it."""
+    _enabled(settings.profile_builder_enabled, "the profile builder")
+    from tenderfit.agents import profile_builder
+    from tenderfit.llm import default_llm
+    with connect() as conn:
+        out = profile_builder.build(conn, profile_id, default_llm())
+        conn.commit()
+        return out
+
+
+@router.get("/profile/proposals")
+def list_proposals(status: str | None = None, profile_id: int = Depends(current_profile)):
+    from tenderfit.agents import profile_builder
+    with connect() as conn:
+        return profile_builder.proposals(conn, profile_id, status)
+
+
+class ProposalDecision(BaseModel):
+    accept: bool
+    label: str | None = Field(default=None, max_length=300)
+    value: dict | None = None
+    valid_until: date | None = None
+
+
+@router.post("/profile/proposals/{proposal_id}/decide")
+def decide_proposal(proposal_id: int, body: ProposalDecision, profile_id: int = Depends(current_profile),
+                    me: Identity = Depends(current_user)):
+    from tenderfit.agents import profile_builder
+    with connect() as conn:
+        try:
+            out = profile_builder.decide(conn, profile_id, proposal_id, body.accept, me.email, label=body.label,
+                                         value=body.value, valid_until=body.valid_until)
+        except profiles.ProfileError as e:
+            raise HTTPException(422 if "not found" not in str(e) else 404, str(e)) from None
+        jobs: list[int] = []
+        if out["status"] == "accepted":
+            pairs = [(r["lot_id"], profile_id) for r in conn.execute(
+                """SELECT DISTINCT lot_id FROM assessment WHERE profile_id = %s AND status = 'done' AND NOT superseded AND NOT shadow""",
+                (profile_id,))]
+            conn.commit()
+            jobs = enqueue_assess(conn, pairs, "proposed fact accepted")
+        conn.commit()
+        return {**out, "jobs": jobs}
+
+
+@router.get("/assessments/{assessment_id}/agent-runs")
+def agent_runs(assessment_id: int, profile_id: int = Depends(current_profile)):
+    """The run tree: which agent started which, what each spent and how it ended."""
+    from tenderfit.agents.base import run_tree
+    with connect() as conn:
+        owned = conn.execute("SELECT 1 FROM assessment WHERE id = %s AND profile_id = %s", (assessment_id, profile_id)).fetchone()
+        if not owned:
+            raise HTTPException(404, "assessment not found")
+        return run_tree(conn, assessment_id)
+
+
+@router.get("/requirements/{requirement_id}/kg")
+def requirement_kg(requirement_id: int, profile_id: int = Depends(current_profile)):
+    """The requirement's REQUIRES timeline across notice versions, and its two-hop neighbourhood at the current version.
+    Unverified edges are included for transparency and marked; verdicts never read them."""
+    from tenderfit.kg.temporal import as_of
+    with connect() as conn:
+        conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        req = conn.execute("""SELECT r.id, r.passage_id, r.version_id, nv.ocid FROM requirement r
+            JOIN notice_version nv ON nv.id = r.version_id
+            WHERE r.id = %s AND (r.owner_profile_id IS NULL OR r.owner_profile_id = %s)""", (requirement_id, profile_id)).fetchone()
+        if not req:
+            raise HTTPException(404, "requirement not found")
+        versions = conn.execute("""SELECT id, release_id, published_at FROM notice_version WHERE ocid = %s
+                                   ORDER BY published_at, release_id""", (req["ocid"],)).fetchall()
+        source = {r["edge_id"] for r in conn.execute("SELECT edge_id FROM kg_evidence WHERE passage_id = %s", (req["passage_id"],))}
+        timeline = []
+        for v in versions:
+            for e in as_of(conn, v["id"], profile_id, include_unverified=True):
+                if e["type"] == "REQUIRES" and (e["id"] in source or e["supersedes"] in source):
+                    timeline.append({"version_id": v["id"], "release_id": v["release_id"], "published_at": v["published_at"],
+                                     "edge_id": e["id"], "value": e["target"], "quote": e["quote"], "status": e["status"],
+                                     "tier": e["tier"], "supersedes": e["supersedes"]})
+        current = as_of(conn, req["version_id"], profile_id, include_unverified=True)
+        start = {e["from_node"] for e in current if e["id"] in source}
+        frontier, seen, edges = set(start), set(start), []
+        for _ in range(2):
+            following = set()
+            for e in current:
+                if e["from_node"] in frontier or e["to_node"] in frontier:
+                    edges.append({"id": e["id"], "type": e["type"], "from": e["from_node"], "to": e["to_node"], "status": e["status"],
+                                  "tier": e["tier"], "failed_check": e["failed_check"], "quote": e["quote"],
+                                  "source": e["source"], "target": e["target"]})
+                    following |= {e["from_node"], e["to_node"]}
+            frontier = following - seen
+            seen |= following
+        unique = list({e["id"]: e for e in edges}.values())
+        return {"requirement_id": requirement_id, "timeline": timeline, "neighbourhood": unique}

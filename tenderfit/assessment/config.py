@@ -14,12 +14,17 @@ class PipelineConfig:
     corrective: bool = True  # search again for unresolved references, and abstain when evidence stays insufficient
 
     versionrag: bool = False
-    kg: bool = False
+    kg: bool = False         # verified temporal knowledge-graph links (Phase 1a)
+    ppr: bool = False        # Personalized PageRank over the verified graph as a fourth RRF list (Phase 1b)
+    team: bool = False       # code-routed orchestrator with per-requirement investigator budgets (Phase 2)
+    verifier: bool = False   # NLI check that cited passages do not contradict the reasoning (Phase 2)
 
 
 # Experiment arms. Each is reachable from a setting; none has been shown to beat another until an experiment says so.
 BASELINES = {
     "B6": PipelineConfig("B6", corrective=False, kg=True),
+    "B7": PipelineConfig("B7", corrective=False, kg=True, ppr=True),
+    "B8": PipelineConfig("B8", corrective=False, kg=True, ppr=True, agent=True, team=True, verifier=True),
     "VersionRAG": PipelineConfig("VersionRAG", versionrag=True),
     "B0": PipelineConfig("B0", rules=False, guard=False, graph=False, corrective=False),
     "B1": PipelineConfig("B1", graph=False, corrective=False),

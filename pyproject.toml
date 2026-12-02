@@ -17,6 +17,8 @@ dependencies = [
     "sentence-transformers>=3.0",
     "pgvector>=0.3",
     "argon2-cffi>=23.1",
+    "numpy>=1.26",  # already installed with sentence-transformers; declared because ppr.py imports it directly
+    "scipy>=1.11",  # likewise: sparse matrices for Personalized PageRank
 ]
 
 [project.optional-dependencies]

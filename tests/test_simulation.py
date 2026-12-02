@@ -132,7 +132,8 @@ def test_simulation_state_lives_only_in_simulation_tables(base):
 
 # The API module that exposes simulations and the worker that runs the what-if agent's jobs are the deliberate exceptions;
 # anything else that imports them fails.
-SIMULATION_ENTRY_POINTS = {"tenderfit/api/simulations.py", "tenderfit/jobs/worker.py"}
+# The Gap Strategist is Mode B by design: it plans through read-only rules-only simulations, never a live write.
+SIMULATION_ENTRY_POINTS = {"tenderfit/api/simulations.py", "tenderfit/jobs/worker.py", "tenderfit/agents/gap.py", "tenderfit/api/research.py"}
 
 
 def test_mode_a_code_never_imports_the_simulation_package():
