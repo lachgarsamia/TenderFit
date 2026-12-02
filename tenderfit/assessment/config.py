@@ -18,6 +18,7 @@ class PipelineConfig:
     kg_entailment: bool = False  # also require the NLI model to find each LLM edge entailed by its quote (KG ablation)
     ppr: bool = False        # Personalized PageRank over the verified graph as a fourth RRF list (Phase 1b)
     team: bool = False       # code-routed orchestrator with per-requirement investigator budgets (Phase 2)
+    team_plan: bool = False  # the model may choose order and budget shares among uncertain requirements; code enforces the policy
     verifier: bool = False   # NLI check that cited passages do not contradict the reasoning (Phase 2)
 
 
@@ -26,7 +27,7 @@ BASELINES = {
     "B6": PipelineConfig("B6", corrective=False, kg=True),
     "B6-entail": PipelineConfig("B6-entail", corrective=False, kg=True, kg_entailment=True),
     "B7": PipelineConfig("B7", corrective=False, kg=True, ppr=True),
-    "B8": PipelineConfig("B8", corrective=False, kg=True, ppr=True, agent=True, team=True, verifier=True),
+    "B8": PipelineConfig("B8", corrective=False, kg=True, ppr=True, agent=True, team=True, team_plan=True, verifier=True),
     "VersionRAG": PipelineConfig("VersionRAG", versionrag=True),
     "B0": PipelineConfig("B0", rules=False, guard=False, graph=False, corrective=False),
     "B1": PipelineConfig("B1", graph=False, corrective=False),

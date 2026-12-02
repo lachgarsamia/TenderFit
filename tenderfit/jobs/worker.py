@@ -78,9 +78,14 @@ def run_simulation_agent(conn: Conn, payload: dict) -> dict:
     return {"simulation_id": payload["simulation_id"], "outcome": out["outcome"]}
 
 
+def run_team_subagent(conn: Conn, payload: dict) -> dict:
+    from tenderfit.agents.orchestrator import run_subagent
+    return run_subagent(conn, payload)
+
+
 HANDLERS = {"import": run_import_job, "assess": run_assess_job, "daily_check": run_daily_check,
             "detect_changes": run_detect_changes, "shadow_full": run_shadow_full, "profile_change": run_profile_change,
-            "simulation_agent": run_simulation_agent}
+            "simulation_agent": run_simulation_agent, "team_subagent": run_team_subagent}
 
 
 def schedule_daily_check(conn: Conn, now: datetime) -> int | None:

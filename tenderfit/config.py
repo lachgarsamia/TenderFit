@@ -41,6 +41,7 @@ class Settings(BaseSettings):
     login_max_failures: int = 10
     login_lockout_minutes: int = 15
     # Research arms (Phases 1b-3). All off by default; each is an experiment until an evaluation says otherwise.
+    team_queue: bool = False                  # run the orchestrator's sub-agents as parallel worker jobs (arm B8)
     ppr_damping: float = 0.5                  # d in PPR; tuned only on the development split (eval tune-ppr)
     nli_model: str = "cross-encoder/nli-deberta-v3-base"
     verifier_contradiction: float = 0.5       # a claim contradicted above this lowers Met to needs confirmation
