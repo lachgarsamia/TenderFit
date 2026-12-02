@@ -1,0 +1,20 @@
+{
+ "benchmark": "musique",
+ "git_sha": "8c465cb6bda52b17904d7d46d65d0fcd15dda727",
+ "created": "2026-12-02T02:36:12Z",
+ "split": "dev (answerable)",
+ "n": 500,
+ "seed": 20261202,
+ "ids_file": "eval/public/musique_dev_subset_ids.txt",
+ "models": {
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2"
+ },
+ "ppr_damping": 0.5,
+ "questions_with_a_title_seed": 321,
+ "recall": {
+  "dense@2": 0.437,
+  "dense@5": 0.648,
+  "dense+ppr@2": 0.479,
+  "dense+ppr@5": 0.6705
+ }
+}

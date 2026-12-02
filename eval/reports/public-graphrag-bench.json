@@ -1,0 +1,38 @@
+{
+ "benchmark": "graphrag-bench",
+ "git_sha": "e239d508572e89f49428b6ecaf1019ec6b5887d6",
+ "created": "2026-12-02T02:43:50Z",
+ "subset": "Medical",
+ "questions": 2062,
+ "models": {
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2"
+ },
+ "chunking": {
+  "chars": 1200,
+  "overlap": 200,
+  "chunks": 1053
+ },
+ "gold": "lexical: chunk with the largest share of the evidence sentence's words",
+ "evidence_sentences": 8175,
+ "evidence_verbatim_in_corpus": 43,
+ "evidence_recall_at_5": 0.4212,
+ "by_question_type": {
+  "Complex Reasoning": {
+   "n": 509,
+   "evidence_recall_at_5": 0.395
+  },
+  "Contextual Summarize": {
+   "n": 289,
+   "evidence_recall_at_5": 0.3934
+  },
+  "Creative Generation": {
+   "n": 166,
+   "evidence_recall_at_5": 0.1101
+  },
+  "Fact Retrieval": {
+   "n": 1098,
+   "evidence_recall_at_5": 0.4877
+  }
+ },
+ "not_run": "generation metrics (answer accuracy, faithfulness) need a model judge; graph retrieval needs KG extraction"
+}

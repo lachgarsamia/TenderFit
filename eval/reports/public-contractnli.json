@@ -1,0 +1,62 @@
+{
+ "benchmark": "contractnli",
+ "git_sha": "8c465cb6bda52b17904d7d46d65d0fcd15dda727",
+ "created": "2026-12-02T02:43:00Z",
+ "split": "test",
+ "documents": 123,
+ "models": {
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+  "nli": "cross-encoder/nli-deberta-v3-base"
+ },
+ "settings": {
+  "top_k_spans": 3,
+  "entailment_threshold": 0.5,
+  "contradiction_threshold": 0.5
+ },
+ "retrieved_spans": {
+  "accuracy": 0.5428,
+  "macro_f1": 0.4723,
+  "per_label": {
+   "Entailment": {
+    "precision": 0.8275,
+    "recall": 0.3915,
+    "f1": 0.5316,
+    "support": 968
+   },
+   "Contradiction": {
+    "precision": 0.1902,
+    "recall": 0.3545,
+    "f1": 0.2476,
+    "support": 220
+   },
+   "NotMentioned": {
+    "precision": 0.5544,
+    "recall": 0.7508,
+    "f1": 0.6378,
+    "support": 903
+   }
+  },
+  "n": 2091
+ },
+ "oracle_spans_two_way": {
+  "accuracy": 0.8409,
+  "macro_f1": 0.7784,
+  "per_label": {
+   "Entailment": {
+    "precision": 0.9577,
+    "recall": 0.8419,
+    "f1": 0.8961,
+    "support": 968
+   },
+   "Contradiction": {
+    "precision": 0.546,
+    "recall": 0.8364,
+    "f1": 0.6607,
+    "support": 220
+   }
+  },
+  "n": 1188
+ },
+ "majority_baseline_accuracy": 0.4629,
+ "ids_sha256": "66526e7e1353d40f9ce98c46ea491d82c3f56b15785d83edf6abe411500204a0"
+}
