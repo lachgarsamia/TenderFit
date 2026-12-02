@@ -116,6 +116,7 @@ const ICONS: Record<string, string> = {
   clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-1 2v6l5 3 1-1.7-4-2.3V7z",
   building: "M4 21V5l8-3 8 3v16h-6v-5h-4v5zm4-12h2V7H8zm6 0h2V7h-2zm-6 4h2v-2H8zm6 0h2v-2h-2z",
   clipboard: "M9 3h6l1 2h3v16H5V5h3zm1 2-.5 1h5l-.5-1zM8 10h8v2H8zm0 4h8v2H8z",
+  chart: "M4 20V4h2v14h14v2zm4-4v-5h2v5zm4 0V8h2v8zm4 0v-3h2v3z",
   external: "M14 4h6v6h-2V7.4l-7.3 7.3-1.4-1.4L16.6 6H14zM5 6h6v2H7v9h9v-4h2v6H5z",
 };
 

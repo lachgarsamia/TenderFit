@@ -20,7 +20,7 @@ def evidence_pdf(title: str, lines: list[str]) -> bytes:
 
 def _evidence(conn, pid, kind, filename, title, lines, fact_id, quote, **kw):
     eid = ps.add_evidence(conn, pid, kind, filename, evidence_pdf(title, lines), **kw)
-    assert ps.link_support(conn, fact_id, eid, 1, quote), f"seed quote not found in {filename}"
+    assert ps.link_support(conn, fact_id, eid, 1, quote, today=date(2026, 10, 14)), f"seed quote not found in {filename}"
     return eid
 
 

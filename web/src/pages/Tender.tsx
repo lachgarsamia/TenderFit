@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { usePageTitle, useProfile } from "../App";
 import { api, daysLeft, fmtDate } from "../api";
+import { DependencyGraph } from "../components/DependencyGraph";
+import { MarketCard } from "../components/Market";
 import { Card, Empty, ErrorNote, Fictional, FitPill, Icon, OppStatus, Skeleton, Tag } from "../components/ui";
 
 const money = (v: any) => (v?.amount ? `£${Number(v.amount).toLocaleString("en-GB")}` : null);
@@ -58,6 +60,9 @@ export default function Tender() {
           ))}
         </ul>}
       </Card>
+
+      {profile && <DependencyGraph key={`${t.id}:${profile.id}`} lots={t.lots} profileId={profile.id} />}
+      {profile && !t.fictional && <MarketCard key={`${t.id}:${profile.id}`} tenderId={t.id} />}
 
       <div className="grid-2">
         <Card flush title="Documents" note={docs.length ? `${docs.filter((d: any) => d.status === "read").length} of ${docs.length} read` : undefined}>

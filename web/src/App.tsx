@@ -1,11 +1,13 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { ApiError, SIGNED_OUT, STATIC, SNAPSHOT_META, api, fmtDate, post } from "./api";
+import { ApiError, SIGNED_OUT, STATIC, SNAPSHOT_META, api, fmtDate, post, serverConfig } from "./api";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { Logo } from "./components/Logo";
 import { Icon, Skeleton } from "./components/ui";
 import Assessment from "./pages/Assessment";
 import Changes from "./pages/Changes";
 import { CreateProfile, SignIn } from "./pages/Account";
+import Market from "./pages/Market";
 import Opportunities from "./pages/Opportunities";
 import Preparation from "./pages/Preparation";
 import Profile from "./pages/Profile";
@@ -28,6 +30,7 @@ export default function App() {
   const [me, setMe] = useState<Me | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "signed-out" | "unreachable">("loading");
   const [changes, setChanges] = useState(0);
+  const [market, setMarket] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const profile = me?.profiles.find((p) => p.id === me.active_profile_id) ?? null;
@@ -41,6 +44,7 @@ export default function App() {
     }
   };
   useEffect(() => { refreshMe(); }, []);
+  useEffect(() => { if (state === "ready" && !STATIC) serverConfig().then((c) => setMarket(!!c.market)); }, [state]);
   useEffect(() => {
     const onSignedOut = () => { setMe(null); setState("signed-out"); };
     window.addEventListener(SIGNED_OUT, onSignedOut);
@@ -71,14 +75,19 @@ export default function App() {
   return (
     <ProfileContext.Provider value={{ profile, refreshChanges, refreshMe }}>
       <div className="shell">
-        <aside className="side">
-          <Link to="/opportunities" className="brand"><span className="brand-mark">✓</span> TenderFit</Link>
+        <a className="skip-link" href="#main">Skip to content</a>
+        <header className="app-header">
+          <Link to="/opportunities" className="brand" aria-label="TenderFit home"><Logo /></Link>
           <nav className="nav" aria-label="Main">
             <NavLink to="/opportunities"><Icon name="search" />Opportunities</NavLink>
             <NavLink to="/changes"><Icon name="clock" />Changes{changes > 0 && <span className="count" aria-label={`${changes} changes`}>{changes}</span>}</NavLink>
             <NavLink to="/profile"><Icon name="building" />Business profile</NavLink>
             <NavLink to="/preparation"><Icon name="clipboard" />Bid preparation</NavLink>
+            {market && <NavLink to="/market"><Icon name="chart" />Market</NavLink>}
           </nav>
+          <div className="account-menu"><span className="avatar" aria-hidden>{me.email.slice(0, 1).toUpperCase()}</span><span className="account-email">{me.email}</span>{!STATIC && <button className="btn ghost sm" onClick={signOut}>Sign out</button>}</div>
+        </header>
+          <div className="workspace-bar">
           <div className="workspace">
             {me.profiles.length > 1 ? <>
               <label htmlFor="ws">Supplier</label>
@@ -87,11 +96,11 @@ export default function App() {
                 {me.profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
             </> : <><div className="ws-label">Supplier</div><div className="ws-name">{profile?.name}</div></>}
-            {profile?.is_fictional && <div className="fic">Fictional test profile.</div>}
-            <div className="ws-user"><span title={me.email}>{me.email}</span>{!STATIC && <button className="link-btn" onClick={signOut}>Sign out</button>}</div>
+            {profile?.is_fictional && <span className="workspace-demo">Demo workspace</span>}
           </div>
-        </aside>
-        <main className="main" id="main">
+          <span className="workspace-note">Your evidence. A clearer bid decision.</span>
+          </div>
+        <main className="main" id="main" tabIndex={-1}>
           {STATIC && <div className="banner info" role="note"><span className="b-icon">i</span><div className="body">
             <strong>Read-only demo</strong>
             <p>Captured {fmtDate(SNAPSHOT_META?.captured_at)}. The companies and notices marked Demo are fictional, and the AI answers on them are scripted. Buttons that change data are switched off.</p>
@@ -108,6 +117,7 @@ export default function App() {
               <Route path="/changes" element={<Changes />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/preparation" element={<Preparation />} />
+              {market && <Route path="/market" element={<Market />} />}
               <Route path="/lots/:lotId/preparation" element={<Preparation />} />
               <Route path="*" element={<div className="empty"><strong>Page not found.</strong><Link to="/opportunities">Back to opportunities</Link></div>} />
             </Routes></ErrorBoundary>

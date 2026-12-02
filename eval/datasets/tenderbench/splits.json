@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "state": "draft",
+  "partitions": {
+    "development": [],
+    "calibration": [],
+    "test": []
+  },
+  "files": {}
+}

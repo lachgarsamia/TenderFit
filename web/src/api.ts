@@ -92,3 +92,9 @@ export function daysLeft(d?: string | null): number | null {
   if (!d) return null;
   return Math.ceil((new Date(d).getTime() - Date.now()) / 86_400_000);
 }
+
+export type ServerConfig = { clarifier?: boolean; market?: boolean };
+let config: Promise<ServerConfig> | null = null;
+/** The server says which experiments are on; asked once per page load. */
+export const serverConfig = () => (config ??= api<ServerConfig>("/auth/config").catch(() => ({ clarifier: false, market: false })));
+export const resetServerConfig = () => { config = null; };

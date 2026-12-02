@@ -91,15 +91,19 @@ class Hit:
     lexical_rank: int | None
     vector_rank: int | None
     why: list[str] = field(default_factory=list)
+    ppr_rank: int | None = None
 
 
 def search(conn: Conn, version_id: int, query: str, k: int = 5, pool: int = 50, rerank_top: int = 20,
            emb: Embedder | None = None, rr: Reranker | None = None, exclude: set[int] | None = None,
-           hybrid: bool = True, profile_id: int | None = None, graph_links: list[dict] | None = None) -> list[Hit]:
+           hybrid: bool = True, profile_id: int | None = None, graph_links: list[dict] | None = None,
+           ppr: list[int] | None = None, ppr_why: dict[int, str] | None = None) -> list[Hit]:
     """Lexical and vector candidates fused by RRF, reranked, top k. Only public passages and this supplier's own are searched.
 
     graph_links are passages the requirement explicitly points to. They join the candidates, and always survive reranking,
-    because the requirement cannot be read correctly without them. Each hit records why it was retrieved."""
+    because the requirement cannot be read correctly without them. Each hit records why it was retrieved.
+
+    ppr is an optional fourth ranking (Personalized PageRank over the verified graph), fused by RRF like the others."""
     access = "(d.owner_profile_id IS NULL OR d.owner_profile_id = %(p)s)"
     args = {"v": version_id, "p": profile_id, "pool": pool, "q": _tsquery(query) or "zzzz"}
     lexical = [] if not hybrid else [r["id"] for r in conn.execute(
@@ -114,7 +118,8 @@ def search(conn: Conn, version_id: int, query: str, k: int = 5, pool: int = 50, 
     links = graph_links or []
     linked = list(dict.fromkeys(g["id"] for g in links))
     fused: dict[int, float] = {}
-    for ranks in (lexical, vector, linked):
+    graph_ranked = list(dict.fromkeys(ppr or []))
+    for ranks in (lexical, vector, linked, graph_ranked):
         for i, pid in enumerate(ranks):
             fused[pid] = fused.get(pid, 0.0) + 1.0 / (RRF_K + i + 1)
     ranked = [pid for pid, _ in sorted(fused.items(), key=lambda x: -x[1]) if pid not in (exclude or set())]
@@ -123,11 +128,15 @@ def search(conn: Conn, version_id: int, query: str, k: int = 5, pool: int = 50, 
         return []
     rows = {r["id"]: r for r in conn.execute(
         """SELECT p.id, p.text, p.section, p.page, p.document_id, coalesce(d.filename, 'document') AS document
-           FROM passage p JOIN document d ON d.id = p.document_id WHERE p.id = ANY(%s)""", (ids,))}
+           FROM passage p JOIN document d ON d.id = p.document_id WHERE p.id = ANY(%s) AND d.version_id=%s
+             AND (d.owner_profile_id IS NULL OR d.owner_profile_id=%s)""", (ids, version_id, profile_id))}
+    ids = [i for i in ids if i in rows]
+    if not ids:
+        return []
     scores = (rr or reranker()).score(query, [rows[i]["text"] for i in ids]) if hybrid else [fused[i] for i in ids]
     reasons: dict[int, list[str]] = {}
     for g in links:
-        word = "refers to" if g["kind"] == "REFERENCES" else "uses the defined term"
+        word = "has a verified graph link to" if g["kind"] == "KG" else "refers to" if g["kind"] == "REFERENCES" else "uses the defined term"
         reasons.setdefault(g["id"], []).append(f"this requirement {word} {g['label']}")
     hits = []
     for i, s in zip(ids, scores):
@@ -136,8 +145,11 @@ def search(conn: Conn, version_id: int, query: str, k: int = 5, pool: int = 50, 
             why.append(f"keyword match (rank {lexical.index(i) + 1})")
         if i in vector:
             why.append(f"similar meaning (rank {vector.index(i) + 1})")
+        if i in graph_ranked:
+            why.append((ppr_why or {}).get(i) or f"graph score rank {graph_ranked.index(i) + 1}")
         hits.append(Hit(i, rows[i]["text"], rows[i]["section"], rows[i]["page"], rows[i]["document"], rows[i]["document_id"], s,
-                        lexical.index(i) + 1 if i in lexical else None, vector.index(i) + 1 if i in vector else None, why))
+                        lexical.index(i) + 1 if i in lexical else None, vector.index(i) + 1 if i in vector else None, why,
+                        graph_ranked.index(i) + 1 if i in graph_ranked else None))
     hits.sort(key=lambda h: -h.score)
     top = hits[:k]
     return top + [h for h in hits[k:] if h.id in linked]

@@ -22,11 +22,13 @@ from tenderfit.simulation.changes import (
     SetFactValidity,
     SetFactValue,
     SetNoticeField,
+    SetOverride,
+    SetRequirementAnswer,
     SetRequirementText,
     SimulationError,
     parse_change,
 )
-from tenderfit.simulation.snapshot import Snapshot
+from tenderfit.simulation.snapshot import Snapshot, _fact_json
 
 NUMERIC = ("min_amount", "at_least", "at_most")
 EVIDENCE = ("has_evidence", "valid_through")
@@ -41,21 +43,42 @@ class Scenario:
     changes: list[HypotheticalChange] = field(default_factory=list)
     touched: set[tuple[str, str]] = field(default_factory=set)  # ("fact", id), ("field", path), ("requirement", id)
 
+    fact_changes: dict[int, list[dict]] = field(default_factory=dict)
+    change_ordinals: list[int] = field(default_factory=list)
+
+    answers: dict[int, list[str]] | None = None
+    overridden: dict[int, bool] | None = None
+
     @property
     def as_of(self) -> date:
         return self.snapshot.as_of
 
 
-def apply_changes(snapshot: Snapshot, changes: list) -> Scenario:
+def apply_changes(snapshot: Snapshot, changes: list, *, include: set[int] | None = None) -> Scenario:
+    """An optional subset retains original change ordinals and added-fact identities. Missing prerequisites fail validation."""
     s = Scenario(snapshot, [replace(f, value=copy.deepcopy(f.value)) for f in snapshot.facts], dict(snapshot.fields),
                  {r["id"]: copy.deepcopy(r) for r in snapshot.requirements})
+    s.answers, s.overridden = copy.deepcopy(snapshot.answers), copy.deepcopy(snapshot.overridden)
+    if include is not None and not include <= set(range(1, len(changes) + 1)):
+        raise SimulationError("unknown change ordinal in subset")
+    added = 0
     for n, raw in enumerate(changes, start=1):
         change = parse_change(raw)
+        added += isinstance(change, AddFact)
+        if include is not None and n not in include:
+            continue
+        before = {f.id: _fact_json(f) for f in s.facts}
         try:
-            _apply(s, change)
+            _apply(s, change, added_id=-added)
         except SimulationError as e:
             raise SimulationError(f"change {n} ({change.kind}): {e}") from None
+        after = {f.id: _fact_json(f) for f in s.facts}
+        for fid in before.keys() | after.keys():
+            if before.get(fid) != after.get(fid):
+                s.fact_changes.setdefault(fid, []).append({"ordinal": n, "kind": change.kind,
+                                                          "before": before.get(fid), "after": after.get(fid)})
         s.changes.append(change)
+        s.change_ordinals.append(n)
     return s
 
 
@@ -104,8 +127,17 @@ def _clean(attribute: str, label: str, value: dict) -> tuple[str, dict]:
         raise SimulationError(str(e)) from None
 
 
-def _apply(s: Scenario, c: HypotheticalChange) -> None:
-    if isinstance(c, SetConditionBound):
+def _apply(s: Scenario, c: HypotheticalChange, *, added_id: int) -> None:
+    if isinstance(c, (SetRequirementAnswer, SetOverride)):
+        _requirement(s, c.requirement_id)
+        if s.answers is None or s.overridden is None:
+            raise SimulationError("this older snapshot did not freeze answers and overrides; create a new scenario from the assessment")
+        if isinstance(c, SetRequirementAnswer):
+            s.answers[c.requirement_id] = [c.answer.strip()] if c.answer is not None else []
+        else:
+            s.overridden[c.requirement_id] = c.on
+        s.touched.add(("requirement", str(c.requirement_id)))
+    elif isinstance(c, SetConditionBound):
         row = _condition(s, c.requirement_id, c.condition, NUMERIC)
         row["condition"] = {**row["condition"], "bound": c.bound}
         s.touched.add(("requirement", str(c.requirement_id)))
@@ -131,7 +163,7 @@ def _apply(s: Scenario, c: HypotheticalChange) -> None:
         _swap(s, f, replace(f, value=value))
     elif isinstance(c, AddFact):
         label, value = _clean(c.attribute, c.label, c.value)
-        new_id = -1 - sum(isinstance(x, AddFact) for x in s.changes)
+        new_id = added_id
         # As profile.service.add_declared_fact does: what the supplier states is confirmed on the day it is stated.
         confirmed = s.as_of if c.evidence_status in ("declared", "document_on_file") else None
         s.facts.append(Fact(new_id, c.attribute, label, value, c.evidence_status, c.valid_until,

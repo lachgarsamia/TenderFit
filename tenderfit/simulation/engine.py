@@ -30,7 +30,7 @@ from tenderfit.documents import service as docs
 from tenderfit.llm import LLM
 from tenderfit.rules import aggregate as agg
 from tenderfit.rules.engine import NEEDS, NOT_MET, Context
-from tenderfit.simulation import inputs, store
+from tenderfit.simulation import attribution, inputs, provenance, store
 from tenderfit.simulation.changes import SimulationConflict, SimulationError
 from tenderfit.simulation.compare import Row, summarise
 from tenderfit.simulation.impact import reach
@@ -194,7 +194,7 @@ def _evaluate(conn: Conn, profile_id: int, simulation_id: int, config: PipelineC
     simulated = apply_changes(snap, sim["changes"])
     live = {r["id"]: r for r in conn.execute("SELECT * FROM requirement WHERE id = ANY(%s)",
                                              ([r["id"] for r in snap.requirements],))}
-    overridden = overrides(conn, profile_id)
+    overridden = overrides(conn, profile_id) if snap.overridden is None else {}
     reached, stale = impact(conn, sim, snap, simulated)
     baseline = must(conn.execute("SELECT recommendation, finished_at, created_at FROM assessment WHERE id = %s",
                                  (snap.assessment_id,)).fetchone())
@@ -213,6 +213,11 @@ def _evaluate(conn: Conn, profile_id: int, simulation_id: int, config: PipelineC
         s = _decide(conn, snap, simulated, row, config) if why or not selective else c
         if not why and s != c:
             raise SimulationError(f"requirement {req['id']} changed although no change reaches it: the dependency analysis is incomplete")
+        # Attach context after equivalence checking: provenance differs even when the decision is identical.
+        if c is not None:
+            c = {**c, "provenance": provenance.record(c, control, simulated, req["id"], control=True)}
+        if s is not None:
+            s = {**s, "provenance": provenance.record(s, simulated, simulated, req["id"])}
         r = Row(req["id"], req["statement"], req["obligation"], req["baseline_verdict_id"], req["baseline_status"], c, s, why)
         if simulated.requirements[req["id"]].get("text_changed"):
             r.notes.append("the wording changed: only the model can read new wording")
@@ -223,27 +228,36 @@ def _evaluate(conn: Conn, profile_id: int, simulation_id: int, config: PipelineC
                 if e["requirement_id"] in (req["id"], None) and e["input"] != "all":
                     r.input_drift.append({**e, "since": "creation" if when.endswith("created") else "baseline"})
                     if e["requirement_id"] == req["id"]:
-                        r.notes.append(f"{when}, {e['detail']}; control and simulated both use the current value")
+                        usage = "the value was frozen at creation" if snap.answers is not None and e["input"] in ("answers", "overrides") else "control and simulated both use the current value"
+                        r.notes.append(f"{when}, {e['detail']}; {usage}")
         rows.append(r)
-        is_overridden = any(i in overridden for i in _lineage(conn, row))
+        is_overridden = any(i in overridden for i in _lineage(conn, row)) if snap.overridden is None else False
         label = _source_label(conn, row)
-        vs_control.append(_v(req, c, is_overridden, label))
-        vs_simulated.append(_v(req, s, is_overridden, label))
+        vs_control.append(_v(req, c, control.overridden.get(req["id"], False) if control.overridden is not None else is_overridden, label))
+        vs_simulated.append(_v(req, s, simulated.overridden.get(req["id"], False) if simulated.overridden is not None else is_overridden, label))
+    attributed = attribution.analyze(rows, snap, sim["changes"],
+                                     lambda state, rid: _decide(conn, snap, state, live[rid], config))
     inv = docs.inventory(conn, snap.version_id, profile_id)
     rec_control = lot_dimensions(conn, snap.version_id, profile_id, vs_control, inv, control.facts, _ctx(control), config)
     rec_simulated = lot_dimensions(conn, snap.version_id, profile_id, vs_simulated, inv, simulated.facts, _ctx(simulated), config)
     execution = {
         "snapshot_sha256": sim["snapshot_sha256"],  # covers the frozen part only
-        "frozen": list(inputs.FROZEN),
+        "frozen": list(inputs.FROZEN) + (["evidence references and verification at creation"] if snap.support is not None else []) + (["answers", "overrides"] if snap.answers is not None else []),
         "live_inputs": {name: {"tables": list(inputs.TABLES[name]), "at_run": d["sha256"],
                                "at_creation": ((at_creation or {}).get(name) or {}).get("sha256"),
                                "changed": ((at_creation or {}).get(name) or {}).get("sha256") != d["sha256"]}
                         for name, d in at_run.items()},
         "transaction": "control and simulated were read in one REPEATABLE READ, READ ONLY transaction",
     }
-    return rows, summarise(rows, baseline["recommendation"], rec_control.recommendation, rec_simulated.recommendation,
+    summary = summarise(rows, baseline["recommendation"], rec_control.recommendation, rec_simulated.recommendation,
                            config.name, input_drift={"since_creation": since_creation, "since_baseline": since_baseline},
                            execution=execution)
+    summary["attribution"] = attributed
+    summary["override_changes"] = [{"requirement_id": rid, "before": (control.overridden or {}).get(rid, False), "after": value,
+                                    "detail": "Hypothetical override changes aggregation only; the requirement verdict is unchanged."}
+                                   for rid, value in (simulated.overridden or {}).items()
+                                   if value != (control.overridden or {}).get(rid, False)]
+    return rows, summary
 
 
 def _ctx(s: Scenario) -> Context:
@@ -257,7 +271,8 @@ def _decide(conn: Conn, snap: Snapshot, s: Scenario, live: dict, config: Pipelin
         return None
     full = {**live, **{k: req[k] for k in REQUIREMENT_FIELDS}}
     d = decide(conn, snap.version_id, full, s.facts, _ctx(s), NO_MODEL, 0.0, config=config, profile_id=snap.profile_id,
-               conditions=req["conditions"], interpret=False)
+               conditions=req["conditions"], interpret=False,
+               answers=s.answers.get(req["id"], []) if s.answers is not None else None)
     if d.decided_by == "needs_model":
         return None
     if d.decided_by != "rule" or d.cost or d.tokens:
@@ -268,7 +283,8 @@ def _decide(conn: Conn, snap: Snapshot, s: Scenario, live: dict, config: Pipelin
 def _record_of(d: Decision) -> dict:
     return {"status": d.status, "reason": d.reason, "basis": d.basis, "facts": d.facts, "params": d.params,
             "required": d.required, "observed": d.observed, "question": d.question, "needs_human": d.needs_human,
-            "conditions": d.conditions, "gaps": d.gaps, "conflict": d.conflict}
+            "conditions": d.conditions, "gaps": d.gaps, "conflict": d.conflict,
+            "citations": [{"passage_id": pid, "quote": quote} for pid, quote in d.citations]}
 
 
 def _v(req: dict, rec: dict | None, overridden: bool, label: str) -> agg.V:
@@ -289,7 +305,7 @@ def _record(conn: Conn, simulation_id: int, rows: list[Row], summary: dict) -> N
                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
             (simulation_id, r.requirement_id, r.baseline_verdict_id, r.baseline_status, r.control_status, r.simulated_status,
              r.how, Jsonb({"simulated": r.simulated, "control": r.control, "reached": r.reached, "effect": r.effect,
-                           "drift": r.drift, "notes": r.notes, "input_drift": r.input_drift})))
+                           "drift": r.drift, "notes": r.notes, "input_drift": r.input_drift, "attribution": r.attribution})))
     done = conn.execute("""UPDATE simulation SET status = 'completed', finished_at = now(), summary = %s
                            WHERE id = %s AND status = 'running' RETURNING id""", (Jsonb(summary), simulation_id)).fetchone()
     if not done:

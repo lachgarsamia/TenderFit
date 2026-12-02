@@ -122,6 +122,20 @@ def _verdict(user: str) -> dict:
     return out("unknown", "No fact in the profile addresses this.", None, None, "What share of recycled material do your desks contain?")
 
 
+def _market(role: str, user: str) -> dict:
+    """Scripted market answers: restate the first two non-count rows of a fact sheet, citing them. No summaries."""
+    if role == "market_summary":
+        return {"summary": ""}
+    block = re.search(r"<fact_sheet[^>]*>\n(.*?)\n</fact_sheet>", user, re.S)
+    data = json.loads(block.group(1)) if block else []
+    if role == "market_reduce":
+        return {"answer": data}
+    rows = [r for r in data if r.get("measure") != "procurements"][:2]
+    return {"points": [{"text": f"{r['measure'].capitalize()}, {r['label']}: {r['value']:g}." if isinstance(r["value"], float)
+                        else f"{r['measure'].capitalize()}, {r['label']}: {r['value']}.",
+                        "rows": [r["id"]]} for r in rows]}
+
+
 class DemoLLM:
     """Implements the LLM protocol with scripted answers for the fictional notice. Any other notice gets no requirements."""
     failing = 0
@@ -134,6 +148,8 @@ class DemoLLM:
         if DemoLLM.failing > 0 and role == "extract":
             DemoLLM.failing -= 1
             raise LLMError("provider error 529: overloaded (simulated for the demonstration)")
+        if role.startswith("market_"):
+            return JsonResult(_market(role, user), Usage("scripted-demo", 0, 0))
         return JsonResult(_extract(user) if role == "extract" else _verdict(user), Usage("scripted-demo", 0, 0))
 
     def tool_turn(self, role: str, system: str, messages: list[dict], tools: list[dict], **call_options) -> ToolTurn:

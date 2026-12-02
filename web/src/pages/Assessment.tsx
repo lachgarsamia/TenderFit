@@ -1,12 +1,16 @@
+import { RequirementMap } from "../components/DecisionVisuals";
+import { EvidenceBadge, verifiedSupport } from "../components/EvidenceBadge";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { usePageTitle, useProfile } from "../App";
-import { api, daysLeft, fmtDate, post } from "../api";
+import { STATIC, api, daysLeft, fmtDate, post } from "../api";
 import { ProgressBanner } from "../components/ProgressBanner";
+import { ClarificationDraft } from "../components/ClarificationDraft";
+import { RequirementGraph } from "../components/RequirementGraph";
 import { SourceDialog, type SourceRef } from "../components/SourceDialog";
 import { AskPanel } from "../whatif/AskPanel";
 import { SimulationList } from "../whatif/SimulationList";
-import { Card, DeciderTag, Empty, ErrorNote, EvidencePill, Fictional, Icon, OppStatus, QualityTag, Skeleton, Tabs, Tag, Tile, Toast, VerdictPill, deciderExplain, human } from "../components/ui";
+import { Card, DeciderTag, Empty, ErrorNote, Fictional, Icon, OppStatus, QualityTag, Skeleton, Tabs, Tag, Tile, Toast, VerdictPill, deciderExplain, human } from "../components/ui";
 
 const LEVEL: Record<string, [string, string]> = { strong: ["Strong", "info"], partial: ["Partial", "warn"], low: ["Low", "bad"] };
 const FEAS: Record<string, [string, string]> = { feasible: ["Feasible", "ok"], confirm: ["Confirm workload", "warn"], blocker: ["Blocker", "bad"], unknown: ["Not settled", ""] };
@@ -135,6 +139,14 @@ export default function Assessment() {
   const siblings = lot?.lots ?? [];
   const rejectedMandatory = (a?.rejections ?? []).filter((x: any) => x.kind !== "condition" && x.obligation === "mandatory");
   const dims = hasResult ? a.dimensions : null;
+  const selectRequirement = (id: number) => {
+    setSel(id); setTab("reqs"); setShowMet(true);
+    requestAnimationFrame(() => {
+      const panel = document.getElementById("requirement-evidence");
+      panel?.focus({ preventScroll: true });
+      panel?.scrollIntoView?.({ block: "start", behavior: "instant" });
+    });
+  };
 
   return (
     <>
@@ -206,7 +218,7 @@ export default function Assessment() {
       {unchecked > 0 && <div className="banner info"><span className="b-icon">i</span><div className="body">
         <strong>{unchecked} requirement{unchecked > 1 ? "s were" : " was"} not checked yet</strong>
         <p>The AI service that reads open-ended requirements was unavailable, so these are marked Unknown instead of guessed. Rule-based checks are unaffected.</p></div></div>}
-      {dims && <Card>
+      {dims && <Card className="assessment-decision">
         <div className="verdict-line"><strong>{a.recommendation}</strong></div>
         <div className="tiles">
           <Tile label="Relevance" value={LEVEL[dims.relevance.level]?.[0]} tone={LEVEL[dims.relevance.level]?.[1]} detail={dims.relevance.detail} />
@@ -217,6 +229,7 @@ export default function Assessment() {
           <Tile label="Open questions" value={dims.open_questions.count ? `${dims.open_questions.count} for you` : "None"} tone="info" detail={dims.open_questions.items[0]} />
         </div>
       </Card>}
+      {hasResult && <RequirementMap requirements={reqs} selected={sel} onSelect={selectRequirement} />}
       {hasResult && <AskPanel lotId={String(lotId)} assessmentId={a.assessment_id}
         disabled={processing ? "This assessment is being updated. You can ask a what-if question once it finishes." : undefined} />}
 
@@ -229,19 +242,19 @@ export default function Assessment() {
         {hasResult && tab === "sims" && <SimulationList lotId={String(lotId)} assessmentId={a.assessment_id} />}
 
         {hasResult && tab === "reqs" && (reqs.length === 0 ? <Empty title="No requirements found">Nothing in the documents read was recognised as a requirement. Check the documents yourself.</Empty> : (
-          <div className="split" style={{ padding: "0 0 4px" }}>
+          <div className="split" id="requirement-details" style={{ padding: "0 0 4px" }}>
             <div>
               {attention.length > 0 && <>
                 <div className="group-head"><span>Needs your attention · {attention.length}</span></div>
-                {attention.map((x: any) => <ReqRow key={x.id} x={x} current={x.id === sel} onClick={() => setSel(x.id)} />)}
+                {attention.map((x: any) => <ReqRow key={x.id} x={x} current={x.id === sel} onClick={() => selectRequirement(x.id)} />)}
               </>}
               {met.length > 0 && <>
                 <div className="group-head"><span>Met · {met.length}</span>
                   <button className="btn ghost sm" onClick={() => setShowMet((v) => !v)} aria-expanded={showMet}>{showMet ? "Hide" : "Show"}</button></div>
-                {showMet && met.map((x: any) => <ReqRow key={x.id} x={x} current={x.id === sel} onClick={() => setSel(x.id)} />)}
+                {showMet && met.map((x: any) => <ReqRow key={x.id} x={x} current={x.id === sel} onClick={() => selectRequirement(x.id)} />)}
               </>}
             </div>
-            <div className="sticky evidence-pane">
+            <div className="sticky evidence-pane" id="requirement-evidence" tabIndex={-1} aria-label="Selected requirement evidence">
               {!r ? <Empty>Select a requirement to see its evidence.</Empty> : <Evidence r={r} busy={busy} answer={answer} setAnswer={setAnswer} reason={reason} setReason={setReason} onSource={setSource}
                 onAnswer={() => act("Answer saved. Re-checking.", () => post(`/questions/${r.question_id}/answer`, { answer }))}
                 onConfirm={(point, decision, done, extra) => confirm(point, r.id, decision, done, extra)} />}
@@ -344,7 +357,7 @@ function Evidence({ r, busy, answer, setAnswer, reason, setReason, onAnswer, onC
 
       <div className="label">What we know about you</div>
       {r.facts.length ? r.facts.map((f: any) => <div className="fact-block" key={f.id}>
-        <div className="fact-line"><span>{f.label}</span><EvidencePill status={f.evidence_status} /></div>
+        <div className="fact-line"><span>{f.label}</span><EvidenceBadge status={f.evidence_status} verified={f.supports?.some(verifiedSupport) ?? false} /></div>
         {f.supports?.map((s: any, i: number) => <div className="small muted" key={i}>▤ {s.filename}{s.page ? ` · p.${s.page}` : ""}{s.human_verified_by ? ` · checked by ${s.human_verified_by}` : ""}</div>)}
         {f.verification_level && <div className="small muted">{CHECKED[f.verification_level]}</div>}
       </div>) : <div className="small muted">Nothing in your profile covers this yet.</div>}
@@ -375,6 +388,7 @@ function Evidence({ r, busy, answer, setAnswer, reason, setReason, onAnswer, onC
         <div className="actions"><button className="btn primary sm" disabled={!answer.trim() || busy || !r.question_id} onClick={onAnswer}>Save answer</button>
           <Link className="btn sm" to="/profile">Add evidence instead</Link></div></div>}
       {r.override_status && <div className="small" style={{ marginTop: 12 }}>Overridden by {r.override_by}: "{r.override_reason}"</div>}
+      {!STATIC && status(r) === "needs_confirmation" && <ClarificationDraft key={r.id} verdictId={r.id} />}
 
       {(consulted.length > 0 || steps.length > 0) && <details className="more">
         <summary>Documents consulted and how</summary>
@@ -389,6 +403,7 @@ function Evidence({ r, busy, answer, setAnswer, reason, setReason, onAnswer, onC
         {r.reference_gaps?.length > 0 && <div className="small">Could not be read: {r.reference_gaps.join(", ")}.</div>}
         {steps.length > 0 && <ol className="checks">{steps.map((s, i) => <li key={i}>{s}</li>)}</ol>}
       </details>}
+      {!STATIC && r.requirement_id && <RequirementGraph key={r.requirement_id} requirementId={r.requirement_id} />}
     </>
   );
 }

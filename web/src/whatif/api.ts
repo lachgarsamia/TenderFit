@@ -23,7 +23,10 @@ export type Change = { kind: string; [field: string]: unknown };
 
 export type InputDrift = { input: string; requirement_id: number | null; detail: string };
 
+export type OverrideChange = { requirement_id: number; before: boolean; after: boolean; detail: string };
 export type Summary = {
+  override_changes?: OverrideChange[];
+  attribution?: { basis: string; decision_limit: number; decisions: number; limited: boolean };
   requirements: number;
   changed: { requirement_id: number; statement: string; obligation: string; from: Status; to: Status }[];
   needs_model: number[];
@@ -43,9 +46,39 @@ export type Simulation = {
   created_by: string; created_at: string; started_at: string | null; finished_at: string | null; discarded_at: string | null;
 };
 
+export type Provenance = {
+  decision_inputs?: { answers: string[]; overridden: boolean; origin: string } | null;
+  citations: { passage_id: number; quote: string }[];
+  facts: { id: number; label: string; origin: "actual" | "modified" | "hypothetical" | "removed";
+    value: { [key: string]: unknown }; evidence_status: string; valid_until: string | null; declaration_confirmed: boolean;
+    changes: { ordinal: number; kind: string; before: unknown; after: unknown }[];
+    support: { evidence_file_id: number; page: number | null; quote: string | null; verified: boolean; human_verified: boolean; verification_level?: string | null }[] }[];
+  params: { field: string; value: unknown; origin: string; changes: { ordinal: number; before: unknown; after: unknown }[] }[];
+  requirement_assumptions: { ordinal: number; change: Change }[];
+  needs_human: string | null; gaps: unknown[]; support_available: boolean;
+};
+export type ResolvedProvenance = {
+  control: Provenance | null; simulated: Provenance | null;
+  passages: Record<string, { filename: string; section: string | null; text: string } | null>;
+  evidence: Record<string, { filename: string } | null>;
+};
+
+export type AttributionProbe = {
+  state: "decided" | "needs_model" | "invalid_subset"; ordinals: number[]; status?: Status;
+  reason?: string; detail?: string; provenance?: Provenance;
+};
+export type AttributionEntry = {
+  ordinal: number; state: "computed" | "undetermined" | "limit" | "single_reaching_change";
+  labels: ("sufficient_alone" | "necessary" | "jointly_required" | "redundant" | "no_independent_effect")[];
+  detail?: string; alone?: AttributionProbe; without?: AttributionProbe;
+};
+export type Attribution = { basis: string; changes: AttributionEntry[] };
+
 export type ResultRow = {
   requirement_id: number; statement: string; obligation: string;
   baseline_status: Status | null; control_status: Status | null; simulated_status: Status | null;
+  attribution?: Attribution | null;
+  provenance?: Provenance | null; control_provenance?: Provenance | null;
   how: "rule" | "needs_model" | "not_affected"; effect: boolean; drift: boolean;
   reached: { kind: string; target: string; detail: string }[];
   reason_control: string | null; reason_simulated: string | null; notes: string[]; input_drift: InputDrift[];
@@ -76,6 +109,7 @@ export type InputCondition = {
   bound: number | string | null; match: string | null; unit: string | null; accepts: ("set_condition_bound" | "set_condition_match")[];
 };
 export type InputRequirement = {
+  answers?: string[]; overridden?: boolean;
   id: number; statement: string; obligation: string; category: string; baseline_status: Status | null;
   quote: string | null; passage_id: number | null; conditions: InputCondition[];
 };
@@ -84,6 +118,7 @@ export type InputFact = {
   valid_until: string | null; editable_keys: string[];
 };
 export type Inputs = {
+  decision_inputs_frozen?: boolean;
   hypothetical: false; assessment_id: number; lot_id: number; as_of: string;
   requirements: InputRequirement[]; facts: InputFact[]; fields: { "notice.deadline"?: string | null; "lot.quantity"?: number | null };
   fact_kinds: Record<string, { keys: Record<string, "text" | "number" | "list" | "boolean">; required: string | null }>;
@@ -93,11 +128,13 @@ export type Inputs = {
 
 export type Direction = "improved" | "worsened" | "unchanged" | "undetermined";
 export type Cell = {
+  attribution?: Attribution | null;
   control: Status | null; simulated: Status | null; how: ResultRow["how"]; direction: Direction; effect: boolean;
   reason_control: string | null; reason_simulated: string | null; reached: ResultRow["reached"]; notes: string[];
   drift: boolean; input_drift: InputDrift[];
 };
 export type ChangeReach = {
+  counterfactuals?: (AttributionEntry & { requirement_id: number })[];
   ordinal: number; change: Change; target: string; reaches: number[]; moved: number[]; attributable: number[];
   shared_with_other_changes: number[]; undetermined: number[]; blockers_resolved: number[]; blockers_introduced: number[];
   uncertainties_resolved: number[]; no_effect: boolean; assumes_evidence: boolean;
@@ -105,6 +142,7 @@ export type ChangeReach = {
 export type Highlights = Record<"blockers_resolved" | "blockers_now_unknown" | "blockers_introduced" | "uncertainties_resolved" |
   "now_needs_confirmation" | "needs_model", number[]>;
 export type ComparedScenario = {
+  override_changes?: OverrideChange[];
   id: number; title: string | null; parent_id: number | null; as_of: string; snapshot_sha256: string; changes: ChangeReach[];
   recommendation: Summary["recommendation"] | null; counts: Record<Direction, number>; transitions: Record<string, number>;
   highlights: Highlights; no_effect: boolean; input_drift: Summary["input_drift"]; drift: number[];
@@ -187,3 +225,6 @@ export function refusal(e: unknown): Refusal {
 
 const num = (v: unknown) => (typeof v === "number" ? v : undefined);
 const str = (v: unknown) => (typeof v === "string" ? v : undefined);
+
+export const provenance = (id: number, requirementId: number) =>
+  api<ResolvedProvenance>(`/simulations/${id}/results/${requirementId}/provenance`);

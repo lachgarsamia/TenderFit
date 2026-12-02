@@ -412,3 +412,51 @@ details.why summary { cursor: pointer; color: var(--navy); }
 .scenario-col .plain-list.compact li { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .scenario-col .verdict-move { flex-wrap: wrap; white-space: normal; }
 .scenario-col .plain-list.compact li > span:last-child { white-space: nowrap; }
+
+/* Requirement knowledge-graph panel */
+.kg-timeline, .kg-links { list-style: none; padding: 0; margin: 4px 0 0; }
+.kg-timeline li { border-left: 2px solid var(--line-soft); padding: 2px 0 6px 10px; }
+.kg-timeline li.changed { border-left-color: var(--warn); }
+.kg-links li { padding: 4px 0; border-bottom: 1px solid var(--line-soft); overflow-wrap: anywhere; }
+.kg-badge { display: inline-block; font-size: 11px; border-radius: 6px; padding: 0 6px; margin-left: 6px; }
+.kg-badge.ok { background: var(--ok-bg); color: var(--ok); }
+.kg-badge.warn { background: var(--warn-bg); color: var(--warn); }
+
+/* Proposed facts from the Profile Builder */
+.proposal { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); flex-wrap: wrap; }
+.proposal blockquote.quote { margin: 6px 0 0; overflow-wrap: anywhere; }
+.proposal-edit { margin-top: 8px; }
+.kg-scroll { overflow-x: auto; max-width: 100%; margin: 6px 0; }
+.kg-scroll svg { display: block; }
+.kg-axis { stroke: var(--line); stroke-width: 2; }
+.kg-point circle { fill: var(--navy); }
+.kg-point.changed circle { fill: var(--warn); }
+.kg-point.unverified circle { fill: var(--card); stroke: var(--warn); stroke-dasharray: 2 2; stroke-width: 1.5; }
+.kg-point:focus { outline: none; }
+.kg-point:focus circle { stroke: var(--navy); stroke-width: 3; }
+.kg-value { font-size: 12px; font-weight: 600; fill: var(--text); }
+.kg-meta { font-size: 11px; fill: var(--muted); }
+.kg-edge line { stroke-width: 1.6; }
+.kg-edge.ok line { stroke: var(--navy); }
+.kg-edge.unverified line { stroke: var(--warn); stroke-dasharray: 5 4; }
+.kg-edge.det line { stroke: #9aa0a6; }
+.kg-arrowhead { fill: #9aa0a6; }
+.kg-node rect { fill: var(--card); stroke: var(--line); }
+.kg-node.start rect { stroke: var(--navy); stroke-width: 1.5; }
+.kg-node text { font-size: 11.5px; fill: var(--text); }
+.kg-legend { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; }
+.kg-key { display: inline-block; width: 22px; height: 0; border-top: 2px solid #9aa0a6; vertical-align: middle; margin-left: 6px; }
+.kg-key.ok { border-top-color: var(--navy); }
+.kg-key.unverified { border-top: 2px dashed var(--warn); }
+details.kg-list { margin-top: 6px; }
+.clarification textarea { width: 100%; margin-top: 6px; }
+
+/* Market screen and card (Phase 1c): every point lists the fact-sheet rows it cites. */
+.preset-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.preset-list .btn { white-space: normal; text-align: left; height: auto; line-height: 1.35; padding-top: 7px; padding-bottom: 7px; }
+.market-ask { display: flex; gap: 8px; }
+.market-ask input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; font: inherit; }
+.market-points { margin: 0; padding-left: 20px; display: grid; gap: 12px; }
+.market-rows { list-style: none; margin: 4px 0 0; padding: 0; font-size: 12.5px; color: var(--muted); }
+.market-rows .mono { font-size: 11.5px; background: var(--navy-soft); border-radius: 4px; padding: 0 4px; margin-right: 4px; }
+.market-card .actions { margin-top: 10px; }

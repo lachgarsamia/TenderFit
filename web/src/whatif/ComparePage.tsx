@@ -1,9 +1,11 @@
+import { Distribution, outcomeSegments, scenarioStatus } from "../components/DecisionVisuals";
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { usePageTitle } from "../App";
 import { STATIC, fmtDate } from "../api";
 import { SourceDialog, type SourceRef } from "../components/SourceDialog";
 import { Card, Empty, ErrorNote, Skeleton, Tag } from "../components/ui";
+import { Counterfactuals } from "./Counterfactuals";
 import * as sims from "./api";
 import type { Cell, ComparedScenario, Comparison, Direction, PriorityEntry } from "./api";
 import { HypotheticalBanner, SimVerdict } from "./SimulationPage";
@@ -79,6 +81,7 @@ export default function ComparePage() {
 
     <Integrity c={data} />
 
+    <section className="comparison-charts" aria-label="Scenario results at a glance">{ordered.map(s => <div key={s.id}><h2>{s.title ?? `Scenario ${s.id}`}</h2><Distribution label="Hypothetical requirement outcomes" segments={outcomeSegments(data.requirements.filter(r => r.scenarios[String(s.id)]).map(r => scenarioStatus(r.scenarios[String(s.id)]!.simulated, r.baseline_status, r.scenarios[String(s.id)]!.how)))} /><p className="chart-footnote">{data.requirements.filter(r => !r.scenarios[String(s.id)]).length} requirements unavailable in this scenario. These counts do not predict bid success.</p></div>)}</section>
     <Card title="Scenarios" note="Listed in the order explained below">
       <div className="scenario-cols">{ordered.map((s) => <ScenarioCard key={s.id} s={s} statement={statement} fact={fact} parent={s.parent_id ? names.get(s.parent_id) ?? `scenario ${s.parent_id}` : null} lotId={lotId} />)}</div>
       <p className="small muted">{data.ordering_rule}</p>
@@ -130,6 +133,7 @@ function ScenarioCard({ s, statement, fact, parent, lotId }: { s: ComparedScenar
         const [from, to] = t.split(" -> ") as [never, never];
         return <li key={t}><span className="verdict-move"><SimVerdict status={from} /> → <SimVerdict status={to} /></span><span>× {n}</span></li>;
       })}</ul></div>}
+    {(s.override_changes ?? []).map((c) => <p key={c.requirement_id} className="small warn-text">Hypothetical override {c.after ? "on" : "off"} for {statement(c.requirement_id)}. Recommendation only; verdict unchanged.</p>)}
     {s.no_effect && <p className="small muted">These changes move no verdict.</p>}
     {HIGHLIGHT.filter(([k]) => s.highlights[k].length).map(([k, label, tone]) => <div key={k} className="small">
       <Tag tone={tone}>{label}</Tag> {s.highlights[k].map((rid) => statement(rid) ?? `requirement ${rid}`).join("; ")}</div>)}
@@ -166,6 +170,7 @@ function CellView({ cell }: { cell: Cell | null }) {
       {cell.reached.map((x, i) => <div key={i} className="muted">Reached: {x.detail}</div>)}
       {cell.notes.map((n, i) => <div key={i} className="muted">{n}</div>)}
     </details>}
+    {cell.effect && <Counterfactuals analysis={cell.attribution} />}
     {cell.drift && <div className="warn-text">Differs from your assessment for other reasons too.</div>}
   </div>;
 }

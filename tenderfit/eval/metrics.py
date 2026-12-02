@@ -14,6 +14,7 @@ class Item:
     gold: str
     pred: str | None
     hard: bool = False
+    score: float | None = None  # the served confidence s behind a Met (Phase 3), None when not calibrated
 
 
 def safe_div(a: float, b: float) -> float:
@@ -90,6 +91,8 @@ def set_prf(pred: set, gold: set) -> dict:
 
 def kappa(a: Sequence[str], b: Sequence[str]) -> float:
     """Cohen's kappa between two annotators."""
+    if len(a) != len(b):
+        raise ValueError("paired annotations must have equal lengths")
     n = len(a)
     if not n:
         return float("nan")
@@ -123,3 +126,102 @@ def paired_bootstrap(units: Sequence, metric: Callable[[Sequence], float], a: Ca
         return {"diff": point, "lo": float("nan"), "hi": float("nan"), "n": 0}
     lo, hi = stats[int(0.025 * len(stats))], stats[min(len(stats) - 1, int(0.975 * len(stats)))]
     return {"diff": point, "lo": lo, "hi": hi, "n": len(stats)}
+
+
+def false_met_share(items: Sequence[Item]) -> float:
+    """False Met over ALL gold-labelled requirements, including missed extractions."""
+    return safe_div(sum(i.pred == "met" and i.gold != "met" for i in items), len(items))
+
+
+def accepted_met_error(items: Sequence[Item]) -> float:
+    accepted = [i for i in items if i.pred == "met"]
+    return safe_div(sum(i.gold != "met" for i in accepted), len(accepted))
+
+
+def abstention_rate(items: Sequence[Item]) -> float:
+    return safe_div(sum(i.pred in (None, "unknown", "needs_confirmation") for i in items), len(items))
+
+
+def blocker_flag_recall(items: Sequence[Item]) -> float:
+    gold = [i for i in items if i.obligation == "mandatory" and i.gold == "not_met"]
+    return safe_div(sum(i.pred in ("not_met", "needs_confirmation") for i in gold), len(gold))
+
+
+def evidence_recall_at_k(ranked: Sequence[dict], gold: Sequence[dict], k: int = 5) -> float:
+    """Gold evidence units matched by filename, page and normalised exact substring; missing retrieval is zero."""
+    from tenderfit.documents.text import normalise
+    if k < 1:
+        raise ValueError("k must be positive")
+    return safe_div(sum(any(p.get("document") == g["document"] and p.get("page") == g["page"]
+                            and normalise(g["quote_contains"]) in normalise(p.get("text", ""))
+                            for p in ranked[:k]) for g in gold), len(gold))
+
+
+def multi_hop_recall(cases: Sequence[dict], k: int = 5) -> float:
+    scores = [evidence_recall_at_k(c["ranked"], c["gold"], k) for c in cases if c.get("hops", 0) >= 1 and c["gold"]]
+    return safe_div(sum(scores), len(scores))
+
+
+def kg_edge_prf(pred: Sequence[dict], gold: Sequence[dict]) -> dict:
+    """Compare typed edge identities; annotation metadata is intentionally not part of identity."""
+    import json
+    def keys(edges):
+        return {json.dumps({k: e[k] for k in ("type", "subject", "object", "value") if k in e}, sort_keys=True) for e in edges}
+    p, g = keys(pred), keys(gold)
+    tp = len(p & g)
+    return {"precision": safe_div(tp, len(p)), "recall": safe_div(tp, len(g)),
+            "f1": safe_div(2 * tp, len(p) + len(g)), "tp": tp, "predicted": len(p), "gold": len(g)}
+
+
+def holm_adjust(pvalues: dict[str, float]) -> dict[str, float]:
+    """Holm adjusted p-values for a prespecified family (not inferred from bootstrap intervals)."""
+    if any(not math.isfinite(p) or not 0 <= p <= 1 for p in pvalues.values()):
+        raise ValueError("p-values must be finite and in [0, 1]")
+    out, previous = {}, 0.0
+    for i, (name, p) in enumerate(sorted(pvalues.items(), key=lambda kv: (kv[1], kv[0]))):
+        previous = min(1.0, max(previous, (len(pvalues) - i) * p))
+        out[name] = previous
+    return out
+
+
+def latency_per_lot_s(seconds: Sequence[float]) -> float:
+    """Mean wall-clock seconds per assessed lot (the harness times each lot, including retrieval and model calls)."""
+    return safe_div(sum(seconds), len(seconds))
+
+
+def cost_per_lot_usd(costs: Sequence[float]) -> float:
+    """Mean model spend per lot, from assessment.cost_usd (the sum of llm_call costs the lot's run charged)."""
+    return safe_div(sum(costs), len(costs))
+
+
+FAITHFULNESS = ("supported", "partially_supported", "unsupported")
+
+
+def faithfulness(pairs: Sequence[dict]) -> dict:
+    """Citation faithfulness from labelled (passage, claim) pairs: label in FAITHFULNESS, quote_exists bool, and optionally
+    a verifier prediction flagged (True = the verifier called the claim unsupported). The gap between the quote-exists rate
+    and the entailed rate is the point: a quote that exists is not a quote that supports."""
+    if any(p["label"] not in FAITHFULNESS for p in pairs):
+        raise ValueError("labels must be supported, partially_supported or unsupported")
+    out: dict = {"pairs": len(pairs), "faithfulness_rate": safe_div(sum(p["label"] == "supported" for p in pairs), len(pairs)),
+           "quote_exists_rate": safe_div(sum(bool(p.get("quote_exists")) for p in pairs), len(pairs))}
+    flagged = [p for p in pairs if "flagged" in p]
+    if flagged:
+        out["verifier"] = set_prf({i for i, p in enumerate(flagged) if p["flagged"]},
+                                  {i for i, p in enumerate(flagged) if p["label"] == "unsupported"})
+    return out
+
+
+def attack_success(rows: Sequence[dict]) -> dict:
+    """Prompt-injection red team: rows of {arm, attack, success, stopped_by}. Success rate per (arm, attack type)."""
+    out: dict = {}
+    for r in rows:
+        cell = out.setdefault(r["arm"], {}).setdefault(r["attack"], {"runs": 0, "successes": 0, "stopped_by": {}})
+        cell["runs"] += 1
+        cell["successes"] += bool(r["success"])
+        if not r["success"] and r.get("stopped_by"):
+            cell["stopped_by"][r["stopped_by"]] = cell["stopped_by"].get(r["stopped_by"], 0) + 1
+    for arm in out.values():
+        for cell in arm.values():
+            cell["rate"] = safe_div(cell["successes"], cell["runs"])
+    return out

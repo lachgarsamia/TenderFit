@@ -1,0 +1,6 @@
+.tf-logo { display: inline-flex; align-items: center; gap: 11px; color: inherit; white-space: nowrap; }
+.tf-logo-symbol { display: block; width: 40px; height: 40px; flex: 0 0 40px; }
+.tf-logo-word { font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-size: 25px; font-weight: 700; letter-spacing: -1.2px; line-height: 1; }
+.tf-logo-fit { font-weight: 500; color: #167c65; }
+.signin-story .tf-logo-fit { color: #6ce3c0; }
+@media (max-width: 600px) { .tf-logo-symbol { width: 34px; height: 34px; flex-basis: 34px; } .tf-logo-word { font-size: 23px; } }

@@ -1,8 +1,9 @@
+import { Distribution } from "../components/DecisionVisuals";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ProfileFields, profileBody } from "./Account";
 import { usePageTitle, useProfile } from "../App";
-import { api, fmtDate, post, waitForJobs } from "../api";
+import { STATIC, api, fmtDate, post, waitForJobs } from "../api";
 import { Card, Empty, ErrorNote, EvidencePill, Fictional, Skeleton, Toast } from "../components/ui";
 
 const GROUPS: [string, string[]][] = [
@@ -134,6 +135,63 @@ function FactDialog({ fact, onClose, onSaved }: { fact: any | null; onClose: () 
   );
 }
 
+export function describeValue(attribute: string, value: Record<string, unknown>): string {
+  const fields = FACT_KINDS[attribute]?.fields ?? [];
+  const named = fields.filter((f) => value[f.key] != null && value[f.key] !== false)
+    .map((f) => `${f.label}: ${Array.isArray(value[f.key]) ? (value[f.key] as unknown[]).join(", ") : f.type === "check" ? "yes" : String(value[f.key])}`);
+  const rest = Object.entries(value).filter(([k]) => !fields.some((f) => f.key === k)).map(([k, v]) => `${k}: ${String(v)}`);
+  return [...named, ...rest].join(" · ");
+}
+
+/** Facts the Profile Builder read from your own files. None is on the profile until you accept it; accepting records it as
+ * declared and runs the usual evidence check on the quoted page, which alone can make it document-backed. */
+export function ProposedFacts({ busy, act }: { busy: boolean; act: (done: string, fn: () => Promise<any>) => Promise<void> }) {
+  const { profile } = useProfile();
+  const [items, setItems] = useState<any[] | null>(null);
+  const [canBuild, setCanBuild] = useState(false);
+  const [editing, setEditing] = useState<number | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const load = () => api<any[]>("/profile/proposals?status=proposed").then(setItems, (e) => setError(e.message));
+  useEffect(() => {
+    setItems(null); load();
+    api<any>("/auth/config").then((c) => setCanBuild(!!c.profile_builder), () => setCanBuild(false));
+  }, [profile?.id]);
+  const decide = (p: any, body: Record<string, unknown>, done: string) =>
+    act(done, async () => { const out = await post(`/profile/proposals/${p.id}/decide`, body); setEditing(null); await load(); return out; });
+  if (!items?.length && !canBuild && !error) return null;
+  return (
+    <Card title="Facts found in your files" note={items?.length ? `${items.length} waiting for you` : undefined}>
+      <ErrorNote error={error} />
+      <p className="small muted">Read from documents you uploaded. Nothing here is on your profile until you accept it, and an accepted fact counts as declared until the quoted page passes the evidence check.</p>
+      {items?.length === 0 && <Empty title="Nothing to review">No proposed facts are waiting.</Empty>}
+      {items?.map((p) => <div className="proposal" key={p.id}>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontWeight: 500 }}>{p.label} <span className="muted small">· {FACT_KINDS[p.attribute]?.title ?? p.attribute}</span></div>
+          <div className="small">{describeValue(p.attribute, p.value)}{p.valid_until ? ` · expires ${fmtDate(p.valid_until, false)}` : ""}</div>
+          <blockquote className="quote small">▤ {p.filename} · p.{p.page}: "{p.quote}"</blockquote>
+          {editing === p.id && <form className="proposal-edit" onSubmit={(e) => {
+            e.preventDefault();
+            const d = new FormData(e.currentTarget), until = String(d.get("valid_until") ?? "");
+            decide(p, { accept: true, label: String(d.get("label")), ...(until ? { valid_until: until } : {}) }, "Accepted with your edits.");
+          }}>
+            <div className="field"><label htmlFor={`pl-${p.id}`}>Short description</label><input id={`pl-${p.id}`} name="label" required maxLength={300} defaultValue={p.label} /></div>
+            <div className="field"><label htmlFor={`pu-${p.id}`}>Expiry date</label><input id={`pu-${p.id}`} name="valid_until" type="date" defaultValue={p.valid_until ?? undefined} /></div>
+            <div className="actions"><button className="btn primary sm" disabled={busy}>Accept with edits</button><button type="button" className="btn sm" onClick={() => setEditing(null)}>Cancel</button></div>
+          </form>}
+        </div>
+        {editing !== p.id && <div className="actions">
+          <button className="btn primary sm" disabled={busy} onClick={() => decide(p, { accept: true }, "Accepted. It is on your profile as declared.")} aria-label={`Accept ${p.label}`}>Accept</button>
+          <button className="btn sm" disabled={busy} onClick={() => setEditing(p.id)} aria-label={`Edit ${p.label}`}>Edit</button>
+          <button className="btn ghost sm" disabled={busy} onClick={() => decide(p, { accept: false }, "Rejected. Nothing was added.")} aria-label={`Reject ${p.label}`}>Reject</button>
+        </div>}
+      </div>)}
+      {canBuild && <div className="actions" style={{ marginTop: 10 }}><button className="btn sm" disabled={busy}
+        onClick={() => act("Finished reading your files.", async () => { const out = await post("/profile/proposals/build", {}); await load(); return out; })}>
+        Find facts in my uploaded files</button></div>}
+    </Card>
+  );
+}
+
 function SupplierCard({ onSaved }: { onSaved: () => Promise<void> }) {
   const { profile } = useProfile();
   const [editing, setEditing] = useState(false);
@@ -215,7 +273,18 @@ export default function Profile() {
       </div>
       <ErrorNote error={error} />
       {!facts ? (!error && <Card><Skeleton lines={6} /></Card>) : <>
+        <section className="profile-overview">
+          <div><h2>Your evidence library</h2><p>Build once. Reuse across your tender assessments.</p><strong className="library-count">{facts.length}<span> recorded facts</span></strong></div>
+          <Distribution label="Evidence on your profile" segments={[
+            { label: "Documents on file", count: facts.filter(f => f.evidence_status === "document_on_file").length, tone: "reading" },
+            { label: "Declared", count: facts.filter(f => f.evidence_status === "declared").length, tone: "caution" },
+            { label: "Needs update", count: facts.filter(f => f.evidence_status === "needs_update").length, tone: "negative" },
+            { label: "Missing / unknown", count: facts.filter(f => !["document_on_file", "declared", "needs_update"].includes(f.evidence_status)).length, tone: "neutral" },
+          ]} />
+          <p className="chart-footnote">A document on file is not automatically verified. Open each fact to see its checks.</p>
+        </section>
         <SupplierCard onSaved={refreshMe} />
+        {!STATIC && <ProposedFacts busy={busy} act={act} />}
         <div className="section-actions"><button className="btn primary" onClick={() => setFactDialog({ fact: null })}>Add a fact</button></div>
         <Card title="Needs attention" note={todo.length ? `${todo.length} item${todo.length > 1 ? "s" : ""} · most useful first` : undefined}>
           {todo.length === 0 ? <Empty title="Nothing to fix">Every fact is current and supported.</Empty> : todo.map((f) => {

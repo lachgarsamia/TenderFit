@@ -152,3 +152,33 @@ describe("components", () => {
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("40");
   });
 });
+
+describe("proposed facts", () => {
+  const PROPOSAL = { id: 4, attribute: "insurance", label: "Public liability cover", value: { type: "public_liability", amount_gbp: 5000000 },
+    valid_until: "2027-03-31", quote: "Limit of indemnity £5,000,000", page: 2, filename: "policy.pdf", status: "proposed" };
+  const PROFILE = { ...SIGNED_IN, "GET /profile/facts": { body: [] }, "GET /profile/evidence-impact": { body: [] } };
+
+  it("adds nothing until a person accepts, then sends only the decision", async () => {
+    let decided = false;
+    const calls = server({ ...PROFILE, "GET /auth/config": { body: { registration_enabled: false, demo: false, profile_builder: false } },
+      "GET /profile/proposals": () => ({ body: decided ? [] : [PROPOSAL] }),
+      "POST /profile/proposals/4/decide": () => { decided = true; return { body: { status: "accepted", fact_id: 11, document_backed: true, jobs: [] } }; } });
+    open("/profile");
+    expect(await screen.findByText("Public liability cover")).toBeTruthy();
+    expect(screen.getByText(/Cover in pounds: 5000000/)).toBeTruthy();
+    expect(screen.getByText(/Limit of indemnity £5,000,000/)).toBeTruthy();
+    expect(screen.queryByText("Find facts in my uploaded files")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Accept Public liability cover" }));
+    await waitFor(() => expect(screen.queryByText("Public liability cover")).toBeNull());
+    const decide = calls.find((c) => c.url.endsWith("/profile/proposals/4/decide"))!;
+    expect(JSON.parse(String(decide.init?.body))).toEqual({ accept: true });
+  });
+
+  it("stays out of the way when the builder is off and nothing is proposed", async () => {
+    server({ ...PROFILE, "GET /auth/config": { body: { registration_enabled: false, demo: false, profile_builder: false } },
+      "GET /profile/proposals": { body: [] } });
+    open("/profile");
+    expect(await screen.findByText("Your evidence library")).toBeTruthy();
+    expect(screen.queryByText("Facts found in your files")).toBeNull();
+  });
+});
