@@ -50,6 +50,8 @@ class Settings(BaseSettings):
     conformal_method: str = "crc"             # crc (risk over all verdicts) or ltt (error among accepted Met)
     self_consistency_runs: int = 5            # m: verdict re-runs with shuffled passages, for the confidence score
     gap_plan_enabled: bool = False            # POST /assessments/{id}/gap-plan
+    clarifier_enabled: bool = False           # POST /verdicts/{id}/clarification (Clarification Drafter)
+    clarifier_cost_cap_usd: float = 0.05
     profile_builder_enabled: bool = False     # POST /profile/proposals/build
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"

@@ -27,7 +27,7 @@ def _me(conn: Conn, user_id: int, email: str, profile_id: int | None) -> dict:
 @router.get("/auth/config")
 def auth_config() -> dict:
     return {"registration_enabled": settings.registration_enabled, "demo": settings.demo_scripted_llm,
-            "profile_builder": settings.profile_builder_enabled}
+            "profile_builder": settings.profile_builder_enabled, "clarifier": settings.clarifier_enabled}
 
 
 @router.post("/auth/register", status_code=201)

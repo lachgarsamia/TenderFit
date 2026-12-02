@@ -51,6 +51,34 @@ def gap_plan(assessment_id: int, body: GapPlanIn, profile_id: int = Depends(curr
             raise HTTPException(409, str(e)) from None
 
 
+@router.post("/verdicts/{verdict_id}/clarification")
+def draft_clarification(verdict_id: int, profile_id: int = Depends(current_profile), me: Identity = Depends(current_user)):
+    """Draft one neutral question to the buyer for a Needs-confirmation verdict. TenderFit never sends it; a draft that
+    would reveal one of your profile values is blocked."""
+    _enabled(settings.clarifier_enabled, "the clarification drafter")
+    from tenderfit.agents import clarifier
+    from tenderfit.llm import default_llm
+    with connect() as conn:
+        try:
+            out = clarifier.draft(conn, verdict_id, profile_id, default_llm(), me.email)
+        except LookupError as e:
+            raise HTTPException(404, str(e)) from None
+        except clarifier.ClarifierError as e:
+            raise HTTPException(422, str(e)) from None
+        conn.commit()
+        return out
+
+
+@router.get("/verdicts/{verdict_id}/clarification")
+def get_clarification(verdict_id: int, profile_id: int = Depends(current_profile)):
+    from tenderfit.agents import clarifier
+    with connect() as conn:
+        found = clarifier.latest(conn, verdict_id, profile_id)
+    if not found:
+        raise HTTPException(404, "no clarification draft for this verdict")
+    return found
+
+
 @router.post("/profile/proposals/build")
 def build_proposals(profile_id: int = Depends(current_profile)):
     """Read the supplier's uploaded files and propose facts. Nothing enters the profile until a person accepts it."""

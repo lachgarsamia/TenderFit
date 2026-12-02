@@ -15,7 +15,7 @@ from tenderfit.agent.loop import Budget
 from tenderfit.db import Conn, must
 from tenderfit.llm import LLM, LLMError, ToolCall, Usage
 
-ROLES = ("orchestrator", "investigator", "profile_builder", "gap_strategist", "verifier")
+ROLES = ("orchestrator", "investigator", "profile_builder", "gap_strategist", "verifier", "clarifier", "market_analyst")
 
 
 @dataclass(frozen=True)

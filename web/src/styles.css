@@ -449,3 +449,4 @@ details.why summary { cursor: pointer; color: var(--navy); }
 .kg-key.ok { border-top-color: var(--navy); }
 .kg-key.unverified { border-top: 2px dashed var(--warn); }
 details.kg-list { margin-top: 6px; }
+.clarification textarea { width: 100%; margin-top: 6px; }

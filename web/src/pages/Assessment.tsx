@@ -5,6 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import { usePageTitle, useProfile } from "../App";
 import { STATIC, api, daysLeft, fmtDate, post } from "../api";
 import { ProgressBanner } from "../components/ProgressBanner";
+import { ClarificationDraft } from "../components/ClarificationDraft";
 import { RequirementGraph } from "../components/RequirementGraph";
 import { SourceDialog, type SourceRef } from "../components/SourceDialog";
 import { AskPanel } from "../whatif/AskPanel";
@@ -387,6 +388,7 @@ function Evidence({ r, busy, answer, setAnswer, reason, setReason, onAnswer, onC
         <div className="actions"><button className="btn primary sm" disabled={!answer.trim() || busy || !r.question_id} onClick={onAnswer}>Save answer</button>
           <Link className="btn sm" to="/profile">Add evidence instead</Link></div></div>}
       {r.override_status && <div className="small" style={{ marginTop: 12 }}>Overridden by {r.override_by}: "{r.override_reason}"</div>}
+      {!STATIC && status(r) === "needs_confirmation" && <ClarificationDraft key={r.id} verdictId={r.id} />}
 
       {(consulted.length > 0 || steps.length > 0) && <details className="more">
         <summary>Documents consulted and how</summary>
