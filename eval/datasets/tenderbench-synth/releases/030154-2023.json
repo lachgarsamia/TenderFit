@@ -1,0 +1,107 @@
+{
+ "ocid": "ocds-h6vhtk-03a407",
+ "id": "030154-2023",
+ "date": "2023-10-12T15:51:50+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "2322",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Security Services and Cash Collection",
+  "classification": {
+   "scheme": "CPV",
+   "id": "79710000",
+   "description": "Security services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "This framework will provide councils and other participating bodies with a mechanism to procure a range of security services including guarding, stewarding, marshalling, key holding, mobile patrols and cash collection.",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-10-23T12:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-10-30T12:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2024-05-10"
+      },
+      "newValue": {
+       "date": "2024-05-10"
+      },
+      "where": {
+       "section": "IV.2.6",
+       "label": "Minimum time frame during which the tenderer must maintain the tender"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2023-10-23T12:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-10-30T12:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.7",
+       "label": "Conditions for opening of tenders"
+      }
+     }
+    ],
+    "description": "To allow for sufficient time for the tender to be completed, the closing time and date for submission of ITT has been extended to before 12 noon on 30th October 2023."
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Scotland Excel",
+   "id": "GB-FTS-186",
+   "identifier": {
+    "legalName": "Scotland Excel"
+   },
+   "address": {
+    "streetAddress": "Renfrewshire House, Cotton Street",
+    "locality": "Paisley",
+    "region": "UKM83",
+    "postalCode": "PA1 1AR",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1414888230",
+    "email": "construction@scotland-excel.org.uk",
+    "faxNumber": "+44 1416187423"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.scotland-excel.org.uk",
+    "buyerProfile": "http://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA10383"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-186",
+  "name": "Scotland Excel"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000729713"
+  }
+ ],
+ "language": "en"
+}

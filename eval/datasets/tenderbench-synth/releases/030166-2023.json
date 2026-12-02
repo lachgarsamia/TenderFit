@@ -1,0 +1,203 @@
+{
+ "ocid": "ocds-h6vhtk-040b88",
+ "id": "030166-2023",
+ "date": "2023-10-12T16:53:10+01:00",
+ "tag": [
+  "tender"
+ ],
+ "description": "- GBP means Great British Pounds.\n- Section III The economic, financial and technical information detailed must be submitted in addition to any other information detailed in the Single Procurement Document (SPD).\n- The SPD must be fully completed, including all information concerning the bidder and exclusion grounds.\n- Tenderers unable to meet this essential requirement may be rejected.\n- The contract form shall be BIMCO NEWBUILDCON with amendments.\n- A Bank Reference Mandate Form is included for completion by economic operators where a Bank Reference is not submitted directly by the economic operator.\n- Successful Tenderer must provide Refund Guarantee in the form contained in the BIMCO NEWBUILDCON as amended, in accordance with Annex A (iii).\n- Lots: The Council has considered the possibility of incorporating Lots and has concluded that this is not appropriate.\n- The UK has left the EU and the transition period after EU came to an end on 31 December 2020. From 1 January 2021, relevant references to the EU and EU procurement legislation will either be updated or removed from the Public Contracts Scotland site where appropriate.\nDespite the reference to the EU Directives embedded in the header of the Contract Notice, the EU Directives do not apply to this procurement.\n- The Contract shall be subject to Scots Law and the jurisdiction of the Scottish Courts.\n- The procurement is funded by UK Government under its Levelling Up Fund.  The Fair Isle Ferry Replacement Project, of which this procurement (namely the vessel replacement) forms part, is subject to final funding approval from Shetland Islands Council and UK Government.\n- V1.4.1 - Review body. The review body noted is Lerwick Sheriff Court but economic operators should contact the Contracting Authority in the first instance if any issue needs to be addressed. The court may be contacted where legal proceedings are contemplated.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=745617.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\nThe Contracting Authority does not intend to include a sub-contract clause as part of community benefits (as per Section 25 of the Procurement Reform (Scotland) Act 2014) in this contract for the following reason:\nIncluded in ITT.\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nEconomic operators are required to detail the community benefits they will provide as part of the proposed contract. The community benefits must relate to the communities in and around the geographical area that Shetland Islands Council operates in.\nThe community benefit stated by the economic operator will form part of the Contract.\n(SC Ref:745617)",
+ "initiationType": "tender",
+ "tender": {
+  "id": "ED/10/23",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Supply of Vessel",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "34500000",
+   "description": "Ships and boats"
+  },
+  "mainProcurementCategory": "goods",
+  "description": "Tenders are sought from interested parties to supply to Shetland Islands Council a new vessel in accordance with the specification and in the timescale detailed in the Invitation to Tender.  The requirement includes a proven design for a new build steel monohull workboat with 12 passenger capability that is MCA workboat code compliant.  The vessel must be delivered to the Council at Lerwick, Shetland Islands by 31st October 2025.",
+  "value": {
+   "amount": 5400000.0,
+   "currency": "GBP"
+  },
+  "lots": [
+   {
+    "id": "1",
+    "description": "The procurement procedure being followed for the Supply of Vessel, is the Open Procedure in accordance with Regulation 28 of the Public Contracts (Scotland) Regulations 2015.",
+    "contractPeriod": {
+     "durationInDays": 540
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "34500000",
+      "description": "Ships and boats"
+     },
+     {
+      "scheme": "CPV",
+      "id": "34512100",
+      "description": "Ferry boats"
+     },
+     {
+      "scheme": "CPV",
+      "id": "34512000",
+      "description": "Ships and similar vessels for the transport of persons or goods"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM66"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Fair Isle and Grutness, Shetland Islands: and as required by the Contracting Authority."
+    },
+    "relatedLot": "1"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission"
+  ],
+  "submissionMethodDetails": "http://www.publiccontractsscotland.gov.uk",
+  "selectionCriteria": {
+   "criteria": [
+    {
+     "type": "economic",
+     "description": "- Three years accounts and business reports for the contracting entity;\n- A current Bank Reference to a minimum of 5.4 million GBP;\n- Where the Tenderer has not provided a bank reference or the bank has not provided a reference, an independent credit rating check will be sought by the Council.  The report provided from this check must provide evidence to the Council that the Tenderer has sufficient financial ability to undertake the estimated contract value.\nPLEASE NOTE: For SPD Part IV \u2013 B Economic and Financial Standing: Where accounts are not in English the Tenderer must provide certified extracts in the English language for the minimum period requested.",
+     "minimum": "- Bidders are be required to have a minimum, general, yearly turnover of 7 million GBP  for the last 3 years;\n- Bidders are be required to state their specific, yearly turnover of 7 million GBP for the last 3 years for the type and value for the Contract proposed;\n- Where turnover information (4B.1.1 and/or 4B.2.1) is not available for the time period requested, the bidder will be required to state the date which they were set up or started trading, and explain any previous related company history;\n- Professional Risk Indemnity Insurance - 5 million GBP;\n- Employers (Compulsory) Liability Insurance - 10 million GBP;\n- Public Liability Insurance - 5 million GBP;\n- Product Liability Insurance - 5 million GBP;\n- Bidders will be required to confirm ability to provide Refund Guarantee.",
+     "appliesTo": [
+      "supplier"
+     ]
+    },
+    {
+     "type": "technical",
+     "description": "- Bidders will be required to provide examples that demonstrate that they have the relevant experience to deliver the supplies as described;\n- Bidders will be required to confirm their average annual manpower for the last three years;\n- Bidders will be required to confirm their average and the number of managerial staff for the last three years;\n- Bidders will be required to confirm whether they intend to subcontract and, if so, for what proportion of the contract.",
+     "minimum": "- Minimum of two vessels built between 18 metres and 40 metres length overall with steel monohull construction, during the last three years;\n- The bidder must hold a UKAS (or equivalent) accredited independent third party certificate of compliance in accordance with BS EN ISO 9001 (or equivalent);\n- The Bidder must hold a UKAS (or equivalent) accredited independent third party certificate of compliance with BS EN ISO 14001 (or equivalent) or a valid EMAS (or equivalent) certificate.",
+     "appliesTo": [
+      "supplier"
+     ]
+    }
+   ]
+  },
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-11-15T12:00:00Z"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 90
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-11-15T12:00:00Z"
+  },
+  "bidOpening": {
+   "date": "2023-11-15T12:00:00Z"
+  },
+  "hasRecurrence": false,
+  "contractTerms": {
+   "hasElectronicOrdering": true,
+   "electronicInvoicingPolicy": "allowed",
+   "hasElectronicPayment": true
+  }
+ },
+ "parties": [
+  {
+   "name": "Shetland Islands Council",
+   "id": "GB-FTS-95149",
+   "identifier": {
+    "legalName": "Shetland Islands Council"
+   },
+   "address": {
+    "streetAddress": "8 North Ness Business Park",
+    "locality": "Lerwick",
+    "region": "UKM66",
+    "postalCode": "ZE1 0LZ",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Colin Black - Procurement Manager",
+    "email": "contract.admin@shetland.gov.uk",
+    "url": "http://www.publiccontractsscotland.gov.uk"
+   },
+   "roles": [
+    "buyer",
+    "centralPurchasingBody"
+   ],
+   "details": {
+    "url": "http://www.shetland.gov.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00402",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "REGIONAL_AUTHORITY",
+      "description": "Regional or local authority"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "01",
+      "description": "General public services"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Lerwick Sheriff Court",
+   "id": "GB-FTS-71640",
+   "identifier": {
+    "legalName": "Lerwick Sheriff Court"
+   },
+   "address": {
+    "streetAddress": "King Erik Street",
+    "locality": "Lerwick",
+    "postalCode": "ZE1 0DH",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1595693914",
+    "email": "Lerwick@scotcourts.gov.uk"
+   },
+   "roles": [
+    "reviewBody"
+   ],
+   "details": {
+    "url": "https://www.scotcourts.gov.uk/the-courts/court-locations/lerwick-sheriff-court"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-95149",
+  "name": "Shetland Islands Council"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000745617"
+  }
+ ],
+ "language": "en"
+}

@@ -1,0 +1,215 @@
+{
+ "ocid": "ocds-h6vhtk-04079b",
+ "id": "029159-2023",
+ "date": "2023-10-04T08:58:59+01:00",
+ "tag": [
+  "tender"
+ ],
+ "description": "The City of Edinburgh Council are procuring this on behalf of Lothian Pension Fund.\nThe buyer is using PCS-Tender to conduct this ITT exercise. The Project code is 25307. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2343\n(SC Ref:743239)",
+ "initiationType": "tender",
+ "tender": {
+  "id": "CT1243",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Address Tracing and Mortality Screening \u2013 Member Data Services",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "66141000",
+   "description": "Pension fund management services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "The Lothian Pension Fund require a range of Member Data Services to assist the with effective administration of their funds.\nThe two services required are address tracing and mortality screening this allows the Lothian Pension Fund to update member records with the member's correct address and to check the existence of members thus avoiding overpayment of benefits where pensioner members have deceased or alerting the Fund where deferred beneficiaries have died and a benefit may be payable.",
+  "value": {
+   "amount": 125000,
+   "currency": "GBP"
+  },
+  "lots": [
+   {
+    "id": "1",
+    "description": "The City of Edinburgh Council is acting on behalf of Lothian Pension Fund (\u201cLPF\u201d) in the execution of this Tender, but will not be party to the contract or the management of the contract through its lifetime.\nLPF is the organisation responsible for administering the Local Government Pension Scheme in the Lothian area. Lothian Pension Fund administers the Local Government Pension Scheme (LGPS) in Edinburgh and the Lothians. LPF require a supplier to conduct Mortality Screening on all Lothian Pension Fund's pensioner and deferred members and to conduct address tracing on all untraced deferred members. This will be a recurring requirement, however through time the requirement may reduce.\nThe requirement is needed to improve the accuracy of member records in accordance with the Pensions Regulator's legislation on record keeping. In additional to improving their records, the service will improve the effectiveness of the communication between Lothian Pension Fund and its members, alerting members timeously with information about elections or choices they are required to make in relation to their benefits that may affect their rights under the scheme.",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Quality",
+       "type": "quality",
+       "description": "70"
+      },
+      {
+       "type": "price",
+       "description": "30"
+      }
+     ]
+    },
+    "contractPeriod": {
+     "startDate": "2023-11-27T00:00:00Z",
+     "endDate": "2028-09-26T23:59:59+01:00"
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "The contract period will be for an initial 2 year period with the option to extend for a further 3 x12 month periods."
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "66131100",
+      "description": "Pension investment services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "66141000",
+      "description": "Pension fund management services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "66520000",
+      "description": "Pension services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "72416000",
+      "description": "Application service providers"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM75"
+     }
+    ],
+    "relatedLot": "1"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission"
+  ],
+  "submissionMethodDetails": "https://www.publictendersscotland.publiccontractsscotland.gov.uk/esop/pts-host/public/pts/web/login.html",
+  "selectionCriteria": {
+   "criteria": [
+    {
+     "type": "economic",
+     "description": "Economic and financial standing Question 4B.1 Turnover\nEconomic and financial standing Question 4B.4 Ratios\nEconomic and financial standing Question 4B.5 Insurance",
+     "minimum": "Economic and financial standing Question 4B.1 Turnover\nTenderers are required to have a minimum \u201cgeneral\u201d annual turnover of GBP50,000 for the last two financial years. Where a Tenderer does not have an annual turnover of this value, the Council may exclude the Tenderer from the competition or may apply discretion seeking supporting evidence to determine the Tenderer\u2019s suitability to proceed in the competition.\nEconomic and financial standing Question 4B.4 Ratios\nTenderers will be required provide the following information in response to 4B.4:\nCurrent ratio for Current Year: 1:1.15\nCurrent ratio for Prior Year: 1:1.15\nThe formula for calculating a Tenderer\u2019s current ratio is current assets divided by current liabilities. The acceptable range for each financial ratio is greater than 1:15. Where a Tenderer\u2019s current ratio is less than the acceptable value, the Council may exclude the Tenderer from the competition or may apply discretion seeking supporting evidence to determine the Tenderer\u2019s suitability to proceed in the competition.\nEconomic and financial standing Question 4B.5 Insurance\nEmployer\u2019s liability to at least to the level required by law\nPublic liability to GBP5,000,000 in respect of any one claim; no annual or total cap\nCyber Liability to GBP1,000,000 in respect of any one claim; no annual or total cap",
+     "appliesTo": [
+      "supplier"
+     ]
+    },
+    {
+     "type": "technical",
+     "description": "Technical And Professional Ability  4C.1.2  Previous experience\nTechnical And Professional Ability  4C.4 Prompt Payment\nQualifications  4c.6 & 6.1  NCSC Cloud security",
+     "minimum": "Technical And Professional Ability  4C.1.2 Previous experience\nPlease provide relevant examples of services carried out during the last three years as specified in the Contract Notice:\nTenderers are required to provide 2 examples of services carried out within the past three (3) years that demonstrate that they have the relevant experience to deliver services similar in scope, scale and duration to that described in the ITT and Tracing and Mortality Screening Procurement Specification document. Tenderers who fail to provide relevant examples of delivering similar services may be assessed as a FAIL and excluded from the procurement process.\nPlease download and complete the 'SPD Part 4C previous experience template'.\nTechnical And Professional Ability  4C.4 Prompt Payment\nIt is a mandatory requirement of this Contract that a prompt payment clause is present in all Contracts used in the delivery of the requirements. This ensures payment of subcontractors at all stages of the supply chain within 30 days and includes an obligation to provide a point of contact for subcontractors to refer to in the case of payment difficulties. This will require active monitoring of payment performance as well as the provision of evidence and reports to the Council on request or as contractually scheduled. Bidders should confirm that this condition will be met within the response to this question.\nQualifications  4c.6 & 6.1  NCSC Cloud security\nThe following educational and professional qualifications are held by the organisation itself:\nThe proposed solution must be accessed through a web browser and meet at least the NCSC Cloud security guidance.\nSee: https://www.ncsc.gov.uk/collection/cloudsecurity/implementingthecloudsecurityprinciples\nThe supplier should be able to demonstrate they have in place the following:\nPrimary and backup hosting environments with SOC 2 type II accreditation\nBusiness Continuity and disaster recovery plans\nAnnual penetration testing of the hosting environment\nChange Management process\nPatching and update plans/procedures",
+     "appliesTo": [
+      "supplier"
+     ]
+    }
+   ]
+  },
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-11-03T14:00:00Z"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 120
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-11-03T14:00:00Z"
+  },
+  "bidOpening": {
+   "date": "2023-11-03T14:00:00Z"
+  },
+  "hasRecurrence": false,
+  "contractTerms": {
+   "hasElectronicOrdering": true,
+   "electronicInvoicingPolicy": "allowed",
+   "hasElectronicPayment": true
+  },
+  "reviewDetails": "Precise information on deadline(s) for review procedures:\nAn economic operator that suffers or risks suffering loss or damage attributable to a breach of duty under Public Contracts (Scotland) Regulations 2015 may bring proceedings in the Sheriff Court or Court of Session. . A claim for an ineffectiveness order must be made within 30 days of the Contract Award Notice being published in the Find a Tender Service /OJEU or within 30 days of the date those who expressed an interest in or otherwise bid for the contract were informed of the conclusion of the contract or in any other case within 6 months from the date on which the contract was entered into."
+ },
+ "parties": [
+  {
+   "name": "The City of Edinburgh Council",
+   "id": "GB-FTS-346",
+   "identifier": {
+    "legalName": "The City of Edinburgh Council"
+   },
+   "address": {
+    "streetAddress": "Waverley Court, 4 East Market Street",
+    "locality": "Edinburgh",
+    "region": "UKM75",
+    "postalCode": "EH8 8BG",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1315296432",
+    "email": "Ben.Fulton@edinburgh.gov.uk",
+    "url": "https://www.publictendersscotland.publiccontractsscotland.gov.uk/esop/pts-host/public/pts/web/login.html"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.edinburgh.gov.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00290",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "REGIONAL_AUTHORITY",
+      "description": "Regional or local authority"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "01",
+      "description": "General public services"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sheriff Court",
+   "id": "GB-FTS-5024",
+   "identifier": {
+    "legalName": "Sheriff Court"
+   },
+   "address": {
+    "streetAddress": "Sheriff Court House, 27 Chambers Street",
+    "locality": "Edinburgh",
+    "postalCode": "EH1 1LB",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-346",
+  "name": "The City of Edinburgh Council"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000743239"
+  }
+ ],
+ "language": "en"
+}

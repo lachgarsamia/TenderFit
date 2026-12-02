@@ -1,0 +1,75 @@
+{
+ "ocid": "ocds-h6vhtk-03f992",
+ "id": "029214-2023",
+ "date": "2023-10-04T10:08:38+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "ocds-h6vhtk-03f992",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "UHD- Chiller Resilience at Poole General Hospital",
+  "classification": {
+   "scheme": "CPV",
+   "id": "45331231",
+   "description": "Installation work of refrigeration equipment"
+  },
+  "mainProcurementCategory": "works",
+  "description": "Supply and Install of Back up Chiller for Poole Hospital Theatres",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-10-04"
+      },
+      "newValue": {
+       "date": "2023-10-13"
+      },
+      "where": {
+       "section": "IV.2.2.1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "University Hospitals Dorset NHS Foundation Trust",
+   "id": "GB-FTS-78955",
+   "identifier": {
+    "legalName": "University Hospitals Dorset NHS Foundation Trust"
+   },
+   "address": {
+    "streetAddress": "Management Offices, Poole Hospital, Longfleet Road",
+    "locality": "POOLE",
+    "region": "UKK24",
+    "postalCode": "BH15 2JB",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Craig Miles",
+    "telephone": "+44 3000198529",
+    "email": "craig.miles@uhd.nhs.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.uhd.nhs.uk/",
+    "buyerProfile": "https://www.uhd.nhs.uk/"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-78955",
+  "name": "University Hospitals Dorset NHS Foundation Trust"
+ },
+ "language": "en"
+}

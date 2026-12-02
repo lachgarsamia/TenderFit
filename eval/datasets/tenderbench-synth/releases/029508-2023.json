@@ -1,0 +1,100 @@
+{
+ "ocid": "ocds-h6vhtk-03e9d3",
+ "id": "029508-2023",
+ "date": "2023-10-06T11:40:01+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "DN679607",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "LCC Print and Distribution of County News",
+  "classification": {
+   "scheme": "CPV",
+   "id": "79823000",
+   "description": "Printing and delivery services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "The services which are being procured as part of this Procurement are for the Print and Distribution of an estimated 375,319 copies of the County News magazine for residents produced three times each year. Each Edition contains 24 pages and is distributed across all seven of the county\u2019s district council areas (East Lindsey, West Lindsey, City of Lincoln, North Kesteven, South Kesteven, Boston and South Holland).",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "text": "The services which are being procured as part of this Procurement are for the Print and Distribution of an estimated 354,375 copies of the County News magazine for residents produced three times each year. Each Edition contains 24 pages and is distributed across all seven of the county\u2019s district council areas (East Lindsey, West Lindsey, City of Lincoln, North Kesteven, South Kesteven, Boston and South Holland)."
+      },
+      "newValue": {
+       "text": "The services which are being procured as part of this Procurement are for the Print and Distribution of an estimated 375,319 copies of the County News magazine for residents produced three times each year. Each Edition contains 24 pages and is distributed across all seven of the county\u2019s district council areas (East Lindsey, West Lindsey, City of Lincoln, North Kesteven, South Kesteven, Boston and South Holland)."
+      },
+      "where": {
+       "section": "II.1.4",
+       "label": "Short Description"
+      }
+     },
+     {
+      "oldValue": {
+       "text": "The services which are being procured as part of this Procurement are for the Print and Distribution of an estimated 354,375 copies of the County News magazine for residents produced three times each year. Each Edition contains 24 pages and is distributed across all seven of the county\u2019s district council areas (East Lindsey, West Lindsey, City of Lincoln, North Kesteven, South Kesteven, Boston and South Holland)."
+      },
+      "newValue": {
+       "text": "The services which are being procured as part of this Procurement are for the Print and Distribution of an estimated 375,319 copies of the County News magazine for residents produced three times each year. Each Edition contains 24 pages and is distributed across all seven of the county\u2019s district council areas (East Lindsey, West Lindsey, City of Lincoln, North Kesteven, South Kesteven, Boston and South Holland)."
+      },
+      "where": {
+       "section": "II.2.4",
+       "label": "Description of the Procurement"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2023-08-25T12:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-11-10T10:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit for receipt of tenders or requests to participate"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Lincolnshire County Council",
+   "id": "GB-FTS-39",
+   "identifier": {
+    "legalName": "Lincolnshire County Council"
+   },
+   "address": {
+    "streetAddress": "County Offices, Newland",
+    "locality": "Lincoln",
+    "region": "UKF3",
+    "postalCode": "LN1 1YL",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Mr Carl Newell",
+    "telephone": "+44 1522",
+    "email": "Carl.Newell@lincolnshire.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.lincolnshire.gov.uk",
+    "buyerProfile": "https://www.lincolnshire.gov.uk"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-39",
+  "name": "Lincolnshire County Council"
+ },
+ "language": "en"
+}

@@ -1,0 +1,89 @@
+{
+ "ocid": "ocds-h6vhtk-04033a",
+ "id": "029198-2023",
+ "date": "2023-10-04T09:05:45+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "ocds-h6vhtk-04033a",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Lift Modernisation Programme",
+  "classification": {
+   "scheme": "CPV",
+   "id": "45313100",
+   "description": "Lift installation work"
+  },
+  "mainProcurementCategory": "works",
+  "description": "Lift Modernisation Programme comprising of replacement of sixteen lifts.",
+  "amendments": [
+   {
+    "id": "3",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-10-25T17:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-11-08T17:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2023-10-25T17:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-11-08T17:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.7",
+       "label": "Conditions for opening of tenders"
+      }
+     }
+    ],
+    "description": "Extension granted to provide sufficient time for site visits to take place."
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Southern Housing",
+   "id": "GB-FTS-80340",
+   "identifier": {
+    "legalName": "Southern Housing"
+   },
+   "address": {
+    "streetAddress": "59-61 Clerkenwell Road",
+    "locality": "London",
+    "region": "UKI",
+    "postalCode": "EC1M 5LA",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Kim Newman",
+    "telephone": "+44 8001216060",
+    "email": "kim.newman@southernhousing.org.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.southernhousing.org.uk",
+    "buyerProfile": "https://www.mytenders.co.uk/search/Search_AuthProfile.aspx?ID=AA8521"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-80340",
+  "name": "Southern Housing"
+ },
+ "language": "en"
+}

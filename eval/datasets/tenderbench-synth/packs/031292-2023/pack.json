@@ -1,0 +1,68 @@
+{
+ "id": "031292-2023",
+ "ocid": "ocds-h6vhtk-040e74",
+ "title": "NHS Branded Medicines Framework for North of England and Midlands and East of England - 1 March 2024",
+ "category": "goods",
+ "today": "2023-10-24",
+ "deadline": "2023-11-24",
+ "releases": [
+  "releases/031292-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "031307-2023",
+   "release": "releases/031307-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "II.2.7.4",
+     "lot": "",
+     "label": "",
+     "old": "2025-08-01",
+     "new": "2026-08-01"
+    },
+    {
+     "where": "IV.2.2.1",
+     "lot": "",
+     "label": "",
+     "old": "2023-11-24 13:00",
+     "new": "2023-11-23 13:00"
+    },
+    {
+     "where": "IV.2.7.1",
+     "lot": "",
+     "label": "",
+     "old": "2023-11-24 13:00",
+     "new": "2023-10-23 13:00"
+    },
+    {
+     "where": "IV.2.6.1",
+     "lot": "",
+     "label": "",
+     "old": "2024-02-22",
+     "new": "2023-10-21"
+    }
+   ],
+   "new_deadline": null
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UK"
+  ],
+  "2": [
+   "UK"
+  ],
+  "3": [
+   "UK"
+  ],
+  "4": [
+   "UK"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [],
+ "portal": "https://health-family.force.com/s/Welcome",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/031292-2023"
+}

@@ -1,0 +1,416 @@
+{
+ "ocid": "ocds-h6vhtk-03a407",
+ "id": "027979-2023",
+ "date": "2023-10-12T15:51:50+01:00",
+ "tag": [
+  "tender"
+ ],
+ "description": "Scotland Excel is a central purchasing body and is procuring this framework on behalf of the following contracting authorities (and successor bodies):\nA) The 32 local authorities in Scotland;\nhttps://home.scotland-excel.org.uk/about-us/our-members/\nB) Scotland Excel associate members;\nhttps://home.scotland-excel.org.uk/about-us/our-members/?filter_2213=2215\nC) any Integration Authority, or other body, established pursuant to the Public Bodies (Joint Working) (Scotland) Act 2014.\nD) Any Scottish Registered Social Landlords listed on the public register of the Scottish Housing Regulator;\nhttps://www.housingregulator.gov.scot/landlord-performance/landlords\nE) Tayside Contracts\nF) Advanced Procurement for Universities and Colleges (APUC Ltd) and their member organisations across the higher and further education sector in Scotland and their associated and affiliated bodies.\nG) Scottish Prison Service (SPS)\nH) Scottish National Health Service Authorities and Trusts.\nI) Scottish Qualifications Authority (SQA)\nJ) National Museum of Scotland\nK) Crown Office and Procurator Fiscal Service (COPFS)\nThe above is subject to each contracting authority entering into and maintaining a relevant membership agreement with Scotland Excel. Further to II.2.10, variant offers will be considered at Scotland Excel\u2019s discretion in accordance with Regulation 46 where the offer complies with the conditions for participation referred to herein at III.1.\nTenderers are advised that the envisaged maximum number of participants that might be appointed to the proposed framework agreement set out in section IV.1.3 of this contract notice is indicative. Scotland Excel reserves the right to appoint more or less Tenderers to the proposed framework agreement. IMPORTANT NOTE FOR TENDERERS: Tenderers should note the specific tender requirements and evaluation processes applicable to this tender as set out in the procurement documents.\nBids may be excluded from evaluation (in whole, or in part) if they do not include the information required in accordance with instructions given.\nFurther information and instructions are contained within the procurement documents.\nThe buyer is using PCS-Tender to conduct this ITT exercise. The Project code is 24007. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2343\nA sub-contract clause has been included in this contract. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2363\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nTenderers are requested to agree to the community benefits approach as set out in the ITT. Where agreed, if successful in award onto the framework and if a call off is awarded through the framework, consultants will be required to:\n1. Upon award of the call off proactively engage with the Council to agree the selection of community benefit outcomes and how these will be monitored between the parties (including reporting and reviews).\n2. Commence implementing the community benefits immediately, or as soon as reasonably possible, upon being appointed a call off.\n3. Inform Scotland Excel of the selection of community benefit outcomes which have been agreed with the Council and report on the delivery these on a bi-annual basis in a format prescribed by Scotland Excel.\n(SC Ref:729713)",
+ "initiationType": "tender",
+ "tender": {
+  "id": "2322",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Security Services and Cash Collection",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "79710000",
+   "description": "Security services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "This framework will provide councils and other participating bodies with a mechanism to procure a range of security services including guarding, stewarding, marshalling, key holding, mobile patrols and cash collection.",
+  "value": {
+   "amount": 70000000,
+   "currency": "GBP"
+  },
+  "lotDetails": {
+   "maximumLotsBidPerSupplier": Infinity
+  },
+  "lots": [
+   {
+    "id": "1",
+    "title": "Guarding and Key Holding",
+    "description": "This lot will provide councils and other participating bodies with a mechanism to procure guarding, mobile patrol and key holding services. Additional information: Economic operators may be excluded from this competition if they are in any of the situations referred to in Regulation 58. Please see the Invitation to Tender contained on the PCS-Tender project relevant to this procurement and the other procurement Documents for further information.",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Technical",
+       "type": "quality",
+       "description": "50"
+      },
+      {
+       "type": "price",
+       "description": "50"
+      }
+     ]
+    },
+    "value": {
+     "amount": 65000000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "2",
+    "title": "Event Stewarding and Taxi Marshalling",
+    "description": "This lot will provide councils and other participating bodies with a mechanism to procure event stewarding and taxi marshalling services. Additional information: Economic operators may be excluded from this competition if they are in any of the situations referred to in Regulation 58. Please see the Invitation to Tender contained on the PCS-Tender project relevant to this procurement and the other procurement Documents for further information.",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Technical",
+       "type": "quality",
+       "description": "50"
+      },
+      {
+       "type": "price",
+       "description": "50"
+      }
+     ]
+    },
+    "value": {
+     "amount": 3500000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "3",
+    "title": "Guarding, Key Holding, Event Stewarding and Taxi Marshalling",
+    "description": "This lot will provide councils and other participating bodies with a mechanism to procure a combination of guarding, key holding, event stewarding and taxi marshalling services. Additional information: Economic operators may be excluded from this competition if they are in any of the situations referred to in Regulation 58. Please see the Invitation to Tender contained on the PCS-Tender project relevant to this procurement and the other procurement Documents for further information",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Technical",
+       "type": "quality",
+       "description": "50"
+      },
+      {
+       "type": "price",
+       "description": "50"
+      }
+     ]
+    },
+    "value": {
+     "amount": 360000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "4",
+    "title": "Cash Collection",
+    "description": "This lot will provide councils and other participating bodies with a mechanism to procure cash collection services. Additional information: Economic operators may be excluded from this competition if they are in any of the situations referred to in Regulation 58. Please see the Invitation to Tender contained on the PCS-Tender project relevant to this procurement and the other procurement Documents for further information.",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Technical",
+       "type": "quality",
+       "description": "50"
+      },
+      {
+       "type": "price",
+       "description": "50"
+      }
+     ]
+    },
+    "value": {
+     "amount": 110000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "allowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "79710000",
+      "description": "Security services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "79713000",
+      "description": "Guard services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "79715000",
+      "description": "Patrol services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Various locations throughout the geographical boundaries of the participating Councils and Scotland Excel associate members within Scotland."
+    },
+    "relatedLot": "1"
+   },
+   {
+    "id": "2",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "79710000",
+      "description": "Security services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "79713000",
+      "description": "Guard services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "79715000",
+      "description": "Patrol services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "79952000",
+      "description": "Event services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Various locations throughout the geographical boundaries of the participating Councils and Scotland Excel associate members within Scotland."
+    },
+    "relatedLot": "2"
+   },
+   {
+    "id": "3",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "79710000",
+      "description": "Security services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "79713000",
+      "description": "Guard services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "79715000",
+      "description": "Patrol services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "79952000",
+      "description": "Event services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Various locations throughout the geographical boundaries of the participating Councils and Scotland Excel associate members within Scotland."
+    },
+    "relatedLot": "3"
+   },
+   {
+    "id": "4",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "79710000",
+      "description": "Security services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Various locations throughout the geographical boundaries of the participating Councils and Scotland Excel associate members within Scotland."
+    },
+    "relatedLot": "4"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission"
+  ],
+  "submissionMethodDetails": "https://www.publictendersscotland.publiccontractsscotland.gov.uk/",
+  "selectionCriteria": {
+   "criteria": [
+    {
+     "type": "suitability",
+     "description": "In accordance with Regulation 59 (12), as this proposed framework agreement is divided into lots, these technical and professional ability selection criteria apply to all lots.\n-SPD (Scotland) Question 4A.1 Trade Registers\nAll economic operators must hold and maintain the relevant authorisation(s) or membership  as listed below:\n-SPD (Scotland) Questions 4A.2 Approved Contractor Status\nTenderers must self-declare as part of the SPD (Scotland), as contained in the Qualification envelope that they will have the requested Approved Contractor Status as detailed in the procurement documents, the SPD and the Contract Notice, or commit to obtain prior to the commencement of the Contract.\n-SPD (Scotland) Questions 4A.2 Security Industry Authority (SIA) Licensing\nTenderers must self-declare as part of the SPD (Scotland), as contained in the Qualification Envelope that they will have the requested SIA licence cover as detailed in the procurement documents, the SPD and Contract Notice, or commit to obtain them prior to the commencement of the Contract. Tenderers will be required to provide evidence of this in the form of licence reference numbers for subsequent verification by Scotland Excel and such other bodies as may be deemed necessary.\nTHE ABOVE REQUIREMENTS MUST BE MET BY THE TENDERER.",
+     "appliesTo": [
+      "supplier"
+     ]
+    },
+    {
+     "type": "economic",
+     "description": "In accordance with Regulation 59(12), as this proposed framework agreement is divided into lots, these economic and financial standing\nselection criteria applies to all lots.",
+     "minimum": "- SPD (Scotland) Questions 4B.5.1, 4B.5.2, 4B.5.3 - Insurance Requirements\nIt is a requirement of this framework that Tenderers hold, or can commit to obtain prior to the start date of the framework, the types and levels of insurance indicated below:\n-Employers' liability insurance 5 million GBP in respect of each claim, without limit to the number of claims.\n-Public/Products liability insurance 10 million GBP in respect of each claim, without limit to the number of claims (but in the aggregate for products).\n-Statutory Third Party Liability insurance in accord with the provisions of the current Road Traffic Act 1988 (as amended) to a minimum indemnity level of 5 million GBP in respect of each claim, without limit to the number of claims, but unlimited in respect of personal injury.\nTenderers must note that where a Call-off under the framework incorporates services requiring the design of security services or the provision of advice on the establishment of the service, the Council may require that Tenderers hold demonstrably adequate Professional Indemnity insurance for the relevant Call-off. This will not form part of the selection criteria for access to the framework, but where applicable, will be requested at the point of Call-off. Where a Call-off incorporates a requirement for Professional Indemnity Insurance this will be conducted using the mini competition Process to allow the commercial rates submitted for that Call-off to reflect the increased cost (if any) of meeting the requirement. Tenderers  must note that these minimum levels of insurance are required to be awarded onto the framework, however, the Councils may request an increase to the minimum level of insurance cover required or request additional insurance cover when awarding a Work Order under the Framework Contract.\nFor Tenderers who will sub contract parts of the business, the bidder will provide a letter signed by a person of appropriate authority confirming that the Tenderer has ongoing arrangements in place to ensure that sub-contractors are appropriately insured.\n- SPD (Scotland) Questions 4B.6 and 4B 6.1 - Other Economic or Financial Requirements\nThe Tenderer is required to confirm that a search of the Tenderer using  \"Equifax Protect\" reports will not return a 'Warning' or 'Caution' code or any neutral code.   Alternatively, upon request the Tenderer may provide any other documentation which Scotland Excel considers appropriate to prove to Scotland Excel (acting within its permitted discretion under the applicable public procurement rules) that the Tenderer does not/would not present an unmanageable risk should it be appointed on to the proposed framework agreement.\nTenderers who do return a \u2018Warning\u2019 or \u2018Caution\u2019 code, or who cannot provide any alternative acceptable additional explanation or supporting information will be assessed as a fail and will be excluded from the competition. It is at the sole discretion of Scotland Excel as to whether to accept any explanation or supporting information as a suitable alternative.\nTenderers relying on the financial standing of a parent company who are unable to commit to obtaining a parent company guarantee will be assessed as a fail and will be excluded from the competition.",
+     "appliesTo": [
+      "supplier"
+     ]
+    },
+    {
+     "type": "technical",
+     "description": "In accordance with Regulation 59 (12), as this proposed framework agreement is divided into lots, these technical and professional ability\nselection criteria applies to all lots.\n-SPD (Scotland) 4C.10 Sub contracting\n-SPD (Scotland) Questions 4D.1, 4D 1.1 and 4D 1.2 Quality Management Procedures, Health and Safety Procedures and Health and Safety Breach\n-SPD (Scotland) Questions 4D.2, 4D 2.1 and 4D 2.2 Environmental Management Standards\n-Declaration of Non Involvement in Serious and Organised Crime.\n-Human Trafficking declaration",
+     "appliesTo": [
+      "supplier"
+     ]
+    }
+   ]
+  },
+  "contractTerms": {
+   "performanceTerms": "For full details of the terms and conditions relevant to the proposed Framework Contract and contracts to be called off thereunder (to the extent known or settled at this stage), please see the tender documents (details of how to access these are set out in section \"I.3, Communication\" of this Contract Notice). Tenderers require to confirm their acceptance of the terms and conditions.\nScotland Excel will require the members of any tendering group of entities (including, but not limited to consortium members, members of a group of economic operators and/or sub-contractors) to be jointly and severally liable for the performance of the contract (no matter the legal form taken by those entities in order to enter into the contract).\nFor further information relative to the submission of consortia tenders, tenders by groups of economic operators and sub-contracting, please refer to the tender documentation which is available in the relevant PCS-T project for this procurement exercise.",
+   "hasElectronicOrdering": true,
+   "electronicInvoicingPolicy": "allowed",
+   "hasElectronicPayment": true
+  },
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "techniques": {
+   "hasFrameworkAgreement": true,
+   "frameworkAgreement": {
+    "maximumParticipants": 25
+   },
+   "hasElectronicAuction": true,
+   "electronicAuction": {
+    "description": "Electronic auctions may be used if councils opt to do so as part of a call off in which event, information in relation to Regulation 36 (Electronic Auctions) will be provided by Councils in the procurement documents."
+   }
+  },
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-10-23T12:00:00+01:00"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "endDate": "2024-05-10T23:59:59+01:00"
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-10-23T12:00:00+01:00"
+  },
+  "bidOpening": {
+   "date": "2023-10-23T12:00:00+01:00"
+  },
+  "hasRecurrence": false,
+  "reviewDetails": "An economic operator that suffers, or risks suffering, loss or damage attributable to a breach of duty under the Public Contracts (Scotland)\nRegulations 2015 (SSI 2015/446) (as amended) may bring proceedings in the Sheriff Court or the Court of Session."
+ },
+ "parties": [
+  {
+   "name": "Scotland Excel",
+   "id": "GB-FTS-186",
+   "identifier": {
+    "legalName": "Scotland Excel"
+   },
+   "address": {
+    "streetAddress": "Renfrewshire House, Cotton Street",
+    "locality": "Paisley",
+    "region": "UKM83",
+    "postalCode": "PA1 1AR",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1414888230",
+    "email": "construction@scotland-excel.org.uk",
+    "faxNumber": "+44 1416187423",
+    "url": "https://www.publictendersscotland.publiccontractsscotland.gov.uk/"
+   },
+   "roles": [
+    "buyer",
+    "centralPurchasingBody"
+   ],
+   "details": {
+    "url": "http://www.scotland-excel.org.uk",
+    "buyerProfile": "http://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA10383",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "BODY_PUBLIC",
+      "description": "Body governed by public law"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "01",
+      "description": "General public services"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Court of Session",
+   "id": "GB-FTS-942",
+   "identifier": {
+    "legalName": "Court of Session"
+   },
+   "address": {
+    "streetAddress": "Parliament Square",
+    "locality": "Edinburgh",
+    "postalCode": "EH1 1RQ",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-186",
+  "name": "Scotland Excel"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000719266"
+  }
+ ],
+ "language": "en"
+}

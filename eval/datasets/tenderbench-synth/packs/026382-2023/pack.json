@@ -1,0 +1,90 @@
+{
+ "id": "026382-2023",
+ "ocid": "ocds-h6vhtk-03fa93",
+ "title": "T23-065ENV Provision of Materials Processing Services for Recycling of Source Segregated Materials Collected from Recycling Centres and Recycling Points",
+ "category": "services",
+ "today": "2023-09-06",
+ "deadline": "2023-10-13",
+ "releases": [
+  "releases/026382-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "029938-2023",
+   "release": "releases/029938-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2)",
+     "lot": "",
+     "label": "",
+     "old": "2023-10-13 12:00",
+     "new": "2023-10-27 12:00"
+    }
+   ],
+   "new_deadline": null
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKN0A"
+  ],
+  "2": [
+   "UKN0A"
+  ],
+  "3": [
+   "UKN0A"
+  ],
+  "4": [
+   "UKN0A"
+  ],
+  "5": [
+   "UKN0A"
+  ],
+  "6": [
+   "UKN0A"
+  ],
+  "7": [
+   "UKN0A"
+  ],
+  "8": [
+   "UKN0A"
+  ],
+  "9": [
+   "UKN0A"
+  ],
+  "10": [
+   "UKN0A"
+  ],
+  "11": [
+   "UKN0A"
+  ],
+  "12": [
+   "UKN0A"
+  ],
+  "13": [
+   "UKN0A"
+  ],
+  "14": [
+   "UKN0A"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [
+  {
+   "id": "economic3",
+   "type": "economicSelectionCriteria",
+   "url": null,
+   "title": null
+  },
+  {
+   "id": "technical3",
+   "type": "technicalSelectionCriteria",
+   "url": null,
+   "title": null
+  }
+ ],
+ "portal": "https://etendersni.gov.uk/epps",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/026382-2023"
+}

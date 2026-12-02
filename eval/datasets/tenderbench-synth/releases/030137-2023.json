@@ -1,0 +1,75 @@
+{
+ "ocid": "ocds-h6vhtk-03fbc9",
+ "id": "030137-2023",
+ "date": "2023-10-12T15:09:47+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "WFD_TMC_2023",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Travel Management Services",
+  "classification": {
+   "scheme": "CPV",
+   "id": "63510000",
+   "description": "Travel agency and similar services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "Due to the nature of the work WFD carries out, more than 50% of our staff and consultants travel on a regular basis both locally in and to the UK and overseas to a diverse range of countries. Our travel needs are often short-notice or subject to last-minute changes due to the changing needs of travellers. For the logistical arrangements of these business trips, WFD needs the services of a provider that can facilitate both an individual's travel arrangements, complex group trips, and VIP travel. The successful bidder will provide the following services: visas; air travel; rail travel (UK, Europe, and international); ground transportation (e.g. transfers); event venue/meeting space finding and booking; and hotel bookings with no guaranteed minimum annual expenditure on travel and accommodation. This will need to be reflected in a flexible cost and billing structure.\nIn particular, WFD is looking for a provider that has an effective online booking tool that conforms with our Safe & Sustainable Travel Policy and Expenditure Authorisation requirements, to enable staff to book their own travel if they wish to, bookable from international and UK points of sale. Additionally, we require dedicated agents on hand to help with any queries or to fulfil offline travel bookings for staff and sponsored third party travellers.\nSupplier questions are published on our website, please refer to the link below. The deadline for supplier questions is 17:00 BST, 3 October.\nPlease also refer to the same web page for the full Invitation to Tender and information on how to apply. Alternatively, the ITT can be downloaded below.",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-10-08T23:59:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-10-15T23:59:00+01:00"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit for receipt of tenders"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "THE WESTMINSTER FOUNDATION FOR DEMOCRACY LIMITED",
+   "id": "GB-COH-02693163",
+   "identifier": {
+    "legalName": "THE WESTMINSTER FOUNDATION FOR DEMOCRACY LIMITED",
+    "id": "02693163",
+    "scheme": "GB-COH"
+   },
+   "address": {
+    "streetAddress": "Clive House,70 Petty France",
+    "locality": "LONDON",
+    "region": "UKI32",
+    "postalCode": "SW1H9EX",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "email": "procurement@wfd.org"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.wfd.org"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-COH-02693163",
+  "name": "THE WESTMINSTER FOUNDATION FOR DEMOCRACY LIMITED"
+ },
+ "language": "en"
+}

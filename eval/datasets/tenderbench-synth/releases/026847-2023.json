@@ -1,0 +1,136 @@
+{
+ "ocid": "ocds-h6vhtk-03fbd1",
+ "id": "026847-2023",
+ "date": "2023-10-09T10:59:54+01:00",
+ "tag": [
+  "tender"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "DN689119",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "HRA M&T Design and Build Contract",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "45000000",
+   "description": "Construction work"
+  },
+  "mainProcurementCategory": "works",
+  "description": "A design and Build Contract for 52 affordable rent units in Redruth.",
+  "lots": [
+   {
+    "id": "1",
+    "description": "A design and Build Contract for 52 affordable rent units in Redruth.",
+    "contractPeriod": {
+     "durationInDays": 720
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "relatedLot": "1"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission"
+  ],
+  "submissionMethodDetails": "https://procontract.due-north.com/Advert/Index?advertId=2127453b-9b50-ee11-8124-005056b64545",
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "tenderPeriod": {
+   "endDate": "2023-12-04T12:00:00Z"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 90
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-12-04T12:00:00Z"
+  },
+  "bidOpening": {
+   "date": "2023-12-04T12:00:00Z"
+  },
+  "hasRecurrence": false
+ },
+ "parties": [
+  {
+   "name": "Cornwall Council",
+   "id": "GB-FTS-215",
+   "identifier": {
+    "legalName": "Cornwall Council"
+   },
+   "address": {
+    "streetAddress": "County Hall, Treyew Road",
+    "locality": "Truro",
+    "region": "UK",
+    "postalCode": "TR1 3AY",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Mr Mike Parsons",
+    "telephone": "+44 7341122809",
+    "email": "michael.parsons@arcadis.com",
+    "url": "https://procontract.due-north.com/Advert/Index?advertId=2127453b-9b50-ee11-8124-005056b64545"
+   },
+   "roles": [
+    "buyer",
+    "centralPurchasingBody"
+   ],
+   "details": {
+    "url": "http://www.cornwall.gov.uk",
+    "buyerProfile": "http://www.cornwall.gov.uk",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "REGIONAL_AUTHORITY",
+      "description": "Regional or local authority"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "01",
+      "description": "General public services"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Cornwall Council",
+   "id": "GB-FTS-217",
+   "identifier": {
+    "legalName": "Cornwall Council"
+   },
+   "address": {
+    "locality": "Truro",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-215",
+  "name": "Cornwall Council"
+ },
+ "language": "en"
+}

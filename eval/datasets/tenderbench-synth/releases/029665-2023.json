@@ -1,0 +1,76 @@
+{
+ "ocid": "ocds-h6vhtk-03fbd1",
+ "id": "029665-2023",
+ "date": "2023-10-09T10:59:54+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "DN689119",
+  "legalBasis": {
+   "id": "32014L0025",
+   "scheme": "CELEX"
+  },
+  "title": "HRA M&T Design and Build Contract",
+  "classification": {
+   "scheme": "CPV",
+   "id": "45000000",
+   "description": "Construction work"
+  },
+  "mainProcurementCategory": "works",
+  "description": "A Design and Build Contract for 52 units in Redruth, Cornwall.",
+  "amendments": [
+   {
+    "id": "5",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-12-04T12:00:00Z"
+      },
+      "newValue": {
+       "date": "2023-10-30T12:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit for receipt of tenders or requests to participate"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Cornwall Council",
+   "id": "GB-FTS-215",
+   "identifier": {
+    "legalName": "Cornwall Council"
+   },
+   "address": {
+    "streetAddress": "County Hall, Treyew Road",
+    "locality": "Truro",
+    "region": "UK",
+    "postalCode": "TR1 3AY",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Mr Mike Parsons",
+    "telephone": "+44 7341122809",
+    "email": "michael.parsons@arcadis.com"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.cornwall.gov.uk",
+    "buyerProfile": "http://www.cornwall.gov.uk"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-215",
+  "name": "Cornwall Council"
+ },
+ "language": "en"
+}

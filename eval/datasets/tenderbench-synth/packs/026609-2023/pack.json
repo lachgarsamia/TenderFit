@@ -1,0 +1,45 @@
+{
+ "id": "026609-2023",
+ "ocid": "ocds-h6vhtk-03fb2f",
+ "title": "UKRI-3103 DQW Warm Magnetic Shields (WMS)",
+ "category": "goods",
+ "today": "2023-09-08",
+ "deadline": "2023-10-13",
+ "releases": [
+  "releases/026609-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "030040-2023",
+   "release": "releases/030040-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "Time limit for receipt of tenders or requests to participate",
+     "old": "2023-10-13 14:00",
+     "new": "2023-10-17 14:00"
+    },
+    {
+     "where": "IV.2.7",
+     "lot": "",
+     "label": "Conditions for opening of tenders",
+     "old": "2023-10-13 14:00",
+     "new": "2023-10-17 14:00"
+    }
+   ],
+   "new_deadline": "2023-10-17"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKD61"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [],
+ "portal": "https://www.delta-esourcing.com/tenders/UK-UK-Swindon:-Laboratory%2C-optical-and-precision-equipments-%28excl.-glasses%29./2682N2AX69",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/026609-2023"
+}

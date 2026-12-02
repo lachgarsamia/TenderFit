@@ -1,0 +1,75 @@
+{
+ "id": "027263-2023",
+ "ocid": "ocds-h6vhtk-03a2ee",
+ "title": "UKRI-2814 Optical System Design and Analysis Services",
+ "category": "services",
+ "today": "2023-09-14",
+ "deadline": "2023-10-23",
+ "releases": [
+  "releases/027263-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "029261-2023",
+   "release": "releases/029261-2023.json",
+   "unusable": "the API dates the original release after this correction, so the correction would not become the current version",
+   "changes": [
+    {
+     "where": "IV.2.2)",
+     "lot": "",
+     "label": "Time limit for receipt of tenders or requests to participate",
+     "old": "2023-10-23 14:00",
+     "new": "2023-11-14 14:00"
+    },
+    {
+     "where": "IV.2.7)",
+     "lot": "",
+     "label": "Conditions for opening of tenders",
+     "old": "2023-10-23 14:00",
+     "new": "2023-11-14 14:00"
+    }
+   ],
+   "new_deadline": "2023-11-14"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKJ14"
+  ],
+  "2": [
+   "UKJ14"
+  ],
+  "3": [
+   "UKJ14"
+  ],
+  "4": [
+   "UKJ14"
+  ],
+  "5": [
+   "UKJ14"
+  ],
+  "6": [
+   "UKJ14"
+  ],
+  "7": [
+   "UKJ14"
+  ],
+  "8": [
+   "UKJ14"
+  ],
+  "9": [
+   "UKJ14"
+  ],
+  "10": [
+   "UKJ14"
+  ],
+  "11": [
+   "UKJ14"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [],
+ "portal": "",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/027263-2023"
+}

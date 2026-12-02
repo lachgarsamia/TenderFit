@@ -1,0 +1,82 @@
+{
+ "ocid": "ocds-h6vhtk-03cf75",
+ "id": "029161-2023",
+ "date": "2023-10-03T16:59:34+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "GCC005879SW",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Locality and Intensive Family Support Services",
+  "classification": {
+   "scheme": "CPV",
+   "id": "85300000",
+   "description": "Social work and related services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "Providers of the Locality and Intensive Family Support Services will support the aims and objectives of the Services by:\n- Providing holistic, nurturing and relationship-based family support, where every child and young person is supported to achieve their full potential by adopting a strengths-based and rights-enabling approach that focuses on individual and family assets.\n- Supporting meaningful partnership working and collaborative problem solving by seeing families as experts in their own lives.\n- Listening to what families are saying, what they say they need and how they want to achieve it, and work in partnership with them to identify supports and solutions that can help.\n- Working with children, young people, their parents, brothers and sisters, and wider family members as appropriate, to provide practical and emotional support. This will include tailored intervention with holistic, wraparound scaffolding and provision of timely, responsive, and flexible supports to meet the individual needs of the whole family.\n- Committing to tackling financial exclusion and viewing families\u2019 pressures and stressors through a poverty and trauma-informed lens, contributing to reducing social inequalities and helping families to connect with supports within their neighbourhoods.\n- Building on individual and family community networks, supporting long-term resilience and meaningful change to improve wellbeing and deliver positive, lasting outcomes for families that will allow them to confidently move on from the service.\n- Being empathic and enabling, by asking, \u2018What will it take to keep this family together?\u2019 and \u2018What can I do to support this family today?\u2019\n- Providing support to every child, young person, and family to help them contribute positively to their communities throughout their lives.\n- Continuing to develop the service collaboratively with stakeholders and in particular by embedding the successful elements of the current service into a model of practice.\nThis framework contract is expected to run for four (4) years, commencing 28/06/2024 and ending on 27/06/2028.  The council will have an option to extend the contract for a period of two (2) years and then also a further one (1) year, up to 27/06/2031. Extensions will be exercised by the Council serving notice to extend on the Bidder in accordance with the Council\u2019s Terms and Conditions. The Contract Value is estimated for the maximum contract period, including extensions, of up to 7 years.\nBidders can bid for 1 lot, multiple lots or all lots.",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-10-18T12:00:00+01:00"
+      },
+      "newValue": {
+       "date": "2023-10-23T12:00:00+01:00"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit"
+      }
+     }
+    ],
+    "description": "Extended to allow bidders more time to consider technical questions within tender submissions."
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Glasgow City Council",
+   "id": "GB-FTS-73933",
+   "identifier": {
+    "legalName": "Glasgow City Council"
+   },
+   "address": {
+    "streetAddress": "40 John St, City Chambers",
+    "locality": "Glasgow",
+    "region": "UKM82",
+    "postalCode": "G2 1DU",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1412872000",
+    "email": "Denise.Williamson@glasgow.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.glasgow.gov.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00196"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-73933",
+  "name": "Glasgow City Council"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000743294"
+  }
+ ],
+ "language": "en"
+}

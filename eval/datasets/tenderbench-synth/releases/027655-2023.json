@@ -1,0 +1,259 @@
+{
+ "ocid": "ocds-h6vhtk-040204",
+ "id": "027655-2023",
+ "date": "2023-11-02T10:00:16Z",
+ "tag": [
+  "tender"
+ ],
+ "description": "Relevant project constraints:\n- The airports must remain operational during the works with the works being undertaken during night-time possession of the runways.\n- Site Restrictions are referred to within section WI 205 of the Works Information in the Contract(s).\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=745079.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\nThe Contracting Authority does not intend to include any community benefit requirements in this contract for the following reason:\nEach Lot is below threshold for community benefits.\n(SC Ref:745079)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=745079",
+ "initiationType": "tender",
+ "tender": {
+  "id": "HIA-01570",
+  "legalBasis": {
+   "id": "32014L0025",
+   "scheme": "CELEX"
+  },
+  "title": "Replacement of Aeronautical Ground Lighting (AGL)",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "45235000",
+   "description": "Construction work for airfields, runways and manoeuvring surfaces"
+  },
+  "mainProcurementCategory": "works",
+  "description": "Replacement of Aeronautical Ground Lighting (AGL):\nLot 1 - Inverness Airport\nLot 2 - Kirkwall Airport",
+  "lotDetails": {
+   "maximumLotsBidPerSupplier": Infinity,
+   "maximumLotsAwardedPerSupplier": 2,
+   "awardCriteriaDetails": "Lot 1 - Inverness Airport\nLot 2 - Kirkwall Airport"
+  },
+  "lots": [
+   {
+    "id": "1",
+    "title": "Replacement of Aeronautical Ground Lighting (AGL) - Inverness Airport",
+    "description": "HIAL are undertaking this procurement to appoint a single works contractor for the replacement of Aeronautical Ground Lighting (AGL) systems at Inverness Airport in accordance with the Works Information.",
+    "contractPeriod": {
+     "durationInDays": 150
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": true,
+    "options": {
+     "description": "Additional related works items arising from the original scope of works."
+    },
+    "status": "active"
+   },
+   {
+    "id": "2",
+    "title": "Replacement of Aeronautical Ground Lighting (AGL) at Kirkwall Airport",
+    "description": "HIAL are undertaking this procurement to appoint a single works contractor for the replacement of Aeronautical Ground Lighting (AGL) at Kirkwall Airport for the main 0927 runway.  The works also include the installation of new pits and ducts, approach lights, approach light masts, signs, all new primary and secondary cabling including associated civil works.",
+    "contractPeriod": {
+     "durationInDays": 150
+    },
+    "hasRenewal": false,
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": true,
+    "options": {
+     "description": "Additional related works items arising from the original scope of works."
+    },
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "34997210",
+      "description": "Runway lights"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45235200",
+      "description": "Runway construction works"
+     },
+     {
+      "scheme": "CPV",
+      "id": "34995000",
+      "description": "Lighting for aircraft guidance and illumination"
+     },
+     {
+      "scheme": "CPV",
+      "id": "34968200",
+      "description": "Airport Lighting System (PAPI)"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM62"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Inverness Airport"
+    },
+    "relatedLot": "1"
+   },
+   {
+    "id": "2",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "34997210",
+      "description": "Runway lights"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45235200",
+      "description": "Runway construction works"
+     },
+     {
+      "scheme": "CPV",
+      "id": "34995000",
+      "description": "Lighting for aircraft guidance and illumination"
+     },
+     {
+      "scheme": "CPV",
+      "id": "34968200",
+      "description": "Airport Lighting System (PAPI)"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKM65"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Kirkwall Airport"
+    },
+    "relatedLot": "2"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission"
+  ],
+  "submissionMethodDetails": "http://www.publiccontractsscotland.gov.uk",
+  "documents": [
+   {
+    "documentType": "economicSelectionCriteria",
+    "id": "economic1"
+   },
+   {
+    "documentType": "technicalSelectionCriteria",
+    "id": "technical1"
+   }
+  ],
+  "otherRequirements": {
+   "reductionCriteria": "See Tender Document",
+   "requiresStaffNamesAndQualifications": true
+  },
+  "submissionTerms": {
+   "depositsGuarantees": "HIAL does not undertake to accept any Tender where the financial health of the Tenderer would, in the opinion of HIAL, pose too high a risk.\nHIAL may seek independent financial and market advice to assist in the evaluation of economic and financial standing.\nWhere a Tenderer does not meet the minimum required standards of economic and financial standing, the Tenderer may still be eligible for consideration where their submission is supported by a parent company, bank or other appropriate third party guarantee in form and substance satisfactory to HIAL.",
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 90
+   }
+  },
+  "contractTerms": {
+   "financialTerms": "Refer to Tender Pack",
+   "tendererLegalForm": "Where a Tenderer is a consortium, please note that only one Tender Response from the consortium, identifying the lead consortium member (which will be responsible for administration of the Contract and which shall also act as the central point for payment purposes) will be accepted.  The Contract and ancillary documentation will be entered into with all members of the consortium, who will in these circumstances each be required to execute the Contract and the ancillary documentation, evidencing their joint and several liability in respect of the obligations and liabilities of the Contract.",
+   "hasElectronicOrdering": true,
+   "electronicInvoicingPolicy": "allowed",
+   "hasElectronicPayment": true
+  },
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-10-27T12:00:00+01:00"
+  },
+  "awardPeriod": {
+   "startDate": "2023-10-27T12:00:00+01:00"
+  },
+  "bidOpening": {
+   "date": "2023-10-27T12:00:00+01:00",
+   "address": {
+    "streetAddress": "Remotely"
+   }
+  },
+  "hasRecurrence": false
+ },
+ "parties": [
+  {
+   "name": "Highlands and Islands Airports Limited",
+   "id": "GB-FTS-100",
+   "identifier": {
+    "legalName": "Highlands and Islands Airports Limited"
+   },
+   "address": {
+    "streetAddress": "Head Office, Inverness Airport",
+    "locality": "Inverness",
+    "region": "UKM6",
+    "postalCode": "IV2 7JB",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1667462445",
+    "email": "procurement@hial.co.uk",
+    "faxNumber": "+44 1667464300",
+    "url": "http://www.publiccontractsscotland.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.hial.co.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA13542",
+    "classifications": [
+     {
+      "scheme": "TED_CE_ACTIVITY",
+      "id": "AIRPORT_RELATED_ACTIVITIES",
+      "description": "Airport-related activities"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Inverness Sheriff Court and Justice of the Peace Court",
+   "id": "GB-FTS-1262",
+   "identifier": {
+    "legalName": "Inverness Sheriff Court and Justice of the Peace Court"
+   },
+   "address": {
+    "streetAddress": "The Inverness Justice Centre, Longman Road",
+    "locality": "Inverness",
+    "postalCode": "IV1 1AH",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1463230782",
+    "email": "inverness@scotcourts.gov.uk"
+   },
+   "roles": [
+    "reviewBody"
+   ],
+   "details": {
+    "url": "https://www.scotcourts.gov.uk/the-courts/court-locations/inverness-sheriff-court-and-justice-of-the-peace-court"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-100",
+  "name": "Highlands and Islands Airports Limited"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000745079"
+  }
+ ],
+ "language": "en"
+}

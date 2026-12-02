@@ -1,0 +1,45 @@
+{
+ "id": "030166-2023",
+ "ocid": "ocds-h6vhtk-040b88",
+ "title": "Supply of Vessel",
+ "category": "goods",
+ "today": "2023-10-12",
+ "deadline": "2023-11-15",
+ "releases": [
+  "releases/030166-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "031747-2023",
+   "release": "releases/031747-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "Time limit",
+     "old": "2023-11-15 12:00",
+     "new": "2023-11-22 12:00"
+    },
+    {
+     "where": "IV.2.7",
+     "lot": "",
+     "label": "Conditions for opening of tenders",
+     "old": "2023-11-15 12:00",
+     "new": "2023-11-22 12:00"
+    }
+   ],
+   "new_deadline": "2023-11-22"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKM66"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [],
+ "portal": "http://www.publiccontractsscotland.gov.uk",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/030166-2023"
+}

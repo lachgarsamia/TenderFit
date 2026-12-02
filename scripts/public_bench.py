@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from tenderfit.config import settings  # noqa: E402
+from tenderfit.eval.metrics import paired_bootstrap  # noqa: E402
 from tenderfit.retrieval.ppr import personalized_pagerank  # noqa: E402
 
 REPORTS = ROOT / "eval" / "reports"
@@ -162,6 +163,7 @@ def musique(path: Path, n: int) -> None:
     emb = embedder()
     d = settings.ppr_damping
     totals = {f"{arm}@{k}": 0.0 for arm in ("dense", "dense+ppr") for k in (2, 5)}
+    per_item: list[dict] = []
     seeded = 0
     for r in subset:
         paras = r["paragraphs"]
@@ -177,13 +179,23 @@ def musique(path: Path, n: int) -> None:
             fused = rrf(dense, [int(i) for i in graph])
         else:
             fused = dense
+        item: dict = {"id": r["id"], "seeded": bool(seeds)}
         for k in (2, 5):
-            totals[f"dense@{k}"] += recall_at(dense, gold, k)
-            totals[f"dense+ppr@{k}"] += recall_at(fused, gold, k)
+            item[f"dense@{k}"], item[f"dense+ppr@{k}"] = recall_at(dense, gold, k), recall_at(fused, gold, k)
+            totals[f"dense@{k}"] += item[f"dense@{k}"]
+            totals[f"dense+ppr@{k}"] += item[f"dense+ppr@{k}"]
+        per_item.append(item)
+    # Paired bootstrap by question (the unit of sampling): both rankings are scored on the same resampled questions.
+    mean = lambda xs: sum(xs) / len(xs)  # noqa: E731
+    paired = {}
+    for k in (2, 5):
+        b = paired_bootstrap(per_item, mean, lambda u, k=k: u[f"dense@{k}"], lambda u, k=k: u[f"dense+ppr@{k}"], n=10000, seed=SEED)
+        paired[f"recall@{k}"] = {"diff": round(b["diff"], 4), "ci95": [round(b["lo"], 4), round(b["hi"], 4)], "resamples": b["n"]}
     write("musique", {"split": "dev (answerable)", "n": len(subset), "seed": SEED, "ids_file": "eval/public/musique_dev_subset_ids.txt",
                       "models": {"embedding": settings.embedding_model}, "ppr_damping": d,
                       "questions_with_a_title_seed": seeded,
-                      "recall": {k: round(v / len(subset), 4) for k, v in totals.items()}})
+                      "recall": {k: round(v / len(subset), 4) for k, v in totals.items()},
+                      "paired_bootstrap_dense_plus_ppr_minus_dense": paired, "per_item": per_item})
 
 
 def graphrag_bench(corpus: Path, questions: Path, chunk: int = 1200, overlap: int = 200, k: int = 5) -> None:

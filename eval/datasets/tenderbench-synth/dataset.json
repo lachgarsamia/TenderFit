@@ -1,0 +1,6 @@
+{
+ "version": "synth-1",
+ "kind": "real-tenders-synthetic-suppliers",
+ "today": "2023-07-25",
+ "note": "REAL tenders from Find a Tender; SYNTHETIC supplier profiles. Per-pack dates are in packs/*/pack.json."
+}

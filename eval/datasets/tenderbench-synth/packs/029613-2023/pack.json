@@ -1,0 +1,45 @@
+{
+ "id": "029613-2023",
+ "ocid": "ocds-h6vhtk-0408cd",
+ "title": "Computer Aided Dispatch System (CAD) for Northern Ireland Ambulance Service (NIAS)",
+ "category": "services",
+ "today": "2023-10-06",
+ "deadline": "2023-11-06",
+ "releases": [
+  "releases/029613-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "030561-2023",
+   "release": "releases/030561-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2)",
+     "lot": "",
+     "label": "",
+     "old": "2023-11-06 15:00",
+     "new": "2023-11-20 15:00"
+    },
+    {
+     "where": "IV.2.7)",
+     "lot": "",
+     "label": "",
+     "old": "2023-11-06 15:30",
+     "new": "2023-11-20 15:30"
+    }
+   ],
+   "new_deadline": null
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKN0"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [],
+ "portal": "https://etendersni.gov.uk/epps",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/029613-2023"
+}

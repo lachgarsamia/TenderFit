@@ -1,0 +1,315 @@
+{
+ "ocid": "ocds-h6vhtk-03e4c6",
+ "id": "026537-2023",
+ "date": "2023-10-03T09:47:27+01:00",
+ "tag": [
+  "tender"
+ ],
+ "description": "As part of this contract notice the following documents can be accessed at:\nhttps://www.contractsfinder.service.gov.uk/Notice/adc50157-eda4-4f65-a768-db3515f56c99\n1) Contract notice transparency information for the agreement;\n2) Contract notice authorised customer list;\n3) Rights reserved for CCS framework.\nThe Government Security Classifications (GSC) Policy came into force on 2 April 2014 and describes how HM Government classifies information assets to ensure they are appropriately protected. It applies to all information that Government collects, stores, processes, generates or shares to deliver services and conduct business.\nCyber Essentials is a mandatory requirement for Central Government contracts which involve handling personal information or provide certain ICT products/services. Government is taking steps to reduce the levels of cyber security risk in its supply chain through the Cyber Essentials scheme. The scheme defines a set of controls which, when implemented, will provide organisations with basic protection from the most prevalent forms of threat coming from the internet. To participate in this procurement, bidders must be able to demonstrate they comply with the technical requirements prescribed by Cyber Essentials, for services under and in connection with this procurement.\nRefer to https://www.ncsc.gov.uk/information/cyber-essentials-faqs for more information.\nSome purchases under this framework Agreement may have requirements that can be met under this Framework Agreement but the purchase of which may be exempt from the Procurement Regulations (as defined in Attachment 1 \u2013 About the framework within the invitation to tender documentation). In such cases, Call-offs from this Framework will be unregulated purchases for the purposes of the Procurement Regulations, and the buyers may, at their discretion, modify the terms of the Framework and any Call-off Contracts to reflect that buyer\u2019s specific needs.\nRegistering for access:\nThis procurement will be managed electronically via the eSourcing suite. This will be the route for sharing all information and communicating with bidders. If you have recently registered on the eSourcing suite for another CCS procurement you can use the same account for this new procurement. If not, you will first need to register your organisation on the portal.\nUse the following link for information on how register and use the eSourcing tool: https://www.gov.uk/government/publications/esourcing-tool-guidance-for-suppliers\nFor assistance please contact the eSourcing Help desk operated by email at eEnablement@crowncommercial.gov.uk or call 0345 410 2222.",
+ "initiationType": "tender",
+ "tender": {
+  "id": "RM6355",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Safeguarding Support for Covid-19 Inquiry",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "85312300",
+   "description": "Guidance and counselling services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "The Cabinet Office intends to put in place contracts for the provision of Emotional Support service for use by the Covid 19 Inquiry.\nThe Inquiry has pledged to be trauma-informed across all of its work.  A trauma informed approach means seeking to reduce the risk of retraumatisation to people who are engaging with the Inquiry.  Emotional support is one of the key ways of reducing retraumatisation by offering timely, sensitive, psychologically informed emotional support to people engaging with the Inquiry\u2019s work.  Emotional support is not counselling or therapy. The focus is on facilitating the person\u2019s engagement with the Inquiry, creating support plans, facilitating stabilisation, providing psychological containment and facilitating the person\u2019s journey through their engagement process. \nThe contracts shall provide the offer of emotional support for everyone engaging with the Inquiry. The full specification is set out in Contract Schedule 2 (Specification), of the ITT.",
+  "value": {
+   "amount": 7645650.0,
+   "currency": "GBP"
+  },
+  "lotDetails": {
+   "maximumLotsBidPerSupplier": Infinity,
+   "maximumLotsAwardedPerSupplier": 3
+  },
+  "lots": [
+   {
+    "id": "1",
+    "title": "Emotional Support for the UK Covid-19 Inquiry - Digital Offer",
+    "description": "Lot 1 will include the following:\n\u25cf\tDigital service offering\n\u25cf\tWebsite with easy to navigate, downloadable psychoeducation materials including advice, self-guided resources. \n\u25cf\tStories of courage and hope from people impacted by Covid \n\u25cf\tText based support service available to anyone who needs it\n\u25cf\tTriaging - the digital service provider would triage clients according to need. Pathways into Tier 2 would be swift and robust.\nThe full requirements for Lot 1 are set out in Contract Schedule 2 (Specification) of the ITT Additional information: Crown Commercial Service is acting as the Agent on behalf of the Authority.\nPlaces to be awarded is one per Lot.",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Quality",
+       "type": "quality",
+       "description": "70"
+      },
+      {
+       "type": "price",
+       "description": "30"
+      }
+     ]
+    },
+    "value": {
+     "amount": 4522132.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "The initial contract term will be for 24 months with the option to extend the contract for 2 separate periods of up to 12 months, a maximum overall contract term of 4 years (2+1+1)."
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "2",
+    "title": "Emotional support services for the UK Covid-19 Inquiry - F2F, video and telephone offer",
+    "description": "Lot 2 will include the following:\n\u25cf\tEmotional support via telephone, video call (or F2F if at a community event), offering: psychological safety building, support plans, containment, risk assessment where needed. \n\u25cf\tPathway from Tier 1 to Tier 2 for ESM ppts who are significantly distressed by their engagement.\n\u25cf\tEveryone could be given the details of the website for resources but some individuals engaging with the Inquiry would go straight into the Tier 2 level. \n\u25cf\tDirect entry pathway into Tier 2 enhanced support for: \n\u25cf\tESM Targeted Research ppts \n\u25cf\tPeople engaging in focus groups or activity that is inviting recollection of traumatic events\n\u25cf\tHearings related support - witnesses and CP model from this Tier\nThe full requirements for Lot 2 are set out in Contract Schedule 2 (Specification) of the ITT Additional information: Crown Commercial Service is acting as the Agent on behalf of the Authority.\nPlaces to be awarded is one per Lot.",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Quality",
+       "type": "quality",
+       "description": "70"
+      },
+      {
+       "type": "price",
+       "description": "30"
+      }
+     ]
+    },
+    "value": {
+     "amount": 2981322.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "The initial contract term will be for 24 months with the option to extend the contract for 2 separate periods of up to 12 months, a maximum overall contract term of 4 years (2+1+1)."
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "3",
+    "title": "Emotional support services for the UK Covid-19 Inquiry - Staff support offer",
+    "description": "Inquiry staff will come into contact with people and materials that could potentially cause distress (e.g. evidential documents, witness testimony etc.) and therefore require additional emotional support beyond the standard employee assistance programmes. \nThe supplier would be expected to deliver:\n\u25cf\tStaff Training events \n\u25cf\tGroup reflective support\n\u25cf\t1-on-1 support\nThe full requirements for Lot 3 are set out in Contract Schedule 2 (Specification) of the ITT Additional information: Crown Commercial Service is acting as the Agent on behalf of the Authority.\nPlaces to be awarded is one per Lot.",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Quality",
+       "type": "quality",
+       "description": "70"
+      },
+      {
+       "type": "price",
+       "description": "30"
+      }
+     ]
+    },
+    "value": {
+     "amount": 142195.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "The initial contract term will be for 24 months with the option to extend the contract for 2 separate periods of up to 12 months, a maximum overall contract term of 4 years (2+1+1)."
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "85312310",
+      "description": "Guidance services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "85312320",
+      "description": "Counselling services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "relatedLot": "1"
+   },
+   {
+    "id": "2",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "85312310",
+      "description": "Guidance services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "85312320",
+      "description": "Counselling services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "relatedLot": "2"
+   },
+   {
+    "id": "3",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "79633000",
+      "description": "Staff development services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "80511000",
+      "description": "Staff training services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "80570000",
+      "description": "Personal development training services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "85312310",
+      "description": "Guidance services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UK"
+     }
+    ],
+    "relatedLot": "3"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission",
+   "written"
+  ],
+  "submissionMethodDetails": "https://crowncommercialservice.bravosolution.co.uk",
+  "selectionCriteria": {
+   "criteria": [
+    {
+     "type": "suitability",
+     "description": "Candidates will be assessed in accordance with Section 5 of the 2015 Public Contract Regulations (implementing the directive) on the basis of information provided in response to an invitation to tender (ITT) registering for access.",
+     "appliesTo": [
+      "supplier"
+     ]
+    }
+   ]
+  },
+  "documents": [
+   {
+    "documentType": "economicSelectionCriteria",
+    "id": "economic1"
+   },
+   {
+    "documentType": "technicalSelectionCriteria",
+    "id": "technical1"
+   }
+  ],
+  "otherRequirements": {
+   "requiresStaffNamesAndQualifications": true
+  },
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-10-05T15:00:00+01:00"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 180
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-10-05T15:01:00+01:00"
+  },
+  "bidOpening": {
+   "date": "2023-10-05T15:01:00+01:00"
+  },
+  "hasRecurrence": false,
+  "contractTerms": {
+   "hasElectronicOrdering": true,
+   "electronicInvoicingPolicy": "allowed",
+   "hasElectronicPayment": true
+  }
+ },
+ "parties": [
+  {
+   "name": "Minister for the Cabinet Office (The Covid Inquiry) acting through Crown Commercial Service",
+   "id": "GB-FTS-92078",
+   "identifier": {
+    "legalName": "Minister for the Cabinet Office (The Covid Inquiry) acting through Crown Commercial Service"
+   },
+   "address": {
+    "streetAddress": "9th Floor, The Capital, Old Hall Street",
+    "locality": "Liverpool",
+    "region": "UK",
+    "postalCode": "L3 9PP",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 3454102222",
+    "email": "supplier@crowncommercial.gov.uk",
+    "url": "https://crowncommercialservice.bravosolution.co.uk"
+   },
+   "roles": [
+    "buyer",
+    "reviewBody"
+   ],
+   "details": {
+    "url": "https://www.gov.uk/ccs",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "MINISTRY",
+      "description": "Ministry or any other national or federal authority, including their regional or local subdivisions"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "01",
+      "description": "General public services"
+     }
+    ]
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-92078",
+  "name": "Minister for the Cabinet Office (The Covid Inquiry) acting through Crown Commercial Service"
+ },
+ "language": "en"
+}

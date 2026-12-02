@@ -1,0 +1,75 @@
+{
+ "ocid": "ocds-h6vhtk-040dcc",
+ "id": "031188-2023",
+ "date": "2023-10-23T12:53:52+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "2023/S 000-031065",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Small Works Build Higher Framework",
+  "classification": {
+   "scheme": "CPV",
+   "id": "45453100",
+   "description": "Refurbishment work"
+  },
+  "mainProcurementCategory": "works",
+  "description": "The University of Birmingham wishes to establish a University of Birmingham Build Higher Framework for the provision of Small Works with an individual project value range of \u00a30 - \u00a350,000 with the ability to support other HE and FE Sector Organisations, Schools and Academies, and to develop local initiatives for University projects.  The Framework will cover various specialist repairs and refurbishment projects and is divided in to the following Lots:Lot 1 - Small Building WorksLot 2 - Civils Works (including roads, footpaths, utilities and accessibility)Lot 3 - Mechanical WorksLot 4 - Electrical Works",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "text": "Question 1:  a) Employer's (Compulsory) Liability Insurance - \u00a310,000,000 (10 milliion pounds)Question 2:  b) Public Liability Insurance - \u00a310,000,000 (10 million pounds)Question 3:  c) Professional Indemnity Insurance - \u00a310,000,000 (10 million pounds)Question 81: 7.1 Insurance.  Please confirm whether you already have, or can commit to obtain, prior to the commencement of the contract, the levels of insurance cover indicated below:  Employer's (Compulsory) Liability Insurance = \u00a310,000,000.00Question 82: Please self-certify whether you already have, or commit to obtain, prior to the commencement of the contract, the levels of insurance cover indicated below: Public Liability Insurance = \u00a310,000,000.00Question 83: Please certifiy whether you already have , or can commit to obtain, prior ot the commencement of the contract the levels of insurance cover indicated below: Professional Indemnity Insurance = \u00a310,000,000.00Question 84: Please self-certifiy whether you already have, or can commit to obtain, prior to the commencement of the contract the levels of insurance cover indicated below: Product Liability Insurance = \u00a310,000,000.00"
+      },
+      "newValue": {
+       "text": "Question 1:  a) Employer's (Compulsory) Liability Insurance - \u00a35,000,000 (5 milliion pounds)Question 2:  b) Public Liability Insurance - \u00a35,000,000 (5 million pounds)Question 3:  c) Professional Indemnity Insurance - \u00a35,000,000 (5 million pounds)Question 81: 7.1 Insurance.  Please confirm whether you already have, or can commit to obtain, prior to the commencement of the contract, the levels of insurance cover indicated below:  Employer's (Compulsory) Liability Insurance = \u00a35,000,000.00Question 82: Please self-certify whether you already have, or commit to obtain, prior to the commencement of the contract, the levels of insurance cover indicated below: Public Liability Insurance = \u00a35,000,000.00Question 83: Please certifiy whether you already have , or can commit to obtain, prior ot the commencement of the contract the levels of insurance cover indicated below: Professional Indemnity Insurance = \u00a35,000,000.00Question 84: Please self-certifiy whether you already have, or can commit to obtain, prior to the commencement of the contract the levels of insurance cover indicated below: Product Liability Insurance = \u00a35,000,000.00"
+      },
+      "where": {
+       "section": "SQ Questionnaire",
+       "label": "SQ Questionnaire"
+      },
+      "relatedLot": "ALL Lots"
+     }
+    ]
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "The University of Birmingham",
+   "id": "GB-FTS-95910",
+   "identifier": {
+    "legalName": "The University of Birmingham"
+   },
+   "address": {
+    "streetAddress": "Aston Webb, B Block",
+    "locality": "Edgbaston, Birmingham",
+    "region": "UKG31",
+    "postalCode": "B15 2TT",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Lee Lynch",
+    "email": "l.m.lynch@bham.ac.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://in-tendhost.co.uk/universityofbirmingham/aspx/Home"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-95910",
+  "name": "The University of Birmingham"
+ },
+ "language": "en"
+}

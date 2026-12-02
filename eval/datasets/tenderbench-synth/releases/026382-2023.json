@@ -1,0 +1,890 @@
+{
+ "ocid": "ocds-h6vhtk-03fa93",
+ "id": "026382-2023",
+ "date": "2023-10-11T11:27:37+01:00",
+ "tag": [
+  "tender"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "ocds-h6vhtk-03fa93",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "T23-065ENV Provision of Materials Processing Services for Recycling of Source Segregated Materials Collected from Recycling Centres and Recycling Points",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "90500000",
+   "description": "Refuse and waste related services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+  "value": {
+   "amount": 8000000.0,
+   "currency": "GBP"
+  },
+  "lotDetails": {
+   "maximumLotsBidPerSupplier": 14
+  },
+  "lots": [
+   {
+    "id": "1",
+    "title": "Glass bottles and Jars",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 18000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "2",
+    "title": "Rubble- Mixed/ C and D Inert",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 600000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "3",
+    "title": "Paper and Cardboard",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 30000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "4",
+    "title": "Cans",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 0.01,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "5",
+    "title": "Hard Plastics",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 153000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "6",
+    "title": "Green Waste",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 375000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "7",
+    "title": "Scrap Metal",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 33000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "8",
+    "title": "Wood",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 474000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "9",
+    "title": "Cemetery Waste or Municipal Parks and Grounds Waste",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 60000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "10",
+    "title": "Plastic Bottles",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 13500.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "11",
+    "title": "Plasterboard",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 63000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "12",
+    "title": "Mattresses",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 165000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "13",
+    "title": "Mixed Dry Recyclables from Strabane based Recycling Centres",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 2700000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   },
+   {
+    "id": "14",
+    "title": "Textiles",
+    "description": "Derry City and Strabane District Council wish to appoint a suitable contractor and or contractors for the Provision of Materials Processing Services for Recycling of Source Segregated Materials collected from Recycling Centres and Recycling Points. Contractors must be able to provide a service that allows for the following elements- collection's and material processing for Recycling of Source Segregated Materials from Recycling Centres and Recycling Points, Transfer Stations and other Council Facilities to include recoverable materials from parks, cemeteries, grounds maintenance operations etc. Contractors can tender for all or some of the lots listed below along with their EWC codes. An EWC Code is a six-digit code used to identify waste as listed in the European Waste Catalogue. Lots are as follows: Lot 1: Glass bottles and Jars 20 01 02, Lot 2: Rubble- Mixed C and D Inert 20 03 99, Lot 3: Paper and cardboard 20 01 01, Lot 4: Cans 20 01 40, Lot 5: Hard Plastics 20 01 39, Lot 6: Green Waste 20 02 01, Lot 7: Scrap Metal 20 01 40, Lot 8: Wood 20 01 37 and 20 01 38, Lot 9: Cemetery Waste or Municipal Parks and Ground Waste 20 02 01, Lot 10: Plastic Bottles 20 01 39, Lot 11: Plasterboard 20 03 99, Lot 12: Mattresses 23 03 07, Lot 13: Mixed Dry Recyclables from some Strabane area based Recycling Centres 20 03 01 and Lot 14: Textiles 20 01 11. The Competition for each Lot is being conducted using the open procedure in accordance with the Regulations. Each Competition is separate from the others, although this Invitation to Tender establishes the terms and conditions of all Competitions. Please refer to the CfT documents for further details.",
+    "value": {
+     "amount": 300000.0,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 1080
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "36 Months + 12 Months + 12 Months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed",
+     "electronicCataloguePolicy": "required"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "1"
+   },
+   {
+    "id": "2",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "2"
+   },
+   {
+    "id": "3",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "3"
+   },
+   {
+    "id": "4",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "4"
+   },
+   {
+    "id": "5",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "5"
+   },
+   {
+    "id": "6",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "6"
+   },
+   {
+    "id": "7",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "7"
+   },
+   {
+    "id": "8",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "8"
+   },
+   {
+    "id": "9",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "9"
+   },
+   {
+    "id": "10",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "10"
+   },
+   {
+    "id": "11",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "11"
+   },
+   {
+    "id": "12",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "12"
+   },
+   {
+    "id": "13",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "13"
+   },
+   {
+    "id": "14",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "90511400",
+      "description": "Paper collecting services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "90514000",
+      "description": "Refuse recycling services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "03410000",
+      "description": "Wood"
+     },
+     {
+      "scheme": "CPV",
+      "id": "45324000",
+      "description": "Plasterboard works"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKN0A"
+     }
+    ],
+    "relatedLot": "14"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission",
+   "written"
+  ],
+  "submissionMethodDetails": "https://etendersni.gov.uk/epps",
+  "communication": {
+   "atypicalToolUrl": "https://etendersni.gov.uk/epps"
+  },
+  "documents": [
+   {
+    "documentType": "economicSelectionCriteria",
+    "id": "economic3"
+   },
+   {
+    "documentType": "technicalSelectionCriteria",
+    "id": "technical3"
+   }
+  ],
+  "otherRequirements": {
+   "requiresStaffNamesAndQualifications": true
+  },
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-10-13T12:00:00+01:00"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "endDate": "2024-04-10T23:59:59+01:00"
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-10-13T12:30:00+01:00"
+  },
+  "bidOpening": {
+   "date": "2023-10-13T12:30:00+01:00"
+  },
+  "hasRecurrence": true,
+  "contractTerms": {
+   "electronicInvoicingPolicy": "allowed",
+   "hasElectronicPayment": true
+  },
+  "reviewDetails": "As per PCR2015",
+  "recurrence": {
+   "description": "5yrs if extensions ar not taken"
+  }
+ },
+ "parties": [
+  {
+   "name": "Derry City and Strabane District Council",
+   "id": "GB-FTS-561",
+   "identifier": {
+    "legalName": "Derry City and Strabane District Council"
+   },
+   "address": {
+    "streetAddress": "Council Offices, 98 Strand Road",
+    "locality": "Derry",
+    "region": "UK",
+    "postalCode": "BT48 7NN",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "email": "tenders@derrystrabane.com",
+    "url": "https://etendersni.gov.uk/epps"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://etendersni.gov.uk/epps",
+    "buyerProfile": "https://etendersni.gov.uk/epps",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "REGIONAL_AUTHORITY",
+      "description": "Regional or local authority"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "01",
+      "description": "General public services"
+     }
+    ]
+   }
+  },
+  {
+   "name": "High Courts of Justice NI",
+   "id": "GB-FTS-72731",
+   "identifier": {
+    "legalName": "High Courts of Justice NI"
+   },
+   "address": {
+    "locality": "Belfast",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody",
+    "mediationBody",
+    "reviewContactPoint"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-561",
+  "name": "Derry City and Strabane District Council"
+ },
+ "language": "en"
+}

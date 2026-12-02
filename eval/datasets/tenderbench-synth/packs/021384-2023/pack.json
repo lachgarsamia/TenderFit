@@ -1,0 +1,52 @@
+{
+ "id": "021384-2023",
+ "ocid": "ocds-h6vhtk-03e9d3",
+ "title": "LCC Print and Distribution of County News",
+ "category": "services",
+ "today": "2023-07-25",
+ "deadline": "2023-08-25",
+ "releases": [
+  "releases/021384-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "029508-2023",
+   "release": "releases/029508-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "II.1.4",
+     "lot": "",
+     "label": "Short Description",
+     "old": "The services which are being procured as part of this Procurement are for the Print and Distribution of an estimated 354,375 copies of the County News magazine for residents produced three times each year. Each Edition contains 24 pages and is distributed across all seven of the county\u2019s district council areas (East Lindsey, West Lindsey, City of Lincoln, North Kesteven, South Kesteven, Boston and South Holland).",
+     "new": "The services which are being procured as part of this Procurement are for the Print and Distribution of an estimated 375,319 copies of the County News magazine for residents produced three times each year. Each Edition contains 24 pages and is distributed across all seven of the county\u2019s district council areas (East Lindsey, West Lindsey, City of Lincoln, North Kesteven, South Kesteven, Boston and South Holland)."
+    },
+    {
+     "where": "II.2.4",
+     "lot": "",
+     "label": "Description of the Procurement",
+     "old": "The services which are being procured as part of this Procurement are for the Print and Distribution of an estimated 354,375 copies of the County News magazine for residents produced three times each year. Each Edition contains 24 pages and is distributed across all seven of the county\u2019s district council areas (East Lindsey, West Lindsey, City of Lincoln, North Kesteven, South Kesteven, Boston and South Holland).",
+     "new": "The services which are being procured as part of this Procurement are for the Print and Distribution of an estimated 375,319 copies of the County News magazine for residents produced three times each year. Each Edition contains 24 pages and is distributed across all seven of the county\u2019s district council areas (East Lindsey, West Lindsey, City of Lincoln, North Kesteven, South Kesteven, Boston and South Holland)."
+    },
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "Time limit for receipt of tenders or requests to participate",
+     "old": "2023-08-25 12:00",
+     "new": "2023-11-10 10:00"
+    }
+   ],
+   "new_deadline": "2023-11-10"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKF3"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [],
+ "portal": "https://procontract.due-north.com",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/021384-2023"
+}

@@ -1,0 +1,61 @@
+{
+ "id": "027235-2023",
+ "ocid": "ocds-h6vhtk-03fcc2",
+ "title": "The Provision of Building Trades and Drivers Agency Services",
+ "category": "services",
+ "today": "2023-09-14",
+ "deadline": "2023-10-17",
+ "releases": [
+  "releases/027235-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "030095-2023",
+   "release": "releases/030095-2023.json",
+   "unusable": "the API dates the original release after this correction, so the correction would not become the current version",
+   "changes": [
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "Time limit",
+     "old": "2023-10-17 12:00",
+     "new": "2023-10-24 12:00"
+    },
+    {
+     "where": "IV.2.7",
+     "lot": "",
+     "label": "Conditions for opening of tenders",
+     "old": "2023-10-17 12:00",
+     "new": "2023-10-24 12:00"
+    }
+   ],
+   "new_deadline": "2023-10-24"
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKM5"
+  ],
+  "2": [
+   "UKM50"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [
+  {
+   "id": "economic1",
+   "type": "economicSelectionCriteria",
+   "url": null,
+   "title": null
+  },
+  {
+   "id": "technical1",
+   "type": "technicalSelectionCriteria",
+   "url": null,
+   "title": null
+  }
+ ],
+ "portal": "http://publiccontractsscotland.gov.uk",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/027235-2023"
+}

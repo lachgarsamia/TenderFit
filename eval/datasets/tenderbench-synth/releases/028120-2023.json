@@ -1,0 +1,233 @@
+{
+ "ocid": "ocds-h6vhtk-04033a",
+ "id": "028120-2023",
+ "date": "2023-11-03T16:54:36Z",
+ "tag": [
+  "tender"
+ ],
+ "description": "NOTE: To register your interest in this notice and obtain any additional information please visit the myTenders Web Site at https://www.mytenders.co.uk/Search/Search_Switch.aspx?ID=230365.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.mytenders.co.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\n(MT Ref:230365)",
+ "initiationType": "tender",
+ "tender": {
+  "id": "ocds-h6vhtk-04033a",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Lift Modernisation Programme",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "45313100",
+   "description": "Lift installation work"
+  },
+  "mainProcurementCategory": "works",
+  "description": "Lift Modernisation Programme comprising of replacement of sixteen lifts.",
+  "value": {
+   "amount": 3200000,
+   "currency": "GBP"
+  },
+  "lots": [
+   {
+    "id": "1",
+    "description": "Lift Modernisation Programme of works to sixteen sites across the Southern Housing portfolio.",
+    "value": {
+     "amount": 3200000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 360
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "Option to extend by up to a further 12 months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "42400000",
+      "description": "Lifting and handling equipment and parts"
+     },
+     {
+      "scheme": "CPV",
+      "id": "42410000",
+      "description": "Lifting and handling equipment"
+     },
+     {
+      "scheme": "CPV",
+      "id": "42416100",
+      "description": "Lifts"
+     },
+     {
+      "scheme": "CPV",
+      "id": "42416130",
+      "description": "Mechanical lifts"
+     },
+     {
+      "scheme": "CPV",
+      "id": "42419000",
+      "description": "Parts of lifting and handling equipment"
+     },
+     {
+      "scheme": "CPV",
+      "id": "42419510",
+      "description": "Parts of lifts"
+     },
+     {
+      "scheme": "CPV",
+      "id": "42419900",
+      "description": "Parts of winding gear and other lifting or handling equipment"
+     },
+     {
+      "scheme": "CPV",
+      "id": "44115600",
+      "description": "Stairlifts"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKH21"
+     },
+     {
+      "region": "UKI"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Sixteen sites across London and Luton"
+    },
+    "relatedLot": "1"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission"
+  ],
+  "submissionMethodDetails": "https://www.mytenders.co.uk",
+  "selectionCriteria": {
+   "criteria": [
+    {
+     "type": "suitability",
+     "description": "Selection criteria as stated in the procurement documents",
+     "appliesTo": [
+      "supplier"
+     ]
+    }
+   ]
+  },
+  "documents": [
+   {
+    "documentType": "economicSelectionCriteria",
+    "id": "economic1"
+   },
+   {
+    "documentType": "technicalSelectionCriteria",
+    "id": "technical1"
+   }
+  ],
+  "contractTerms": {
+   "performanceTerms": "As stated in the tender documents",
+   "hasElectronicOrdering": true,
+   "electronicInvoicingPolicy": "allowed",
+   "hasElectronicPayment": true
+  },
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-10-25T17:00:00+01:00"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 3600
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-10-25T17:00:00+01:00"
+  },
+  "bidOpening": {
+   "date": "2023-10-25T17:00:00+01:00"
+  },
+  "hasRecurrence": false
+ },
+ "parties": [
+  {
+   "name": "Southern Housing",
+   "id": "GB-FTS-80340",
+   "identifier": {
+    "legalName": "Southern Housing"
+   },
+   "address": {
+    "streetAddress": "59-61 Clerkenwell Road",
+    "locality": "London",
+    "region": "UKI",
+    "postalCode": "EC1M 5LA",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Kim Newman",
+    "telephone": "+44 8001216060",
+    "email": "kim.newman@southernhousing.org.uk",
+    "url": "https://www.mytenders.co.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.southernhousing.org.uk",
+    "buyerProfile": "https://www.mytenders.co.uk/search/Search_AuthProfile.aspx?ID=AA8521",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "BODY_PUBLIC",
+      "description": "Body governed by public law"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "06",
+      "description": "Housing and community amenities"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Public Procurement Review Service",
+   "id": "GB-FTS-103",
+   "identifier": {
+    "legalName": "Public Procurement Review Service"
+   },
+   "address": {
+    "streetAddress": "Cabinet Office",
+    "locality": "London",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 3450103503",
+    "email": "publicprocurementreview@cabinetoffice.gov.uk"
+   },
+   "roles": [
+    "reviewBody"
+   ],
+   "details": {
+    "url": "https://www.gov.uk/government/publications/public-procurement-review-service-scope-and-remit"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-80340",
+  "name": "Southern Housing"
+ },
+ "language": "en"
+}

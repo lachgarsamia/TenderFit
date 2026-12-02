@@ -1,0 +1,38 @@
+{
+ "id": "026000-2023",
+ "ocid": "ocds-h6vhtk-03f992",
+ "title": "UHD - Chiller Resilience at Poole General Hospital",
+ "category": "works",
+ "today": "2023-09-04",
+ "deadline": "2023-10-04",
+ "releases": [
+  "releases/026000-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "029214-2023",
+   "release": "releases/029214-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2.1",
+     "lot": "",
+     "label": "",
+     "old": "2023-10-04",
+     "new": "2023-10-13"
+    }
+   ],
+   "new_deadline": null
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKK24"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [],
+ "portal": "https://health-family.force.com/s/Welcome",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/026000-2023"
+}

@@ -1,0 +1,82 @@
+{
+ "ocid": "ocds-h6vhtk-03b7e2",
+ "id": "029646-2023",
+ "date": "2023-10-09T09:24:50+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "ocds-h6vhtk-03b7e2",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "2023 -  Aberdeen City - Whole Family Support Services",
+  "classification": {
+   "scheme": "CPV",
+   "id": "85000000",
+   "description": "Health and social work services"
+  },
+  "mainProcurementCategory": "services",
+  "description": "Aberdeen City Council is seeking to commission whole family support services.\nThe aim is to provide a more integrated approach of support provisions to children, young people (0-18 years) and families whose home address is within the Aberdeen City boundary and times when a child is living outside on a temporary basis. To strengthen and coordinate early intervention services to children, young people, and families with the following needs:\n-Families exposed to trauma\n-Children in conflict with the law\n-Children on the edge of care\n-Children with disabilities\nAs part of the stakeholder engagement, those with lived experience were asked to complete a short questionnaire (supported by their services). The themes which were identified as important to those with lived experience included:\n-Support Services in community\n-Emotional support for parents and children\n-Affordable activities for Children\n-Financial and practical support\n-Support with children who are not attending school\n-Early mental health support\n-Support with sensory needs and children with neurodiversity/ learning disability\nThe contract term is for two years with a three-year optional extension (2+1+1+1).",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-11-17T12:00:00Z"
+      },
+      "newValue": {
+       "date": "2023-11-20T12:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit"
+      }
+     }
+    ],
+    "description": "Technical problems prevented publication on Friday 6th October 2023."
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Aberdeen City Council",
+   "id": "GB-FTS-757",
+   "identifier": {
+    "legalName": "Aberdeen City Council"
+   },
+   "address": {
+    "streetAddress": "Woodhill House, Westburn Road",
+    "locality": "Aberdeen",
+    "region": "UKM50",
+    "postalCode": "AB16 5GB",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1467539600",
+    "email": "SocialCareCPSS@aberdeencity.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.aberdeencity.gov.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00231"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-757",
+  "name": "Aberdeen City Council"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000746207"
+  }
+ ],
+ "language": "en"
+}

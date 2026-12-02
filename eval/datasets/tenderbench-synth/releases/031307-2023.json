@@ -1,0 +1,107 @@
+{
+ "ocid": "ocds-h6vhtk-040e74",
+ "id": "031307-2023",
+ "date": "2023-10-24T11:06:05+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "CM/PHR/22/5678",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "NHS Branded Medicines Framework for North of England and Midlands and East of England - 1 March 2024",
+  "classification": {
+   "scheme": "CPV",
+   "id": "33600000",
+   "description": "Pharmaceutical products"
+  },
+  "mainProcurementCategory": "goods",
+  "description": "Project Title: NHS Branded Medicines Framework for North of England and Midlands and East - 1 March 2024<br/> <br/>Offer reference number: CM/PHR/22/5678<br/> <br/>CM/PHR/22/5678/01 - NHS Framework for NORTH OF ENGLAND Branded Medicines - Tranche B. Period of framework: 1 March 2024 to 31 August 2025 with an option or options to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 24 months.<br/><br/>CM/PHR/22/5678/02 - NHS Framework for NORTH OF ENGLAND Branded Medicines (to transition to Tranche B) Period of framework: 1 March 2024 to 31 August 2025 with an option or options to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 24 months.<br/><br/>CM/PHR/22/5678/03 - NHS Framework for MIDLANDS AND EAST of England Branded Medicines - Tranche A. Period of framework: 1 March 2024 to 31 August 2026 with an option or options to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 12 months.<br/><br/>CM/PHR/22/5678/04 - NHS Framework for MIDLANDS AND EAST of England Branded Medicines (to transition to Tranche B). Period of framework: 1 March 2024 to 31 August 2025 with an option or options to extend (at the Authority\u2019s discretion) for a period or periods up to a total of 12 months.",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2025-08-01"
+      },
+      "newValue": {
+       "date": "2026-08-01"
+      },
+      "where": {
+       "section": "II.2.7.4"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2023-11-24T13:00:00Z"
+      },
+      "newValue": {
+       "date": "2023-11-23T13:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.2.1"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2023-11-24T13:00:00Z"
+      },
+      "newValue": {
+       "date": "2023-10-23T13:00:00+01:00"
+      },
+      "where": {
+       "section": "IV.2.7.1"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2024-02-22"
+      },
+      "newValue": {
+       "date": "2023-10-21"
+      },
+      "where": {
+       "section": "IV.2.6.1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "NHS England",
+   "id": "GB-FTS-3022",
+   "identifier": {
+    "legalName": "NHS England"
+   },
+   "address": {
+    "streetAddress": "Quarry House, Quarry Hill",
+    "locality": "Leeds",
+    "region": "UK",
+    "postalCode": "LS2 7UE",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Collette Patrick",
+    "email": "collette.patrick@nhs.net"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.england.nhs.uk/",
+    "buyerProfile": "https://www.england.nhs.uk/"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-3022",
+  "name": "NHS England"
+ },
+ "language": "en"
+}

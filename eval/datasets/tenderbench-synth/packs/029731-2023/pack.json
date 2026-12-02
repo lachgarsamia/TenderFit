@@ -1,0 +1,54 @@
+{
+ "id": "029731-2023",
+ "ocid": "ocds-h6vhtk-040a71",
+ "title": "Discharge to Assess  Block Bed Contract",
+ "category": "services",
+ "today": "2023-10-09",
+ "deadline": "2023-11-08",
+ "releases": [
+  "releases/029731-2023.json"
+ ],
+ "amendments": [
+  {
+   "notice": "030252-2023",
+   "release": "releases/030252-2023.json",
+   "unusable": null,
+   "changes": [
+    {
+     "where": "IV.2.2",
+     "lot": "",
+     "label": "",
+     "old": "2023-11-08 12:00",
+     "new": "2023-10-23 12:00"
+    }
+   ],
+   "new_deadline": null
+  }
+ ],
+ "lot_regions": {
+  "1": [
+   "UKJ11"
+  ],
+  "2": [
+   "UK"
+  ]
+ },
+ "documents": {},
+ "essential_documents": [],
+ "hand_download": [
+  {
+   "id": "economic1",
+   "type": "economicSelectionCriteria",
+   "url": null,
+   "title": null
+  },
+  {
+   "id": "technical1",
+   "type": "technicalSelectionCriteria",
+   "url": null,
+   "title": null
+  }
+ ],
+ "portal": "",
+ "notice_url": "https://www.find-tender.service.gov.uk/Notice/029731-2023"
+}

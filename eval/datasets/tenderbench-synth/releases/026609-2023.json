@@ -1,0 +1,144 @@
+{
+ "ocid": "ocds-h6vhtk-03fb2f",
+ "id": "026609-2023",
+ "date": "2023-10-11T19:05:07+01:00",
+ "tag": [
+  "tender"
+ ],
+ "description": "The contracting authority considers that this contract may be suitable for economic operators that are small or medium enterprises (SMEs). However, any selection of tenderers will be based solely on the criteria set out for the procurement.\nFor more information about this opportunity, please visit the Delta eSourcing portal at: \n<a href=\"https://ukri.delta-esourcing.com/tenders/UK-UK-Swindon:-Laboratory%2C-optical-and-precision-equipments-%28excl.-glasses%29./2682N2AX69\" target=\"_blank\">https://ukri.delta-esourcing.com/tenders/UK-UK-Swindon:-Laboratory%2C-optical-and-precision-equipments-%28excl.-glasses%29./2682N2AX69</a>\nTo respond to this opportunity, please click here: \n<a href=\"https://ukri.delta-esourcing.com/respond/2682N2AX69\" target=\"_blank\">https://ukri.delta-esourcing.com/respond/2682N2AX69</a>\n GO Reference: GO-202398-PRO-23830848",
+ "initiationType": "tender",
+ "tender": {
+  "id": "UKRI-3103",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "UKRI-3103 DQW Warm Magnetic Shields (WMS)",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "38000000",
+   "description": "Laboratory, optical and precision equipments (excl. glasses)"
+  },
+  "mainProcurementCategory": "goods",
+  "description": "The aim of this document is to specify the requirements for the warm magnetic shield that will be installed\nwithin the crab cavities cryomodule. The WMS features 2 mm-thick Mu-Metal sheets with additional and\noverriding requirements as specified herein. The warm magnetic shield shall be provided according to\ndrawings provided by CERN.",
+  "value": {
+   "amount": 240000,
+   "currency": "GBP"
+  },
+  "lots": [
+   {
+    "id": "1",
+    "description": "The aim of this document is to specify the requirements for the warm magnetic shield that will be installed\nwithin the crab cavities cryomodule. The WMS features 2 mm-thick Mu-Metal sheets with additional and\noverriding requirements as specified herein. The warm magnetic shield shall be provided according to\ndrawings provided by CERN.",
+    "value": {
+     "amount": 240000,
+     "currency": "GBP"
+    },
+    "contractPeriod": {
+     "durationInDays": 720
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "6 months"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "deliveryAddresses": [
+     {
+      "region": "UKD61"
+     }
+    ],
+    "deliveryLocation": {
+     "description": "Warrington"
+    },
+    "relatedLot": "1"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission",
+   "written"
+  ],
+  "submissionMethodDetails": "https://www.delta-esourcing.com/tenders/UK-UK-Swindon:-Laboratory%2C-optical-and-precision-equipments-%28excl.-glasses%29./2682N2AX69",
+  "procurementMethod": "open",
+  "procurementMethodDetails": "Open procedure",
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-10-13T14:00:00+01:00"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ],
+   "bidValidityPeriod": {
+    "durationInDays": 90
+   }
+  },
+  "awardPeriod": {
+   "startDate": "2023-10-13T14:00:00+01:00"
+  },
+  "bidOpening": {
+   "date": "2023-10-13T14:00:00+01:00"
+  },
+  "hasRecurrence": false
+ },
+ "parties": [
+  {
+   "name": "UK Research and Innovation",
+   "id": "GB-FTS-34029",
+   "identifier": {
+    "legalName": "UK Research and Innovation"
+   },
+   "address": {
+    "streetAddress": "Polaris House,, North Star Avenue",
+    "locality": "Swindon",
+    "region": "UKK14",
+    "postalCode": "SN2 1FL",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "telephone": "+44 1793442000",
+    "email": "commercial@ukri.org",
+    "url": "https://www.delta-esourcing.com/tenders/UK-UK-Swindon:-Laboratory%2C-optical-and-precision-equipments-%28excl.-glasses%29./2682N2AX69"
+   },
+   "roles": [
+    "buyer",
+    "reviewBody",
+    "mediationBody"
+   ],
+   "details": {
+    "url": "https://www.ukri.org",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "BODY_PUBLIC",
+      "description": "Body governed by public law"
+     },
+     {
+      "scheme": "COFOG",
+      "description": "Research and innovation"
+     }
+    ]
+   },
+   "additionalContactPoints": [
+    {
+     "email": "commercial@ukri.org"
+    }
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-34029",
+  "name": "UK Research and Innovation"
+ },
+ "language": "en"
+}

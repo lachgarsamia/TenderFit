@@ -1,0 +1,159 @@
+{
+ "ocid": "ocds-h6vhtk-03e9d3",
+ "id": "021384-2023",
+ "date": "2023-10-06T11:40:01+01:00",
+ "tag": [
+  "tender"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "DN679607",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "LCC Print and Distribution of County News",
+  "status": "active",
+  "classification": {
+   "scheme": "CPV",
+   "id": "79000000",
+   "description": "Business services: law, marketing, consulting, recruitment, printing and security"
+  },
+  "mainProcurementCategory": "services",
+  "description": "The services which are being procured as part of this Procurement are for the Print and Distribution of an estimated 354,375 copies of the County News magazine for residents produced three times each year.  Each Edition contains 24 pages and is distributed across all seven of the county\u2019s district council areas (East Lindsey, West Lindsey, City of Lincoln, North Kesteven, South Kesteven, Boston and South Holland).",
+  "lots": [
+   {
+    "id": "1",
+    "description": "The services which are being procured as part of this Procurement are for the Print and Distribution of an estimated 354,375 copies of the County News magazine for residents produced three times each year.  Each Edition contains 24 pages and is distributed across all seven of the county\u2019s district council areas (East Lindsey, West Lindsey, City of Lincoln, North Kesteven, South Kesteven, Boston and South Holland).",
+    "awardCriteria": {
+     "criteria": [
+      {
+       "name": "Quality",
+       "type": "quality",
+       "description": "65"
+      },
+      {
+       "type": "price",
+       "description": "35"
+      }
+     ]
+    },
+    "contractPeriod": {
+     "durationInDays": 1440
+    },
+    "hasRenewal": true,
+    "renewal": {
+     "description": "One renewal of twenty four months is available"
+    },
+    "submissionTerms": {
+     "variantPolicy": "notAllowed"
+    },
+    "hasOptions": false,
+    "status": "active"
+   }
+  ],
+  "items": [
+   {
+    "id": "1",
+    "additionalClassifications": [
+     {
+      "scheme": "CPV",
+      "id": "79823000",
+      "description": "Printing and delivery services"
+     },
+     {
+      "scheme": "CPV",
+      "id": "79824000",
+      "description": "Printing and distribution services"
+     }
+    ],
+    "deliveryAddresses": [
+     {
+      "region": "UKF3"
+     }
+    ],
+    "relatedLot": "1"
+   }
+  ],
+  "submissionMethod": [
+   "electronicSubmission"
+  ],
+  "submissionMethodDetails": "https://procontract.due-north.com",
+  "procurementMethod": "selective",
+  "procurementMethodDetails": "Restricted procedure",
+  "coveredBy": [
+   "GPA"
+  ],
+  "tenderPeriod": {
+   "endDate": "2023-08-25T12:00:00+01:00"
+  },
+  "submissionTerms": {
+   "languages": [
+    "en"
+   ]
+  },
+  "hasRecurrence": false
+ },
+ "parties": [
+  {
+   "name": "Lincolnshire County Council",
+   "id": "GB-FTS-39",
+   "identifier": {
+    "legalName": "Lincolnshire County Council"
+   },
+   "address": {
+    "streetAddress": "County Offices, Newland",
+    "locality": "Lincoln",
+    "region": "UKF3",
+    "postalCode": "LN1 1YL",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Mr Carl Newell",
+    "telephone": "+44 1522",
+    "email": "Carl.Newell@lincolnshire.gov.uk",
+    "url": "https://procontract.due-north.com"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://www.lincolnshire.gov.uk",
+    "buyerProfile": "https://www.lincolnshire.gov.uk",
+    "classifications": [
+     {
+      "scheme": "TED_CA_TYPE",
+      "id": "REGIONAL_AUTHORITY",
+      "description": "Regional or local authority"
+     },
+     {
+      "scheme": "COFOG",
+      "id": "01",
+      "description": "General public services"
+     }
+    ]
+   }
+  },
+  {
+   "name": "High Court of England and Wales",
+   "id": "GB-FTS-1126",
+   "identifier": {
+    "legalName": "High Court of England and Wales"
+   },
+   "address": {
+    "streetAddress": "Royal Courts of Justice, The Strand",
+    "locality": "London",
+    "postalCode": "WC2A 2LL",
+    "countryName": "United Kingdom"
+   },
+   "roles": [
+    "reviewBody"
+   ]
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-39",
+  "name": "Lincolnshire County Council"
+ },
+ "language": "en"
+}

@@ -1,0 +1,94 @@
+{
+ "ocid": "ocds-h6vhtk-040b88",
+ "id": "031747-2023",
+ "date": "2023-10-27T11:03:39+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "ED/10/23",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Supply of Vessel",
+  "classification": {
+   "scheme": "CPV",
+   "id": "34500000",
+   "description": "Ships and boats"
+  },
+  "mainProcurementCategory": "goods",
+  "description": "Tenders are sought from interested parties to supply to Shetland Islands Council a new vessel in accordance with the specification and in the timescale detailed in the Invitation to Tender.  The requirement includes a proven design for a new build steel monohull workboat with 12 passenger capability that is MCA workboat code compliant.  The vessel must be delivered to the Council at Lerwick, Shetland Islands by 31st October 2025.",
+  "amendments": [
+   {
+    "id": "1",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-11-15T12:00:00Z"
+      },
+      "newValue": {
+       "date": "2023-11-22T12:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.2",
+       "label": "Time limit"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2023-11-15T12:00:00Z"
+      },
+      "newValue": {
+       "date": "2023-11-22T12:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.7",
+       "label": "Conditions for opening of tenders"
+      }
+     }
+    ],
+    "description": "1 week Extension."
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Shetland Islands Council",
+   "id": "GB-FTS-95149",
+   "identifier": {
+    "legalName": "Shetland Islands Council"
+   },
+   "address": {
+    "streetAddress": "8 North Ness Business Park",
+    "locality": "Lerwick",
+    "region": "UKM66",
+    "postalCode": "ZE1 0LZ",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "Colin Black - Procurement Manager",
+    "email": "contract.admin@shetland.gov.uk"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "http://www.shetland.gov.uk",
+    "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00402"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-95149",
+  "name": "Shetland Islands Council"
+ },
+ "links": [
+  {
+   "rel": "canonical",
+   "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000745617"
+  }
+ ],
+ "language": "en"
+}

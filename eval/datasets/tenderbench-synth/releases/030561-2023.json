@@ -1,0 +1,109 @@
+{
+ "ocid": "ocds-h6vhtk-0408cd",
+ "id": "030561-2023",
+ "date": "2023-10-17T10:17:35+01:00",
+ "tag": [
+  "tenderUpdate"
+ ],
+ "initiationType": "tender",
+ "tender": {
+  "id": "5002195",
+  "legalBasis": {
+   "id": "32014L0024",
+   "scheme": "CELEX"
+  },
+  "title": "Computer Aided Dispatch System (CAD) for Northern Ireland Ambulance Service (NIAS)",
+  "classification": {
+   "scheme": "CPV",
+   "id": "72000000",
+   "description": "IT services: consulting, software development, Internet and support"
+  },
+  "mainProcurementCategory": "services",
+  "description": "Computer Aided Dispatch System (CAD) for Northern Ireland Ambulance Service",
+  "amendments": [
+   {
+    "id": "2",
+    "unstructuredChanges": [
+     {
+      "oldValue": {
+       "date": "2023-11-06T15:00:00Z"
+      },
+      "newValue": {
+       "date": "2023-11-20T15:00:00Z"
+      },
+      "where": {
+       "section": "IV.2.2)"
+      }
+     },
+     {
+      "oldValue": {
+       "date": "2023-11-06T15:30:00Z"
+      },
+      "newValue": {
+       "date": "2023-11-20T15:30:00Z"
+      },
+      "where": {
+       "section": "IV.2.7)"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "parties": [
+  {
+   "name": "Procurement and Logistics Service on behalf of Northern Ireland Ambulance Service",
+   "id": "GB-FTS-94496",
+   "identifier": {
+    "legalName": "Procurement and Logistics Service on behalf of Northern Ireland Ambulance Service"
+   },
+   "address": {
+    "streetAddress": "14-16 Great Victoria Street",
+    "locality": "Belfast",
+    "region": "UKN",
+    "postalCode": "BT2 7BA",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "name": "ict.sourcinghscni.net",
+    "email": "ict.sourcing@hscni.net"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://etendersni.gov.uk/epps",
+    "buyerProfile": "https://etendersni.gov.uk/epps"
+   }
+  },
+  {
+   "name": "NI Ambulance Service Trust",
+   "id": "GB-FTS-2596",
+   "identifier": {
+    "legalName": "NI Ambulance Service Trust"
+   },
+   "address": {
+    "streetAddress": "Knockbracken Healthcare Park, Saintfield Road",
+    "locality": "Belfast",
+    "region": "UK",
+    "postalCode": "BT8 8SG",
+    "countryName": "United Kingdom"
+   },
+   "contactPoint": {
+    "email": "ict.sourcing@hscni.net"
+   },
+   "roles": [
+    "buyer"
+   ],
+   "details": {
+    "url": "https://etendersni.gov.uk/epps",
+    "buyerProfile": "https://etendersni.gov.uk/epps"
+   }
+  }
+ ],
+ "buyer": {
+  "id": "GB-FTS-94496",
+  "name": "Procurement and Logistics Service on behalf of Northern Ireland Ambulance Service"
+ },
+ "language": "en"
+}
