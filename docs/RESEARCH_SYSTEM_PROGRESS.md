@@ -1,81 +1,73 @@
-# Research-system implementation checkpoint
+# Research-system progress
 
-Checkpoint: 1 December 2026. User requested implementation of [the supplied specification](RESEARCH_SYSTEM_SPEC.md), with a stop-and-push threshold of 10% remaining account usage.
+State on `main` at `7d16a8d` (2 December 2026): every item of [the specification](RESEARCH_SYSTEM_SPEC.md) that can be built without people or a model budget is built, merged and tested. Nothing has been measured on TenderBench. No paid model call has been made.
 
-The user requested an immediate push during validation. No paid model runs are authorised or were made. This is a partial implementation checkpoint; no research phase is declared complete.
-
-## Third checkpoint: skipped items finished (2 December 2026)
-
-Branch `feature/research-complete`. No paid model calls; scripted models in every test; no labels created.
+## Where things stand
 
 | Spec item | State |
 | --- | --- |
-| Development partition, alpha 0.10, `eval tune-ppr` | Done |
-| KG: SUPERSEDES table, merge audit, disambiguation, `kg_entailment`, drawn timeline and evidence graph | Done (migration 027) |
-| Orchestrator: model plan under code policy with fallback; queue-parallel sub-agents | Done (migration 028) |
-| Gap Strategist: CP-SAT backend; brute-force, greedy, LLM-only baselines | Done |
-| Verifier LLM judge (evaluation only) and agreement metric | Done |
-| Clarification Drafter with leak check, UI with copy button | Done (migration 029) |
-| 1c: award records, corpus graph, Leiden, fact sheets, checked summaries, lazy flag, global search, Market screen, Market Analyst card | Done (migration 030); backfill command written, **not run** |
-| Win-likelihood model (optional) | Not done |
-| Public benchmarks: ContractNLI, MuSiQue subset, GraphRAG-Bench retrieval | Run locally; see `eval/reports/2026-12-02-public.md` |
-| Labelled packs, kappa, frozen splits, 200 claim pairs, λ̂, TenderBench tables, paid runs | **Needs people or budget**: out of scope |
+| Phase 0 harness: partitions (development, calibration, test), frozen hashes, recall metrics, typed-edge PRF, Holm, clustered intervals, cost and latency per lot | Done |
+| Phase 0 data: 40 labelled packs, kappa, frozen splits | **Needs people** |
+| 1a temporal KG (migrations 023, 027): extraction, verification, `kg_supersession`, `kg_merge_audit`, `#n` document disambiguation, optional `kg_entailment`, deterministic passage edges, drawn timeline and evidence graph | Done |
+| 1b Personalized PageRank, arm B7; `eval tune-ppr` on the development split | Done; damping untuned (needs labels) |
+| 1c market intelligence (migration 030): award records, corpus graph, two-level Leiden, SQL fact sheets, number-checked summaries, lazy flag, global search, Market screen, Market Analyst card | Done; 12-month backfill written, **not run** |
+| 2 agent framework and run tree (migration 024) | Done |
+| 2 orchestrator (migration 028): model plan validated in code with a fixed fallback, optional queue-parallel sub-agents; arm B8 | Done |
+| 2 Verifier (NLI) and evaluation-only LLM judge with agreement metric | Done |
+| 2 Profile Builder (migration 025) with review UI | Done |
+| 2 Gap Strategist: exact solver, optional CP-SAT, brute-force, greedy and LLM-only baselines | Done; LLM-only comparison not run (needs budget) |
+| 2 Clarification Drafter (migration 029) with leak check and copy button | Done |
+| 3 conformal CRC and LTT (migration 026), alpha = 0.10, serving refusal without a calibration run | Done; no λ̂ until labelled calibration runs exist |
+| 3 faithfulness benchmark | Metric done; the 200 labelled claim pairs **need people** |
+| 3 red team: generator, scorer, `untrusted()` ablation | Done; not run live (needs budget) |
+| Public benchmarks: ContractNLI, MuSiQue subset, GraphRAG-Bench retrieval | Run with local models: `eval/reports/2026-12-02-public.md` |
+| Win-likelihood model (optional) | Not done: no bid-outcome data |
 
-## Second checkpoint: remaining code items (1 December 2026)
+Every research component is off by default: a `PipelineConfig` arm (B6, B6-entail, B7, B8) or a setting (`gap_plan_enabled`, `clarifier_enabled`, `profile_builder_enabled`, `market_enabled`, `team_queue`, `conformal_alpha`, `gap_solver`).
 
-Built on `codex/research-system` without paid model calls. Everything is opt-in and tested with scripted models.
+## Validation
 
-| Spec item | State |
-| --- | --- |
-| Phase 0 harness: split flag, recall metrics, typed-edge PRF, intervals | Done earlier; `cost_per_lot_usd` and `latency_per_lot_s` added now |
-| Phase 0 data: 40 labelled packs, kappa, frozen splits, baseline runs | **Not code**: needs people and a model budget |
-| 1a KG: extract, verify, temporal, B6, isolation | Done earlier; KG reuse check and seed linking/merge proposals (`kg/resolve.py`) added now |
-| 1a deterministic passage-edge import, timeline/evidence UI | Done: `kg/deterministic.py` (runs with every KG arm); requirement panel in the assessment screen |
-| 1b PPR, B7 | Done (`retrieval/ppr.py`, tests) |
-| 1c corpus graph and market intelligence (stretch) | Not done |
-| 2 agent framework, run tree (migration 024) | Done |
-| 2 orchestrator, verifier, B8 | Done (routing in code; sequential, not queue-parallel) |
-| 2 Profile Builder (migration 025) | Done: backend, API and Profile-screen review (accept, edit, reject) |
-| 2 Gap Strategist, `/gap-plan` | Done (pure-Python exact solver instead of OR-Tools) |
-| 2 Clarification Drafter, Market Analyst (optional) | Not done |
-| 3 conformal CRC and LTT, `calibration_run` (migration 026), serving refusal | Done; no λ̂ exists until labelled calibration runs happen |
-| 3 faithfulness benchmark | Metric helper done; the 200 labelled pairs are **not code** |
-| 3 red team | Done: generator, `eval redteam` scorer and the evaluation-only `untrusted()` ablation; not run live |
-| 7 public benchmarks, report tables with live numbers | **Not code** |
-
-## Implemented in this checkpoint
-
-- TenderBench dataset validation, procurement-level partitions, frozen content hashes, explicit split selection, annotation guidelines and preregistration draft.
-- Evidence recall, multi-hop recall, typed-edge PRF and Holm helpers; explicit false-Met denominators and procurement-clustered verdict confidence intervals.
-- Migration 023 and opt-in B6: typed graph extraction in three bounded stages, syntactic source/value checks, supplier scope, historical edge revisions, unchanged-content reuse and two-hop evidence retrieval. Historical evidence is preserved when edges close.
-- Fictional seed evidence uses its authored reference date; real uploads retain current-date validation.
-
-## Validation at immediate push
-
-- 12 pure benchmark/metric tests passed.
-- 35 evaluation/profile/soundness regressions passed.
-- 13 targeted graph/migration tests passed before subsequent historical-evidence and two-hop refinements.
-- Ruff and mypy passed (90 Python modules).
-- Full backend run was still in progress when the user requested the push, with one failure reported so far. Do not claim a green full suite. The newest two-hop test was added after that run started and needs a targeted run.
-- No paid or real-model evaluation, new frontend work, benchmark results or statistical guarantee is claimed.
+- **Backend:** `scripts/test.sh` gives 719 passed and 0 skipped. ruff is clean; mypy is clean on 113 modules.
+- **Web:** typecheck, 86 Vitest tests and the build pass.
+- **CI:** all four jobs passed on PRs #15 and #16 before they were merged.
+- **Fresh database on `main`:** all 30 migrations apply, the demo loads, and assessments finish. With flags off every experiment endpoint returns 404, and the research tables stay empty.
+- **Browser:** the Market screen and tender card were checked at desktop width and 375 px; the clarification box at desktop width.
+- **Every test uses scripted models.** No verdict accuracy, false-Met rate or statistical guarantee is claimed.
 
 ## Resume here
 
-1. Finish the full backend run and inspect its failure; run the latest KG tests, including two-hop retrieval and unchanged-content/incomplete-extraction handling.
-2. Complete Phase 0: human-labelled packs, bespoke profiles, per-field agreement, KG metric integration, nDCG and remaining metric-family intervals. The TenderBench files are deliberately empty drafts; freezing/evaluating empty data is refused.
-3. Complete KG scope: merge audit, document/slot disambiguation, removed-passage handling, precise path reuse. Supersession currently uses an edge pointer. Verification is syntactic, not semantic entailment.
-4. Then proceed with PPR, bounded agent team, calibration and other spec phases. Preserve rules and read-only/supplier boundaries. Do not run paid models without new authorisation.
-5. Monitor account usage and respect the user's stop-and-push threshold at 10% remaining.
+1. **Decide the open questions in spec 8.4:**
+   - the presentation date;
+   - the model and budget for live runs (B8 on test with m = 5 is the costliest);
+   - whether synthetic supplier profiles on real tenders are acceptable.
+2. **Label TenderBench** with `eval/datasets/tenderbench/README.md`:
+   - 8 packs labelled independently by two people, for kappa;
+   - at least 16 packs in total (8 development, 8 test), with 40 as the target;
+   - freeze and commit the splits before any test run;
+   - first define the 8 packs the composition table leaves open (it lists 32 of the 40).
+3. **Once labels and budget exist, run in this order:**
+   1. `eval tune-ppr` on development;
+   2. B3, B5 and VersionRAG on test;
+   3. B6, B7 and B8 on test;
+   4. CRC calibration, then realised false-Met per slice next to alpha;
+   5. Gap Strategist against the LLM-only plan;
+   6. the red-team table;
+   7. faithfulness with the 200 claim pairs.
+4. **Optional, needs approval:** `python -m tenderfit.market backfill --months 12 --confirm`. It uses the free Find a Tender API but takes hours of paging.
 
-## Differences and questions to resolve before implementation
+## Decisions taken
 
-- Migration 022 already implements scenario answers. The next new migration must be 023; do not overwrite applied migration history.
-- The dataset composition table lists 12 goods + 12 services + 8 works = 32 packs, with 8 amendments overlapping, despite a 40-pack target. Define the remaining 8 packs before freezing splits.
-- The spec reserves calibration solely for conformal calibration but also proposes tuning PPR damping on it. Use a separate development partition or document a valid calibration protocol; do not silently reuse calibration labels for tuning.
-- A quoted relation is not necessarily entailed. Keep unverified proposed edges out of decision retrieval and distinguish proposed quotes from accepted citations.
-- Check temporal version ordering, null-owner uniqueness, same-procurement edges and supplier ownership at schema and query levels.
-- The conformal rule-preservation invariant and lowering all Met verdicts need reconciliation. At K=15, the stated CRC correction term is 1/16, so alpha=.05 cannot satisfy the displayed criterion for any threshold. Report infeasibility; do not claim a guarantee from an arbitrary fallback.
-- Requirement-level binomial testing is not automatically valid under within-pack dependence. Verify the acceptance-conditioned guarantee before implementing or claiming it.
-- No external benchmark licences, cited paper claims, model suitability or statistical guarantees were verified during this short intake.
+These resolve the questions raised at the first checkpoint.
 
-Human annotation, document collection, a frozen unseen split, live model budget decisions and measured results remain outstanding. No research phase is marked done.
+- **Tuning split.** PPR damping and other choices are tuned only on a separate `development` partition; calibration labels are used only for the conformal threshold. `freeze` refuses a dataset without a development split.
+- **Alpha.** alpha = 0.05 is infeasible for CRC with K = 15 calibration packs, because the correction 1/16 exceeds 0.05. The target is alpha = 0.10, and 0.05 is reported as infeasible below K = 19.
+- **Quoted versus entailed.** A quoted relation is not taken as entailed. Unverified edges never enter decision retrieval. `kg_entailment` adds an NLI check behind a flag.
+- **Scope.** Temporal ordering, null-owner uniqueness, same-procurement edges and supplier ownership are enforced by schema triggers and covered by isolation tests.
+- **LTT.** LTT pools requirements in a binomial test, which within-pack dependence weakens. It is reported as the weaker bound; CRC treats packs as the exchangeable units.
+- **Public-benchmark licences.** These were checked before download: ContractNLI and MuSiQue are CC BY 4.0, and GraphRAG-Bench is MIT. The datasets are not committed; the MuSiQue subset ids are.
+
+## History
+
+- **1 December 2026:** first checkpoint. TenderBench harness, migration 023 and arm B6.
+- **1 December 2026:** second checkpoint. PPR, the agent framework, Profile Builder, Gap Strategist, conformal calibration and red-team tooling (migrations 024–026), merged via #14.
+- **2 December 2026:** third checkpoint. The skipped spec items (migrations 027–030) and the public benchmarks, merged via #15. `codex/research-system` was then merged into `main` via #16.
