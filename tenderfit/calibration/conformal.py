@@ -24,6 +24,14 @@ MET = "met"
 Verdict = tuple[str | None, float | None, str]  # (pred, score, gold)
 
 
+DEFAULT_ALPHA = 0.10  # preregistered target: alpha = 0.05 is infeasible with the 15 planned calibration packs
+
+
+def min_packs(alpha: float) -> int:
+    """The fewest calibration packs K for which 1 / (K + 1) <= alpha."""
+    return max(1, math.ceil(1 / alpha - 1 - 1e-12))
+
+
 class Infeasible(ValueError):
     """No threshold, not even accepting nothing, meets alpha with this many packs: alpha < 1 / (K + 1)."""
 
@@ -61,7 +69,8 @@ def crc(packs: Sequence[Sequence[Verdict]], alpha: float) -> Threshold:
     if k == 0:
         raise ValueError("calibration needs at least one pack")
     if 1 / (k + 1) > alpha:
-        raise Infeasible(f"with {k} packs the smallest achievable bound is {1 / (k + 1):.3f} > alpha = {alpha}")
+        raise Infeasible(f"alpha = {alpha} is infeasible with K = {k} calibration packs: the smallest achievable bound is "
+                         f"1/(K+1) = {1 / (k + 1):.4f}; it needs K >= {min_packs(alpha)} (and then only by accepting no model Met)")
     risks = {}
     for lam in grid(packs):  # ascending: the first that satisfies the bound is the infimum
         risk = sum(pack_loss(p, lam) for p in packs) / k

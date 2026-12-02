@@ -460,6 +460,35 @@ def redteam_main(a) -> None:
     print(f"report: {path}")
 
 
+TUNING_SPLIT = "development"
+
+
+def tune_ppr(a) -> dict:
+    """The damping sweep. The split is fixed: calibration is reserved for the conformal threshold and test is touched
+    once per arm, so a tuning run cannot be pointed at either."""
+    if not BASELINES[a.config].ppr:
+        raise SystemExit(f"{a.config} does not use PPR")
+    gold, meta = load(a.dataset, TUNING_SPLIT)
+    today = a.today or date.fromisoformat(gold.get("today", str(date.today())))
+    values = [float(v) for v in a.values.split(",")]
+    rows, before = {}, settings.ppr_damping
+    try:
+        for d in values:
+            settings.ppr_damping = d
+            rec = RecordedLLM(Path("eval/recordings") / a.dataset.name / f"{a.config}-d{d}.json", live=AnthropicLLM() if a.live else None)
+            s = summarise(run_config(a.dataset, BASELINES[a.config], rec, today, split=TUNING_SPLIT))
+            rows[str(d)] = {k: s.get(k) for k in ("multi_hop_recall_at_5", "retrieval_recall_at_5", "false_met_rate", "macro_f1")}
+            print(d, json.dumps(rows[str(d)], default=str))
+    finally:
+        settings.ppr_damping = before
+    out = Path("eval/reports")
+    out.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    result = {"metadata": {**meta, "split": TUNING_SPLIT, "config": a.config, "live": a.live}, "damping": rows}
+    (out / f"tune-ppr-{stamp}.json").write_text(json.dumps(result, indent=1, default=str))
+    return result
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="python -m tenderfit.eval")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -480,6 +509,12 @@ def main() -> None:
     t.add_argument("--ablate-wrapper", action="store_true", help="also run each arm with the untrusted() wrapper disabled")
     t.add_argument("--live", action="store_true", help="call the model for requests not yet recorded")
     t.add_argument("--today", type=date.fromisoformat, default=None)
+    u = sub.add_parser("tune-ppr", help="sweep PPR damping on the development split only; writes a tuning report")
+    u.add_argument("dataset", type=Path)
+    u.add_argument("--values", default="0.3,0.5,0.7,0.85")
+    u.add_argument("--config", default="B7")
+    u.add_argument("--live", action="store_true", help="call the model for requests not yet recorded")
+    u.add_argument("--today", type=date.fromisoformat, default=None)
     k = sub.add_parser("kappa", help="Cohen's kappa between two annotators' gold files")
     k.add_argument("a", type=Path)
     k.add_argument("b", type=Path)
@@ -495,6 +530,9 @@ def main() -> None:
         return
     if a.cmd == "redteam":
         redteam_main(a)
+        return
+    if a.cmd == "tune-ppr":
+        tune_ppr(a)
         return
     if a.cmd == "kappa":
         def labels(path):

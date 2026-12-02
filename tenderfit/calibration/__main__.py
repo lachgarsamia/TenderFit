@@ -1,6 +1,6 @@
 """Calibrate a false-Met threshold from an evaluation report, or measure one on held-out packs. No model calls.
 
-    python -m tenderfit.calibration calibrate eval/reports/<run>.json --arm B8 --alpha 0.05 [--method crc|ltt] [--delta 0.1] [--save]
+    python -m tenderfit.calibration calibrate eval/reports/<run>.json --arm B8 [--alpha 0.10] [--method crc|ltt] [--delta 0.1] [--save]
     python -m tenderfit.calibration realise   eval/reports/<run>.json --arm B8 --lambda 0.8
 
 calibrate refuses a report that was not run on the calibration split; realise refuses the calibration split, so the data
@@ -9,7 +9,7 @@ import argparse
 import json
 from pathlib import Path
 
-from tenderfit.calibration.conformal import Infeasible, Verdict, crc, ltt, realised
+from tenderfit.calibration.conformal import DEFAULT_ALPHA, Infeasible, Verdict, crc, ltt, realised
 
 
 def packs(report: dict, arm: str) -> list[list[Verdict]]:
@@ -29,7 +29,7 @@ def main() -> None:
     c = sub.add_parser("calibrate")
     c.add_argument("report", type=Path)
     c.add_argument("--arm", required=True)
-    c.add_argument("--alpha", type=float, required=True)
+    c.add_argument("--alpha", type=float, default=DEFAULT_ALPHA, help="target false-Met risk (default 0.10, preregistered)")
     c.add_argument("--method", choices=("crc", "ltt"), default="crc")
     c.add_argument("--delta", type=float, default=0.1)
     c.add_argument("--save", action="store_true", help="store the threshold in calibration_run for serving")

@@ -4,7 +4,7 @@ import pytest
 
 from tenderfit.assessment.pipeline import BELOW_THRESHOLD, Decision, _calibrate
 from tenderfit.calibration import store
-from tenderfit.calibration.conformal import Infeasible, Threshold, confidence, crc, ltt, pack_loss, realised
+from tenderfit.calibration.conformal import DEFAULT_ALPHA, Infeasible, Threshold, confidence, crc, ltt, min_packs, pack_loss, realised
 
 
 def synthetic_pack(rng: random.Random, n: int) -> list:
@@ -52,8 +52,11 @@ def test_loss_is_non_increasing_and_none_accepts_no_met():
 
 
 def test_too_few_packs_for_alpha_is_reported_not_hidden():
-    with pytest.raises(Infeasible):
+    with pytest.raises(Infeasible, match=r"K >= 19"):
         crc([[("met", 1.0, "met")]] * 15, 0.05)  # 1/16 > 0.05: the finding the spec warns about
+    assert min_packs(0.05) == 19 and min_packs(0.10) == 9 and DEFAULT_ALPHA == 0.10
+    assert crc([[("met", 1.0, "met")]] * 15, DEFAULT_ALPHA).lambda_hat is not None
+    crc([[("met", 1.0, "met")]] * 19, 0.05)  # exactly feasible at K = 19
     t = crc([[("met", 0.5, "not_met")]] * 15, 0.07)
     assert t.lambda_hat is None  # every model Met would be lowered
 
