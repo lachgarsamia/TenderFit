@@ -135,3 +135,67 @@ def test_a_plan_needs_a_completed_assessment_of_this_supplier(base):  # noqa: F8
     from tenderfit.simulation.changes import SimulationNotFound
     with pytest.raises(SimulationNotFound):
         gap.plan(base["db"], base["pennine"], base["a"], actions=[], today=TODAY)
+
+
+def test_cpsat_and_the_exact_solver_reach_the_same_optimum_on_instances_up_to_15_actions():
+    pytest.importorskip("ortools")
+    from tenderfit.agents.gap import brute_force, solve_cpsat
+    rng = random.Random(11)
+    for _ in range(80):
+        n, m = rng.randint(1, 15), rng.randint(1, 6)
+        actions = [Action({}, float(rng.randint(0, 40)) + rng.choice([0, 0.5]), 0, covers={i for i in range(m) if rng.random() < 0.3})
+                   for _ in range(n)]
+        allowed = [rng.random() < 0.85 for _ in range(n)]
+        wanted = set(range(m))
+        exact, cp = solve(actions, wanted, allowed, []), solve_cpsat(actions, wanted, allowed, [])
+        truth, optimum = brute_force(actions, wanted, allowed)
+        assert (exact is None) == (cp is None) == (truth is None)
+        if exact is not None and cp is not None:
+            cost = lambda s: sum(actions[j].cost for j in s)  # noqa: E731
+            assert cost(exact) == cost(cp) == optimum
+            nogood = [exact]
+            again_exact, again_cp = solve(actions, wanted, allowed, nogood), solve_cpsat(actions, wanted, allowed, nogood)
+            assert (again_exact is None) == (again_cp is None)
+            if again_exact is not None and again_cp is not None:
+                assert cost(again_exact) == cost(again_cp) and again_cp != exact
+
+
+def test_solver_setting_selects_cpsat_and_falls_back_without_ortools(monkeypatch):
+    from tenderfit.agents.gap import solve_with
+    actions = [Action({}, 1, 0, covers={0}), Action({}, 3, 0, covers={0, 1}), Action({}, 1, 0, covers={1})]
+    assert solve_with("exact", actions, {0, 1}, [True] * 3, [])[1] == "exact"
+    pytest.importorskip("ortools")
+    chosen, backend = solve_with("cpsat", actions, {0, 1}, [True] * 3, [])
+    assert backend == "cpsat" and chosen == frozenset({0, 2})
+
+    def missing(*a, **k):
+        raise ImportError("no ortools")
+    monkeypatch.setattr(gap, "solve_cpsat", missing)
+    assert solve_with("cpsat", actions, {0, 1}, [True] * 3, [])[1].startswith("exact")
+
+
+def test_optimality_gap_and_brute_force_limits():
+    from tenderfit.agents.gap import brute_force, optimality_gap
+    assert optimality_gap(110, 100) == pytest.approx(0.1) and optimality_gap(0, 0) == 0 and optimality_gap(5, 0) == float("inf")
+    with pytest.raises(ValueError):
+        brute_force([Action({}, 1, 0, covers={0})] * 16, {0}, [True] * 16)
+
+
+def test_llm_only_plan_is_scored_for_validity_and_cost_against_the_solver(base):  # noqa: F811
+    f = base["facts"]
+    db = base["db"]
+    before = live_state(db)
+    db.rollback()
+
+    def cheapest(role, user, schema):
+        assert role == "gap_llm_only" and "<tender_passage" in user
+        # The model's "cheapest plan" forgets the test report, so the standard requirement still fails.
+        return {"actions": [{"change": {**LEAD, "fact_id": f["capacity"]}, "cost_gbp": 4000, "lead_days": 10, "rationale": "courier"}]}
+
+    llm_out = gap.llm_only(db, base["atlas"], base["a"], ScriptedLLM(cheapest), today=TODAY)
+    assert llm_out["cost_gbp"] == 4000 and not llm_out["verified"] and llm_out["still_failing"] == [base["standard"]]
+    solver_out = gap.plan(db, base["atlas"], base["a"], actions=actions_for(base), today=TODAY)
+    row = gap.compare(solver_out, llm_out, optimum=5500)
+    assert row["solver_valid"] and row["solver_gap"] == 0 and not row["llm_only_valid"] and row["llm_only_gap"] is None
+    assert row["greedy_gap"] == 0
+    assert live_state(db) == before
