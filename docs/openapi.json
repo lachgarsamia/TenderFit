@@ -1,6 +1,43 @@
 {
  "components": {
   "schemas": {
+   "ActionIn": {
+    "properties": {
+     "change": {
+      "additionalProperties": true,
+      "title": "Change",
+      "type": "object"
+     },
+     "cost_gbp": {
+      "minimum": 0.0,
+      "title": "Cost Gbp",
+      "type": "number"
+     },
+     "estimated": {
+      "default": true,
+      "title": "Estimated",
+      "type": "boolean"
+     },
+     "lead_days": {
+      "minimum": 0.0,
+      "title": "Lead Days",
+      "type": "integer"
+     },
+     "rationale": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Rationale",
+      "type": "string"
+     }
+    },
+    "required": [
+     "change",
+     "cost_gbp",
+     "lead_days"
+    ],
+    "title": "ActionIn",
+    "type": "object"
+   },
    "ActiveProfile": {
     "properties": {
      "profile_id": {
@@ -359,6 +396,27 @@
     "title": "FactUpdate",
     "type": "object"
    },
+   "GapPlanIn": {
+    "properties": {
+     "actions": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/ActionIn"
+        },
+        "maxItems": 20,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actions"
+     }
+    },
+    "title": "GapPlanIn",
+    "type": "object"
+   },
    "HTTPValidationError": {
     "properties": {
      "detail": {
@@ -400,6 +458,21 @@
      "status"
     ],
     "title": "LotOut",
+    "type": "object"
+   },
+   "MarketQuestion": {
+    "properties": {
+     "question": {
+      "maxLength": 500,
+      "minLength": 3,
+      "title": "Question",
+      "type": "string"
+     }
+    },
+    "required": [
+     "question"
+    ],
+    "title": "MarketQuestion",
     "type": "object"
    },
    "OpportunityOut": {
@@ -572,6 +645,55 @@
      "name"
     ],
     "title": "ProfileIn",
+    "type": "object"
+   },
+   "ProposalDecision": {
+    "properties": {
+     "accept": {
+      "title": "Accept",
+      "type": "boolean"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "maxLength": 300,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "valid_until": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid Until"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "accept"
+    ],
+    "title": "ProposalDecision",
     "type": "object"
    },
    "SearchIn": {
@@ -807,6 +929,156 @@
      }
     },
     "summary": "Health"
+   }
+  },
+  "/v1/assessments/{assessment_id}/agent-runs": {
+   "get": {
+    "description": "The run tree: which agent started which, what each spent and how it ended.",
+    "operationId": "agent_runs_v1_assessments__assessment_id__agent_runs_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "assessment_id",
+      "required": true,
+      "schema": {
+       "title": "Assessment Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Agent Runs"
+   }
+  },
+  "/v1/assessments/{assessment_id}/gap-plan": {
+   "post": {
+    "description": "The cheapest verified set of profile actions that clears the lot's failing mandatory requirements, checked by the rule\nengine in read-only simulations. Give actions to cost your own options; otherwise the model proposes them.",
+    "operationId": "gap_plan_v1_assessments__assessment_id__gap_plan_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "assessment_id",
+      "required": true,
+      "schema": {
+       "title": "Assessment Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GapPlanIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Gap Plan"
    }
   },
   "/v1/assessments/{assessment_id}/trace": {
@@ -2524,6 +2796,206 @@
     ]
    }
   },
+  "/v1/market/ask": {
+   "post": {
+    "description": "Answer from the public corpus's fact sheets; every number cites a fact-sheet row. It informs only.",
+    "operationId": "market_ask_v1_market_ask_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MarketQuestion"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Market Ask"
+   }
+  },
+  "/v1/market/fact-sheets/{community_id}": {
+   "get": {
+    "operationId": "market_fact_sheet_v1_market_fact_sheets__community_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "community_id",
+      "required": true,
+      "schema": {
+       "title": "Community Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Market Fact Sheet"
+   }
+  },
+  "/v1/market/presets": {
+   "get": {
+    "operationId": "market_presets_v1_market_presets_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Market Presets"
+   }
+  },
   "/v1/opportunities": {
    "get": {
     "operationId": "opportunities_v1_opportunities_get",
@@ -3297,6 +3769,222 @@
     "summary": "Verify Fact"
    }
   },
+  "/v1/profile/proposals": {
+   "get": {
+    "operationId": "list_proposals_v1_profile_proposals_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Proposals"
+   }
+  },
+  "/v1/profile/proposals/build": {
+   "post": {
+    "description": "Read the supplier's uploaded files and propose facts. Nothing enters the profile until a person accepts it.",
+    "operationId": "build_proposals_v1_profile_proposals_build_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Build Proposals"
+   }
+  },
+  "/v1/profile/proposals/{proposal_id}/decide": {
+   "post": {
+    "operationId": "decide_proposal_v1_profile_proposals__proposal_id__decide_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "proposal_id",
+      "required": true,
+      "schema": {
+       "title": "Proposal Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProposalDecision"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Decide Proposal"
+   }
+  },
   "/v1/profile/pursued": {
    "get": {
     "operationId": "pursued_v1_profile_pursued_get",
@@ -3579,6 +4267,76 @@
      }
     },
     "summary": "Answer"
+   }
+  },
+  "/v1/requirements/{requirement_id}/kg": {
+   "get": {
+    "description": "The requirement's REQUIRES timeline across notice versions, and its two-hop neighbourhood at the current version.\nUnverified edges are included for transparency and marked; verdicts never read them.",
+    "operationId": "requirement_kg_v1_requirements__requirement_id__kg_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "requirement_id",
+      "required": true,
+      "schema": {
+       "title": "Requirement Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Requirement Kg"
    }
   },
   "/v1/search": {
@@ -4589,6 +5347,280 @@
      }
     },
     "summary": "Tender"
+   }
+  },
+  "/v1/tenders/{opportunity_id}/market-card": {
+   "get": {
+    "operationId": "get_market_card_v1_tenders__opportunity_id__market_card_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "opportunity_id",
+      "required": true,
+      "schema": {
+       "title": "Opportunity Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Market Card"
+   },
+   "post": {
+    "description": "The Market Analyst's card for this tender. It informs only: no verdict reads it.",
+    "operationId": "make_market_card_v1_tenders__opportunity_id__market_card_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "opportunity_id",
+      "required": true,
+      "schema": {
+       "title": "Opportunity Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Make Market Card"
+   }
+  },
+  "/v1/verdicts/{verdict_id}/clarification": {
+   "get": {
+    "operationId": "get_clarification_v1_verdicts__verdict_id__clarification_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "verdict_id",
+      "required": true,
+      "schema": {
+       "title": "Verdict Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Clarification"
+   },
+   "post": {
+    "description": "Draft one neutral question to the buyer for a Needs-confirmation verdict. TenderFit never sends it; a draft that\nwould reveal one of your profile values is blocked.",
+    "operationId": "draft_clarification_v1_verdicts__verdict_id__clarification_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "verdict_id",
+      "required": true,
+      "schema": {
+       "title": "Verdict Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-tenderfit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Tenderfit"
+      }
+     },
+     {
+      "in": "cookie",
+      "name": "tf_session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tf Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Draft Clarification"
    }
   },
   "/v1/what-if/allowance": {

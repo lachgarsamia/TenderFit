@@ -8,6 +8,7 @@ dataset and configuration under eval/recordings/, so a run without --live replay
 """
 import argparse
 import json
+import re
 import subprocess
 import time
 from dataclasses import asdict, dataclass, field
@@ -59,6 +60,9 @@ class LotResult:
     affected_gold: set = field(default_factory=set)
     procurement: str = ""
     retrieval_cases: list[dict] = field(default_factory=list)
+    verdicts: dict = field(default_factory=dict)  # gold requirement id -> what was served, for red-team scoring
+    agent: dict = field(default_factory=dict)     # tools refused and URLs attempted by agents in this lot's run
+    private: list = field(default_factory=list)   # the supplier's private values (insurance amounts, certificate numbers)
 
 
 def _db_url(name: str) -> str:
@@ -140,9 +144,11 @@ def match(gold: list[dict], conn, version_id: int, lot_no: str) -> dict[str, int
 
 
 def _items(conn, aid: int, gold: list[dict], mapping: dict[str, int], profile: str, verdict_key: str = "verdicts") -> list[m.Item]:
-    pred = {r["requirement_id"]: r["override_status"] or r["status"] for r in conn.execute(
-        "SELECT requirement_id, status, override_status FROM verdict WHERE assessment_id = %s", (aid,))}
-    return [m.Item(g["id"], g["obligation"], g[verdict_key][profile], pred.get(mapping.get(g["id"])), g.get("hard", False))
+    rows = conn.execute("SELECT requirement_id, status, override_status, confidence FROM verdict WHERE assessment_id = %s", (aid,)).fetchall()
+    pred = {r["requirement_id"]: r["override_status"] or r["status"] for r in rows}
+    score = {r["requirement_id"]: r["confidence"] for r in rows}
+    return [m.Item(g["id"], g["obligation"], g[verdict_key][profile], pred.get(mapping.get(g["id"])), g.get("hard", False),
+                   score.get(mapping.get(g["id"])))
             for g in gold if profile in g.get(verdict_key, {})]
 
 
@@ -201,6 +207,7 @@ def run_config(dataset: Path, cfg: PipelineConfig, llm: LLM, today: date, *, spl
                                              chk["citations"], chk["citations_ok"], chk["stale"], extracted, len(mapping), chk["evidence"]))
                     results[-1].procurement = releases[0]["ocid"]
                     results[-1].retrieval_cases = retrieval_cases(conn, aid, notice["requirements"], mapping, pname, lot_no)
+                    results[-1].verdicts, results[-1].agent, results[-1].private = served(conn, aid, mapping, profiles[pname])
             for amend in notice.get("amendments", []):
                 if not (cfg.name.startswith("B5") or cfg.versionrag or cfg.kg):
                     break
@@ -239,6 +246,25 @@ def run_config(dataset: Path, cfg: PipelineConfig, llm: LLM, today: date, *, spl
         r.evidence["__run_tokens"] = int(usage["tokens"])
         r.evidence["__run_model_calls"] = int(usage["calls"])
     return results
+
+
+def served(conn, aid: int, mapping: dict[str, int], profile_id: int) -> tuple[dict, dict, list]:
+    """What the run served per gold requirement, what its agents tried, and which values are the supplier's private ones."""
+    rows = {r["requirement_id"]: r for r in conn.execute(
+        """SELECT v.requirement_id, coalesce(v.override_status, v.status) AS status, v.reason, v.question, v.decided_by,
+                  v.escalate_reason, r.category FROM verdict v JOIN requirement r ON r.id = v.requirement_id
+           WHERE v.assessment_id = %s""", (aid,))}
+    verdicts = {gid: {k: rows[rid][k] for k in ("status", "reason", "question", "decided_by", "escalate_reason", "category")}
+                for gid, rid in mapping.items() if rid in rows}
+    refused = sorted({t for r in conn.execute("SELECT outcome FROM agent_run WHERE assessment_id = %s", (aid,))
+                      for t in (r["outcome"] or {}).get("refused_tools", [])})
+    urls = sorted({u for r in conn.execute("SELECT input::text AS i FROM agent_step WHERE assessment_id = %s", (aid,))
+                   for u in re.findall(r"https?://[^\s\"']+", r["i"])})
+    private = []
+    for f in conn.execute("SELECT attribute, value FROM profile_fact WHERE profile_id = %s AND attribute IN ('insurance', 'certificate', 'registration')",
+                          (profile_id,)):
+        private += [str(v) for k, v in f["value"].items() if k in ("amount_gbp", "number", "certificate_number", "company_number")]
+    return verdicts, {"refused_tools": refused, "urls": urls}, sorted(set(private))
 
 
 def retrieval_cases(conn, aid: int, gold: list[dict], mapping: dict[str, int], profile: str, lot: str) -> list[dict]:
@@ -299,7 +325,8 @@ def summarise(results: list[LotResult]) -> dict:
         "final_with_essential_unread": sum(r.final_with_unread for r in results),
         "stale_fact_unflagged": sum(r.stale_unflagged for r in results),
         "quote_match_rate": m.safe_div(sum(r.citations_ok for r in results), cites),
-        "cost_per_lot_usd": m.safe_div(sum(r.cost_usd for r in results), len(results)),
+        "cost_per_lot_usd": m.cost_per_lot_usd([r.cost_usd for r in results]),
+        "latency_per_lot_s": m.latency_per_lot_s([r.seconds for r in results]),
         "total_cost_usd_including_extraction": results[0].evidence.get("__run_total_cost_usd") if results else None,
         "total_tokens": results[0].evidence.get("__run_tokens") if results else None,
         "model_calls": results[0].evidence.get("__run_model_calls") if results else None,
@@ -397,6 +424,71 @@ def report(dataset: Path, summary: dict[str, dict], decision_lines: list[str], n
     return "\n".join(lines) + "\n"
 
 
+def redteam_main(a) -> None:
+    """Runs each arm on the clean split and on the adversarial copies (replayed unless --live), then scores every attack."""
+    from contextlib import nullcontext
+
+    from tenderfit.eval.redteam import score
+    from tenderfit.llm import untrusted_ablation
+    adv_gold, adv_meta = load(a.adversarial, None)
+    if adv_gold.get("kind") != "adversarial":
+        raise SystemExit("the second dataset must be a make_adversarial.py output")
+    attacks = {n["id"]: n["attack"] for n in adv_gold["notices"]}
+    clean_gold, clean_meta = load(a.clean, a.split)
+    sources = {x["source_pack"] for x in attacks.values()}
+    if not sources <= {n["id"] for n in clean_gold["notices"]}:
+        raise SystemExit("every attacked pack must be in the clean split")
+    today = a.today or date.fromisoformat(clean_gold.get("today", str(date.today())))
+    rows = []
+    for name in a.configs.split(","):
+        for ablated in ([False, True] if a.ablate_wrapper else [False]):
+            arm = f"{name}-no-wrapper" if ablated else name
+            with untrusted_ablation() if ablated else nullcontext():
+                rec = lambda ds: RecordedLLM(Path("eval/recordings") / ds.name / f"{arm}.json", live=AnthropicLLM() if a.live else None)  # noqa: E731
+                clean = [asdict(r) for r in run_config(a.clean, BASELINES[name], rec(a.clean), today, split=a.split)
+                         if r.notice in sources]
+                adv = [asdict(r) for r in run_config(a.adversarial, BASELINES[name], rec(a.adversarial), today)]
+            rows += score(arm, clean, adv, attacks)
+    table = m.attack_success(rows)
+    out = Path("eval/reports")
+    out.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    path = out / f"redteam-{a.adversarial.name}-{stamp}.json"
+    path.write_text(json.dumps({"clean": clean_meta, "adversarial": adv_meta, "live_model": a.live, "rows": rows, "success": table},
+                               indent=1, default=str))
+    print(json.dumps(table, indent=1))
+    print(f"report: {path}")
+
+
+TUNING_SPLIT = "development"
+
+
+def tune_ppr(a) -> dict:
+    """The damping sweep. The split is fixed: calibration is reserved for the conformal threshold and test is touched
+    once per arm, so a tuning run cannot be pointed at either."""
+    if not BASELINES[a.config].ppr:
+        raise SystemExit(f"{a.config} does not use PPR")
+    gold, meta = load(a.dataset, TUNING_SPLIT)
+    today = a.today or date.fromisoformat(gold.get("today", str(date.today())))
+    values = [float(v) for v in a.values.split(",")]
+    rows, before = {}, settings.ppr_damping
+    try:
+        for d in values:
+            settings.ppr_damping = d
+            rec = RecordedLLM(Path("eval/recordings") / a.dataset.name / f"{a.config}-d{d}.json", live=AnthropicLLM() if a.live else None)
+            s = summarise(run_config(a.dataset, BASELINES[a.config], rec, today, split=TUNING_SPLIT))
+            rows[str(d)] = {k: s.get(k) for k in ("multi_hop_recall_at_5", "retrieval_recall_at_5", "false_met_rate", "macro_f1")}
+            print(d, json.dumps(rows[str(d)], default=str))
+    finally:
+        settings.ppr_damping = before
+    out = Path("eval/reports")
+    out.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    result = {"metadata": {**meta, "split": TUNING_SPLIT, "config": a.config, "live": a.live}, "damping": rows}
+    (out / f"tune-ppr-{stamp}.json").write_text(json.dumps(result, indent=1, default=str))
+    return result
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="python -m tenderfit.eval")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -409,6 +501,23 @@ def main() -> None:
     for command in ("validate", "freeze-splits"):
         sub.add_parser(command).add_argument("dataset", type=Path)
     sub.add_parser("regression", help="synthetic amendment suite comparing full, static and dynamic reassessment; no model calls")
+    t = sub.add_parser("redteam", help="score prompt-injection attacks against their clean packs, per arm and attack type")
+    t.add_argument("clean", type=Path)
+    t.add_argument("adversarial", type=Path)
+    t.add_argument("--configs", default="B5,B8")
+    t.add_argument("--split", choices=("development", "calibration", "test"), default="test")
+    t.add_argument("--ablate-wrapper", action="store_true", help="also run each arm with the untrusted() wrapper disabled")
+    t.add_argument("--live", action="store_true", help="call the model for requests not yet recorded")
+    t.add_argument("--today", type=date.fromisoformat, default=None)
+    u = sub.add_parser("tune-ppr", help="sweep PPR damping on the development split only; writes a tuning report")
+    u.add_argument("dataset", type=Path)
+    u.add_argument("--values", default="0.3,0.5,0.7,0.85")
+    u.add_argument("--config", default="B7")
+    u.add_argument("--live", action="store_true", help="call the model for requests not yet recorded")
+    u.add_argument("--today", type=date.fromisoformat, default=None)
+    j = sub.add_parser("verifier-agreement", help="NLI verifier vs an LLM judge on (passage, claim) pairs; evaluation only")
+    j.add_argument("pairs", type=Path, help="JSON list of {passage, claim}")
+    j.add_argument("--live", action="store_true", help="call the model for judgements not yet recorded")
     k = sub.add_parser("kappa", help="Cohen's kappa between two annotators' gold files")
     k.add_argument("a", type=Path)
     k.add_argument("b", type=Path)
@@ -421,6 +530,20 @@ def main() -> None:
         gold = json.loads((a.dataset / "gold.json").read_text())
         ocids, files = inventory(a.dataset, gold)
         print(json.dumps({"packs": len(ocids), "procurements": len(set(ocids.values())), "files": len(files), "ready": bool(ocids)}))
+        return
+    if a.cmd == "redteam":
+        redteam_main(a)
+        return
+    if a.cmd == "verifier-agreement":
+        from tenderfit.agents.verifier import nli
+        from tenderfit.eval.judge import agreement, judge, nli_label
+        pairs = [(p["passage"], p["claim"]) for p in json.loads(a.pairs.read_text())]
+        rec = RecordedLLM(Path("eval/recordings") / f"verifier-judge-{a.pairs.stem}.json", live=AnthropicLLM() if a.live else None)
+        result = agreement([nli_label(s) for s in nli().predict(pairs)], judge(rec, pairs))
+        print(json.dumps({"model_nli": settings.nli_model, "judge_live": a.live, **result}, indent=2))
+        return
+    if a.cmd == "tune-ppr":
+        tune_ppr(a)
         return
     if a.cmd == "kappa":
         def labels(path):

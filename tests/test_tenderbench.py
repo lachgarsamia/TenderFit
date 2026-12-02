@@ -11,9 +11,11 @@ def dataset(tmp_path):
     (tmp_path / "v1.json").write_text(json.dumps({"ocid": "ocds-a"}))
     (tmp_path / "v2.json").write_text(json.dumps({"ocid": "ocds-a"}))
     (tmp_path / "b.json").write_text(json.dumps({"ocid": "ocds-b"}))
-    notices = [{"id": name, "releases": [release], "requirements": []} for name, release in [("a1", "v1.json"), ("a2", "v2.json"), ("b", "b.json")]]
+    (tmp_path / "c.json").write_text(json.dumps({"ocid": "ocds-c"}))
+    notices = [{"id": name, "releases": [release], "requirements": []}
+               for name, release in [("a1", "v1.json"), ("a2", "v2.json"), ("b", "b.json"), ("c", "c.json")]]
     (tmp_path / "gold.json").write_text(json.dumps({"notices": notices}))
-    (tmp_path / "splits.json").write_text(json.dumps({"state": "draft", "partitions": {"development": [], "calibration": ["ocds-a"], "test": ["ocds-b"]}}))
+    (tmp_path / "splits.json").write_text(json.dumps({"state": "draft", "partitions": {"development": ["ocds-c"], "calibration": ["ocds-a"], "test": ["ocds-b"]}}))
     return tmp_path
 
 
@@ -30,6 +32,18 @@ def test_split_keeps_versions_together_and_detects_mutation(tmp_path):
     (root / "v1.json").write_text('{"ocid":"ocds-a", "changed": true}')
     with pytest.raises(ValueError, match="changed"):
         load(root, "test")
+
+
+def test_freeze_needs_a_development_partition_and_tuning_uses_only_it(tmp_path):
+    root = dataset(tmp_path)
+    path = root / "splits.json"
+    manifest = json.loads(path.read_text())
+    manifest["partitions"] = {"development": [], "calibration": ["ocds-a"], "test": ["ocds-b", "ocds-c"]}
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="development"):
+        freeze(root)
+    from tenderfit.eval.run import TUNING_SPLIT
+    assert TUNING_SPLIT == "development"
 
 
 def test_no_cross_split_leakage_or_path_escape(tmp_path):

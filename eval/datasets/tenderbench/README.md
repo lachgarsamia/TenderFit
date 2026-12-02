@@ -4,7 +4,7 @@ This directory intentionally contains no fabricated labels or frozen split. `gol
 
 Use the existing dataset format, with `category`, `hops` (0/1/2), `evidence_passages` (`document` filename, one-based `page`, `quote_contains`), `kg_edges` (`type`, `subject`, `object`, `value`) and `profile_actions` per requirement. Store source files under this directory; paths outside it are refused. The current runner still uses the three seeded fictional supplier profiles; arbitrary per-pack profile ingestion is pending.
 
-Assign OCIDs, not requirement or notice IDs, to development/calibration/test. Multiple versions of the same OCID always stay together. Use previously exposed pilot cases as development data. Reserve calibration solely for confidence calibration; tune retrieval parameters on development. The requested 40 held-out packs remain 15 calibration + 25 test, with development additional. The specification's sector counts total 32: allocate the remaining 8 before collection is finalised.
+Assign OCIDs, not requirement or notice IDs, to development/calibration/test. Multiple versions of the same OCID always stay together. Use previously exposed pilot cases as development data. Reserve calibration solely for confidence calibration; tune retrieval parameters on development. Decided 2 December 2026 (see `eval/PREREGISTRATION.md`): 40 packs in all, the spec's 32 plus 8 development packs, split 8 development / 15 calibration / 17 test, with a 16-pack minimum and a 32-pack target tier.
 
 Commands:
 

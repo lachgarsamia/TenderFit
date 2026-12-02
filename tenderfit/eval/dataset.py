@@ -67,6 +67,8 @@ def freeze(root: Path) -> dict:
         raise ValueError("cannot freeze an empty dataset")
     ocids, hashes = inventory(root, gold)
     validate_partitions(manifest, ocids)
+    if not manifest["partitions"]["development"]:
+        raise ValueError("freeze needs a development partition (8 packs planned): tuning may use only that split")
     manifest.update(state="frozen", files=hashes)
     manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     return manifest

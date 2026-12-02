@@ -9,15 +9,59 @@ from datetime import datetime, timezone
 from psycopg.types.json import Jsonb
 
 from tenderfit.db import must
+from tenderfit.documents.text import normalise
 from tenderfit.kg.ontology import Edge, Node
-from tenderfit.kg.verify import verify
+from tenderfit.kg.verify import ENTAILMENT_THRESHOLD, edge_statement, verify, verify_deterministic
 
 PROMPT_VERSION = "kg-v1"
 
 
+def document_labels(conn, version: int) -> dict[int, str]:
+    """Each document's label for slots and Passage nodes. Two documents of one owner that share a label ("Appendix C"
+    twice) are told apart by a stable suffix, ordered by file name then source, so slots never collide."""
+    rows = conn.execute("""SELECT d.id, d.owner_profile_id AS owner, coalesce(d.filename, '') AS filename, coalesce(d.url, '') AS url,
+            coalesce((SELECT min(r.label) FROM document_ref r WHERE r.document_id = d.id), d.filename, 'document') AS label
+        FROM document d WHERE d.version_id = %s ORDER BY d.id""", (version,)).fetchall()
+    groups: dict[tuple, list[dict]] = {}
+    for r in rows:
+        groups.setdefault((r["owner"], normalise(r["label"])), []).append(r)
+    out = {}
+    for group in groups.values():
+        group.sort(key=lambda r: (r["filename"], r["url"], r["id"]))
+        for i, r in enumerate(group, 1):
+            out[r["id"]] = r["label"] if len(group) == 1 else f"{r['label']} #{i}"
+    return out
+
+
+def ambiguous_labels(conn, version: int, profile: int | None) -> frozenset[str]:
+    """Normalised document labels that name more than one document this supplier can see. A Document node with one of
+    these labels cannot be tied to a single document, so its edges are not verified."""
+    rows = conn.execute("""SELECT coalesce((SELECT min(r.label) FROM document_ref r WHERE r.document_id = d.id), d.filename, 'document') AS label
+        FROM document d WHERE d.version_id = %s AND (d.owner_profile_id IS NULL OR d.owner_profile_id = %s)""", (version, profile)).fetchall()
+    seen: dict[str, int] = {}
+    for r in rows:
+        seen[normalise(r["label"])] = seen.get(normalise(r["label"]), 0) + 1
+    return frozenset(k for k, n in seen.items() if n > 1)
+
+
+def _check(e: Edge, by_id: dict[str, Node], text: str, tier: str, ambiguous: frozenset[str], nli) -> tuple[str | None, float | None]:
+    if tier != "llm":
+        return verify_deterministic(e, by_id, text), None
+    failed = verify(e, by_id, text)
+    if failed is None and any(by_id[x].type == "Document" and normalise(by_id[x].label) in ambiguous for x in (e.source, e.target)):
+        failed = "ambiguous_document"
+    score = None
+    if nli is not None:
+        score = round(nli.predict([(e.quote, edge_statement(e, by_id))])[0][0], 4)
+        if failed is None and score < ENTAILMENT_THRESHOLD:
+            failed = "entailment"
+    return failed, score
+
+
 def publish(conn, version: int, passage: int, slot: str, nodes: list[Node], edges: list[Edge],
-            profile: int | None, *, tier: str = "llm") -> list[int]:
-    """Publish a completely extracted passage. Caller owns the transaction; partial extraction must not call this."""
+            profile: int | None, *, tier: str = "llm", ambiguous: frozenset[str] = frozenset(), nli=None) -> list[int]:
+    """Publish a completely extracted passage. Caller owns the transaction; partial extraction must not call this.
+    nli, when given (setting kg_entailment), also requires the quote to entail the edge; its score is stored either way."""
     if tier not in ("llm", "deterministic"):
         raise ValueError("invalid tier")
     if len({n.id for n in nodes}) != len(nodes):
@@ -56,9 +100,9 @@ def publish(conn, version: int, passage: int, slot: str, nodes: list[Node], edge
         AND invalidated_at IS NULL AND valid_to_version IS NULL ORDER BY id""", (p["ocid"], slot, profile)).fetchall()
     proposed = {}
     for e in edges:
-        failed = verify(e, by_id, p["text"])
+        failed, score = _check(e, by_id, p["text"], tier, ambiguous, nli)
         signature = hashlib.sha256(json.dumps([stored[e.source], stored[e.target], e.type, e.quote, tier, failed]).encode()).hexdigest()
-        proposed[signature] = (e, failed)
+        proposed[signature] = (e, failed, score)
     stamp = datetime.now(timezone.utc)
     previous = conn.execute("""SELECT id FROM notice_version WHERE ocid=%s AND (published_at,release_id)<(%s,%s)
         ORDER BY published_at DESC,release_id DESC LIMIT 1""", (p["ocid"], p["published_at"], p["release_id"])).fetchone()
@@ -75,25 +119,46 @@ def publish(conn, version: int, passage: int, slot: str, nodes: list[Node], edge
                       e["supersedes"], profile, e["prompt_version"])).fetchone())["id"]
         conn.execute("""INSERT INTO kg_evidence (edge_id,version_id,passage_id)
             SELECT %s,version_id,passage_id FROM kg_evidence WHERE edge_id=%s""", (closed, e["id"]))
+        if e["supersedes"]:
+            _supersedes(conn, closed, e["supersedes"], e["ocid"], e["valid_from_version"], profile)
     kept = {e["signature"]: e["id"] for e in old if e["signature"] in proposed}
     result = []
-    for signature, (e, failed) in proposed.items():
+    for signature, (e, failed, score) in proposed.items():
         eid = kept.get(signature)
         if eid is None:
             predecessors = [o for o in removed if o["type"] == e.type and o["from_node"] == stored[e.source]]
-            replacements = [pe for pe, _ in proposed.values() if pe.type == e.type and stored[pe.source] == stored[e.source]]
+            replacements = [pe for pe, _, _ in proposed.values() if pe.type == e.type and stored[pe.source] == stored[e.source]]
             supersedes = predecessors[0]["id"] if len(predecessors) == len(replacements) == 1 else None
             eid = must(conn.execute("""INSERT INTO kg_edge (ocid,type,from_node,to_node,passage_id,quote,tier,status,failed_check,
-                slot,signature,valid_from_version,recorded_at,supersedes,owner_profile_id,prompt_version)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
+                slot,signature,valid_from_version,recorded_at,supersedes,owner_profile_id,prompt_version,entailment)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
                                    (p["ocid"], e.type, stored[e.source], stored[e.target], passage, e.quote, tier,
                                     "unverified" if failed else "verified", failed, slot, signature, version, stamp,
-                                    supersedes, profile, PROMPT_VERSION)).fetchone())["id"]
+                                    supersedes, profile, PROMPT_VERSION, score)).fetchone())["id"]
+            if supersedes:
+                _supersedes(conn, eid, supersedes, p["ocid"], version, profile)
         conn.execute("INSERT INTO kg_evidence (edge_id,version_id,passage_id) VALUES (%s,%s,%s) ON CONFLICT DO NOTHING", (eid, version, passage))
         result.append(eid)
     conn.execute("INSERT INTO kg_build (version_id,slot,content_sha256,owner_profile_id,prompt_version) VALUES (%s,%s,%s,%s,%s)",
                  (version, slot, digest, profile, PROMPT_VERSION))
     return result
+
+
+def _supersedes(conn, new: int, old: int, ocid: str, version: int, profile: int | None) -> None:
+    conn.execute("""INSERT INTO kg_supersession (new_edge, old_edge, ocid, version_id, owner_profile_id) VALUES (%s,%s,%s,%s,%s)
+                    ON CONFLICT DO NOTHING""", (new, old, ocid, version, profile))
+
+
+def supersession_chain(conn, edge: int, profile: int | None) -> list[int]:
+    """The edge and every edge it replaced, newest first, read from the SUPERSEDES relation."""
+    chain, seen = [edge], {edge}
+    while True:
+        row = conn.execute("""SELECT s.old_edge FROM kg_supersession s WHERE s.new_edge = %s
+            AND (s.owner_profile_id IS NULL OR s.owner_profile_id = %s) ORDER BY s.old_edge LIMIT 1""", (chain[-1], profile)).fetchone()
+        if not row or row["old_edge"] in seen:
+            return chain
+        chain.append(row["old_edge"])
+        seen.add(row["old_edge"])
 
 
 def as_of(conn, version: int, profile: int | None, *, known_at: datetime | None = None, include_unverified: bool = False) -> list[dict]:
@@ -112,6 +177,17 @@ def as_of(conn, version: int, profile: int | None, *, known_at: datetime | None 
                         {"v": version, "p": profile, "at": known_at or datetime.now(timezone.utc), "all": include_unverified}).fetchall()
 
 
+def location_label(doc: str, section: str | None, ordinal: int) -> str:
+    """A passage's place in its notice, stable across versions: the label of a deterministic-tier Passage node."""
+    return f"{doc} · {section or 'untitled'} · ¶{ordinal}"
+
+
+def passage_location(conn, passage: int) -> str | None:
+    row = conn.execute("SELECT d.id AS doc, d.version_id, p.section, p.ordinal FROM passage p "
+                       "JOIN document d ON d.id = p.document_id WHERE p.id = %s", (passage,)).fetchone()
+    return location_label(document_labels(conn, row["version_id"])[row["doc"]], row["section"], row["ordinal"]) if row else None
+
+
 def graph_links(conn, version: int, passage: int, profile: int | None, max_hops: int = 2) -> list[dict]:
     edges = as_of(conn, version, profile)
     evidence = conn.execute("""SELECT ev.edge_id,ev.passage_id FROM kg_evidence ev JOIN passage p ON p.id=ev.passage_id
@@ -121,7 +197,10 @@ def graph_links(conn, version: int, passage: int, profile: int | None, max_hops:
     for ev in evidence:
         passages.setdefault(ev["edge_id"], []).append(ev["passage_id"])
     edges = [e for e in edges if e["id"] in passages]
-    frontier = {e["from_node"] for e in edges if passage in passages[e["id"]]}
+    # A deterministic edge is evidenced by both of its passages; it is followed only from its source, never backwards.
+    # Its source node is labelled with the source passage's location, which an extended edge keeps across versions.
+    here = passage_location(conn, passage) if any(e["tier"] != "llm" for e in edges) else None
+    frontier = {e["from_node"] for e in edges if passage in passages[e["id"]] and (e["tier"] == "llm" or e["source"].get("label") == here)}
     seen, hits = set(frontier), {}
     for _ in range(min(max_hops, 2)):
         following = set()
@@ -137,3 +216,22 @@ def graph_links(conn, version: int, passage: int, profile: int | None, max_hops:
         frontier = following - seen
         seen |= following
     return [hits[k] for k in sorted(hits)][:20]
+
+
+def reusable(conn, verdict: int, old_version: int, new_version: int, passage: int, profile: int | None) -> bool:
+    """A carried verdict stays valid only if every verified edge it could have read is still current at the new version, and
+    no new verified edge now starts at the requirement's own passage. A closed or superseded edge on its path reopens it."""
+    if old_version == new_version:
+        return True
+    read = {r["passage_id"] for r in conn.execute("SELECT passage_id FROM verdict_citation WHERE verdict_id=%s", (verdict,))}
+    row = conn.execute("SELECT retrieval FROM verdict WHERE id=%s", (verdict,)).fetchone()
+    read |= {e["passage_id"] for e in (row["retrieval"] if row and row["retrieval"] else []) if e.get("passage_id")}
+    before = {e["id"] for e in as_of(conn, old_version, profile)}
+    used = {r["edge_id"] for r in conn.execute(
+        "SELECT edge_id FROM kg_evidence WHERE version_id=%s AND passage_id = ANY(%s)", (old_version, sorted(read)))} & before
+    now = {e["id"] for e in as_of(conn, new_version, profile)}
+    if used - now:
+        return False
+    touching = {r["edge_id"] for r in conn.execute(
+        "SELECT edge_id FROM kg_evidence WHERE version_id=%s AND passage_id=%s", (new_version, passage))} & now
+    return touching <= before

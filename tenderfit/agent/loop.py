@@ -2,11 +2,9 @@ import json
 import time
 from dataclasses import dataclass, field
 
-from psycopg.types.json import Jsonb
-
 from tenderfit.config import settings
 from tenderfit.db import Conn, must
-from tenderfit.llm import LLM, UNTRUSTED_RULE, LLMError, log_call, untrusted
+from tenderfit.llm import LLM, UNTRUSTED_RULE, log_call, untrusted
 from tenderfit.profile.validity import check
 from tenderfit.retrieval.search import Embedder, Reranker, search
 from tenderfit.rules.engine import NEEDS, UNKNOWN, Condition, Context, Fact, evaluate
@@ -212,7 +210,10 @@ class Tools:
 
 def run_agent(conn: Conn, assessment_id: int, version_id: int, req: dict, facts: list[Fact], ctx: Context,
               llm: LLM, budget: Budget, b2_reason: str, escalated_because: list[str], emb: Embedder | None = None,
-              rr: Reranker | None = None, profile_id: int | None = None):
+              rr: Reranker | None = None, profile_id: int | None = None, parent_run: int | None = None):
+    """The investigator, running on the shared agent loop (tenderfit.agents.base). Its tool list is its permission set."""
+    from tenderfit.agents.base import AgentSpec, finish_run, start_run, step_logger
+    from tenderfit.agents.base import run as run_loop
     from tenderfit.assessment.pipeline import Decision, guard
 
     tools = Tools(conn, version_id, facts, ctx, emb, rr, profile_id)
@@ -225,57 +226,44 @@ def run_agent(conn: Conn, assessment_id: int, version_id: int, req: dict, facts:
             f"Today {ctx.today}; submission deadline {ctx.deadline or 'not stated'}.\n"
             f"The fixed pipeline concluded: {b2_reason}\nEscalated because: {'; '.join(escalated_because)}\n\n"
             f"Source passage:\n{json.dumps(_passage_out(src))}")
-    messages: list[dict] = [{"role": "user", "content": user}]
-    calls = 0
-    for _ in range(settings.agent_max_tool_calls + 2):
-        if (why := budget.exhausted()) or calls >= settings.agent_max_tool_calls:
-            reason = f"budget reached ({why or 'tool-call limit'}); not guessed"
-            return Decision(NEEDS if facts else UNKNOWN, reason, "budget", reads=list(tools.seen),
-                            citations=[(req["passage_id"], req["quote"])], escalate=["budget reached"]), tools
-        try:
-            turn = llm.tool_turn("agent", AGENT_SYSTEM, messages, TOOLS)
-        except LLMError as e:
-            return Decision(UNKNOWN, f"agent unavailable ({e}); not guessed", "guard", reads=list(tools.seen),
-                            citations=[(req["passage_id"], req["quote"])], escalate=["model error"]), tools
-        budget.spend(turn.usage.cost_usd, turn.usage.input_tokens + turn.usage.output_tokens)
-        log_call(conn, "agent", AGENT_VERSION, turn.usage, {"version_id": version_id, "requirement_id": req["id"],
-                                                             "assessment_id": assessment_id, "profile_id": profile_id})
-        messages.append({"role": "assistant", "content": turn.raw_content})
-        if not turn.calls:
-            messages.append({"role": "user", "content": "Use a tool. Finish with record_verdict or raise_question."})
-            continue
-        results = []
-        for i, call in enumerate(turn.calls):
-            usage = turn.usage if i == 0 else None
-            calls += 1
-            if call.name in ("record_verdict", "raise_question"):
-                raw = dict(call.input)
-                if call.name == "raise_question":
-                    raw.update(supporting_fact_ids=[], contrary_fact_ids=[], citations=[])
-                raw["conflict"] = bool(raw.get("conflict"))
-                d = guard(raw, facts, ctx, req, tools.seen)
-                d.decided_by = "agent" if d.decided_by == "model" else d.decided_by
-                d.reads = list(tools.seen)
-                if (req["passage_id"], req["quote"]) not in d.citations:
-                    d.citations.insert(0, (req["passage_id"], req["quote"]))
-                _step(conn, assessment_id, req["id"], calls, call.name, call.input, {"final": True}, usage)
-                return d, tools
-            fn = getattr(tools, call.name, None) if call.name in {t["name"] for t in TOOLS} else None
-            try:
-                out = fn(**call.input) if fn else {"error": f"unknown tool {call.name}"}
-            except TypeError as e:
-                out = {"error": f"bad arguments: {e}"}
-            _step(conn, assessment_id, req["id"], calls, call.name, call.input, out, usage)
-            results.append({"type": "tool_result", "tool_use_id": call.id, "content": json.dumps(out, default=str),
-                            **({"is_error": True} if "error" in out else {})})
-        messages.append({"role": "user", "content": results})
-    return Decision(NEEDS if facts else UNKNOWN, "budget reached (no final answer); not guessed", "budget",
-                    reads=list(tools.seen), citations=[(req["passage_id"], req["quote"])], escalate=["budget reached"]), tools
+    spec = AgentSpec("investigator", AGENT_SYSTEM, tuple(TOOLS), frozenset({"record_verdict", "raise_question"}),
+                     settings.agent_max_tool_calls, budget)
+    run_id = start_run(conn, "investigator", parent=parent_run, assessment=assessment_id, requirement=req["id"], profile=profile_id)
+    cost0, tokens0 = budget.cost, budget.tokens
 
+    def finish(call):
+        raw = dict(call.input)
+        if call.name == "raise_question":
+            raw.update(supporting_fact_ids=[], contrary_fact_ids=[], citations=[])
+        raw["conflict"] = bool(raw.get("conflict"))
+        d = guard(raw, facts, ctx, req, tools.seen)
+        d.decided_by = "agent" if d.decided_by == "model" else d.decided_by
+        d.reads = list(tools.seen)
+        if (req["passage_id"], req["quote"]) not in d.citations:
+            d.citations.insert(0, (req["passage_id"], req["quote"]))
+        return d
 
-def _step(conn, assessment_id, requirement_id, step, tool, inp, out, usage) -> None:
-    conn.execute(
-        """INSERT INTO agent_step (assessment_id, requirement_id, step, tool, input, output, input_tokens, output_tokens, cost_usd)
-           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)""",
-        (assessment_id, requirement_id, step, tool, Jsonb(inp), Jsonb(json.loads(json.dumps(out, default=str))),
-         usage.input_tokens if usage else 0, usage.output_tokens if usage else 0, usage.cost_usd if usage else 0))
+    def log_model(usage):
+        log_call(conn, "agent", AGENT_VERSION, usage, {"version_id": version_id, "requirement_id": req["id"],
+                                                       "assessment_id": assessment_id, "profile_id": profile_id, "run_id": run_id})
+
+    outcome = run_loop(spec, [{"role": "user", "content": user}], llm, budget,
+                       dispatch=lambda name, **kw: getattr(tools, name)(**kw), finish=finish,
+                       log_step=step_logger(conn, run_id, assessment_id, req["id"]), log_model=log_model,
+                       nudge="Use a tool. Finish with record_verdict or raise_question.")
+    reads, cites = list(tools.seen), [(req["passage_id"], req["quote"])]
+    if outcome.kind == "final":
+        d = outcome.value
+    elif outcome.kind == "budget":
+        d = Decision(NEEDS if facts else UNKNOWN, f"budget reached ({outcome.reason}); not guessed", "budget",
+                     reads=reads, citations=cites, escalate=["budget reached"])
+    elif outcome.kind == "error":
+        d = Decision(UNKNOWN, f"agent unavailable ({outcome.reason}); not guessed", "guard", reads=reads, citations=cites,
+                     escalate=["model error"])
+    else:
+        d = Decision(NEEDS if facts else UNKNOWN, "budget reached (no final answer); not guessed", "budget",
+                     reads=reads, citations=cites, escalate=["budget reached"])
+    finish_run(conn, run_id, "done" if outcome.kind == "final" else "budget" if d.decided_by == "budget" else "failed",
+               budget.cost - cost0, budget.tokens - tokens0,
+               {"status": d.status, "decided_by": d.decided_by, "calls": outcome.calls, "refused_tools": outcome.refused})
+    return d, tools

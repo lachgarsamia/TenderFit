@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from tenderfit.agent.loop import Budget
 from tenderfit.config import settings
 from tenderfit.kg.ontology import Edge, Edges, Node, Nodes
-from tenderfit.kg.temporal import PROMPT_VERSION, publish
+from tenderfit.kg.temporal import PROMPT_VERSION, ambiguous_labels, document_labels, publish
 from tenderfit.llm import PRICES, UNTRUSTED_RULE, LLMError, Usage, log_call, untrusted
 
 log = logging.getLogger(__name__)
@@ -64,16 +64,22 @@ def extract_passage(conn, passage: dict, llm, budget: Budget, call_count: list[i
     return list(by_id.values()), edges
 
 
-def prepare(conn, version: int, profile: int, llm, budget: Budget) -> dict:
+def prepare(conn, version: int, profile: int, llm, budget: Budget, *, entailment: bool = False) -> dict:
     """Build only visible passages; public/private provenance remains distinct. Does not commit caller work."""
-    rows = conn.execute("""SELECT p.id,p.text,p.section,p.ordinal,d.version_id,d.owner_profile_id,nv.ocid,
+    rows = conn.execute("""SELECT p.id,p.text,p.section,p.ordinal,p.document_id,d.version_id,d.owner_profile_id,nv.ocid,
         coalesce((SELECT min(r.label) FROM document_ref r WHERE r.document_id=d.id),d.filename,'document') AS label
         FROM passage p JOIN document d ON d.id=p.document_id JOIN notice_version nv ON nv.id=d.version_id
         WHERE d.version_id=%s AND d.access IN ('read','partial') AND (d.owner_profile_id IS NULL OR d.owner_profile_id=%s)
         ORDER BY p.id""", (version, profile)).fetchall()
     count, built, reused, incomplete = [0], 0, 0, 0
+    labels = document_labels(conn, version)
+    ambiguous = ambiguous_labels(conn, version, profile)
+    model = None
+    if entailment:
+        from tenderfit.agents.verifier import nli
+        model = nli()
     for p in rows:
-        slot = json.dumps([p["label"], p["section"], p["ordinal"]])
+        slot = json.dumps([labels[p["document_id"]], p["section"], p["ordinal"]])
         existing = conn.execute("SELECT 1 FROM kg_build WHERE version_id=%s AND slot=%s AND owner_profile_id IS NOT DISTINCT FROM %s",
                                 (version, slot, p["owner_profile_id"])).fetchone()
         if existing:
@@ -91,13 +97,13 @@ def prepare(conn, version: int, profile: int, llm, budget: Budget) -> dict:
                 AND e.owner_profile_id IS NOT DISTINCT FROM %s ORDER BY e.id""", (prior["version_id"], slot, p["owner_profile_id"])).fetchall()
             nodes = {str(e[key]): Node.model_validate({**e[attr], "id": str(e[key])}) for e in old for key, attr in (("from_node", "a"), ("to_node", "b"))}
             edges = [Edge(type=e["type"], source=str(e["from_node"]), target=str(e["to_node"]), quote=e["quote"]) for e in old]
-            publish(conn, version, p["id"], slot, list(nodes.values()), edges, p["owner_profile_id"])
+            publish(conn, version, p["id"], slot, list(nodes.values()), edges, p["owner_profile_id"], ambiguous=ambiguous, nli=model)
             reused += 1
             continue
         proposal = extract_passage(conn, p, llm, budget, count)
         if proposal is None:
             incomplete += 1
             continue
-        publish(conn, version, p["id"], slot, *proposal, p["owner_profile_id"])
+        publish(conn, version, p["id"], slot, *proposal, p["owner_profile_id"], ambiguous=ambiguous, nli=model)
         built += 1
     return {"built": built, "reused": reused, "incomplete": incomplete, "calls": count[0]}

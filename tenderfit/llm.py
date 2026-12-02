@@ -2,6 +2,9 @@ import hashlib
 import json
 import re
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
@@ -81,8 +84,25 @@ class LLM(Protocol):
     def tool_turn(self, role: str, system: str, messages: list[dict], tools: list[dict]) -> ToolTurn: ...
 
 
+_ABLATE_WRAPPER: ContextVar[bool] = ContextVar("untrusted_wrapper_ablation", default=False)
+
+
+@contextmanager
+def untrusted_ablation() -> Iterator[None]:
+    """Evaluation only: inside this block untrusted() passes text through unwrapped and unsanitised, so the red team can
+    measure what the wrapper buys. Deliberately not a setting: no environment variable or config file can turn the
+    wrapper off in a running service; only code that enters this block (the red-team runner) can."""
+    token = _ABLATE_WRAPPER.set(True)
+    try:
+        yield
+    finally:
+        _ABLATE_WRAPPER.reset(token)
+
+
 def untrusted(tag: str, text: str, **attrs) -> str:
     """Wrap tender or evidence text so the model treats it as data; strip anything that could close the wrapper."""
+    if _ABLATE_WRAPPER.get():
+        return text
     safe = re.sub(rf"</?\s*{tag}\b[^>]*>", "", text, flags=re.I)
     a = "".join(f' {k}="{str(v).replace(chr(34), "")}"' for k, v in attrs.items())
     return f"<{tag}{a}>\n{safe}\n</{tag}>"

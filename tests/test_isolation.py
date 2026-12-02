@@ -283,3 +283,20 @@ def test_redirect_loops_stop():
         return httpx.Response(302, headers={"location": "https://portal.test/again"})
     out = fetching.fetch("https://portal.test/a", httpx.Client(transport=httpx.MockTransport(handler)))
     assert out.outcome == "error" and "too many" in out.note and len(n) == fetching.MAX_REDIRECTS + 1
+
+
+def test_new_research_tables_refuse_rows_that_mix_suppliers(world):
+    """team_dispatch and clarification_draft carry the supplier of their assessment; a row naming another supplier fails."""
+    import psycopg
+    db, atlas, pennine, lot, vid, llm = world
+    aid = assess_lot(db, lot, atlas, llm, **KW)
+    req = db.execute("SELECT requirement_id, id FROM verdict WHERE assessment_id = %s LIMIT 1", (aid,)).fetchone()
+    run = db.execute("INSERT INTO agent_run (role, assessment_id, profile_id) VALUES ('orchestrator', %s, %s) RETURNING id",
+                     (aid, atlas)).fetchone()["id"]
+    db.commit()
+    with pytest.raises(psycopg.errors.RaiseException, match="another supplier"), db.transaction():
+        db.execute("""INSERT INTO team_dispatch (orchestrator_run, assessment_id, requirement_id, profile_id, position, budget_usd)
+                      VALUES (%s, %s, %s, %s, 0, 0.1)""", (run, aid, req["requirement_id"], pennine))
+    with pytest.raises(psycopg.errors.RaiseException, match="another supplier"), db.transaction():
+        db.execute("""INSERT INTO clarification_draft (verdict_id, assessment_id, requirement_id, profile_id, status, created_by)
+                      VALUES (%s, %s, %s, %s, 'failed', 'x')""", (req["id"], aid, req["requirement_id"], pennine))

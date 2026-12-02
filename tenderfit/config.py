@@ -40,6 +40,22 @@ class Settings(BaseSettings):
     session_cookie_secure: bool = True  # set false only for plain http on your own machine
     login_max_failures: int = 10
     login_lockout_minutes: int = 15
+    # Research arms (Phases 1b-3). All off by default; each is an experiment until an evaluation says otherwise.
+    gap_solver: str = "exact"                 # "exact" (pure Python, default) or "cpsat" (OR-Tools, optional extra `solver`)
+    team_queue: bool = False                  # run the orchestrator's sub-agents as parallel worker jobs (arm B8)
+    ppr_damping: float = 0.5                  # d in PPR; tuned only on the development split (eval tune-ppr)
+    nli_model: str = "cross-encoder/nli-deberta-v3-base"
+    verifier_contradiction: float = 0.5       # a claim contradicted above this lowers Met to needs confirmation
+    conformal_alpha: float | None = None      # target false-Met risk (preregistered 0.10); None leaves verdicts uncalibrated
+    conformal_method: str = "crc"             # crc (risk over all verdicts) or ltt (error among accepted Met)
+    self_consistency_runs: int = 5            # m: verdict re-runs with shuffled passages, for the confidence score
+    gap_plan_enabled: bool = False            # POST /assessments/{id}/gap-plan
+    clarifier_enabled: bool = False           # POST /verdicts/{id}/clarification (Clarification Drafter)
+    clarifier_cost_cap_usd: float = 0.05
+    profile_builder_enabled: bool = False     # POST /profile/proposals/build
+    market_enabled: bool = False              # Market screen and Market Analyst card (Phase 1c, optional extra `market`)
+    market_cost_cap_usd: float = 0.10         # per market question or card
+    market_lazy_summaries: bool = False       # build the corpus without summaries; summarise communities on first use
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
