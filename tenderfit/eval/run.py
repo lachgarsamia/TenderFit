@@ -515,6 +515,9 @@ def main() -> None:
     u.add_argument("--config", default="B7")
     u.add_argument("--live", action="store_true", help="call the model for requests not yet recorded")
     u.add_argument("--today", type=date.fromisoformat, default=None)
+    j = sub.add_parser("verifier-agreement", help="NLI verifier vs an LLM judge on (passage, claim) pairs; evaluation only")
+    j.add_argument("pairs", type=Path, help="JSON list of {passage, claim}")
+    j.add_argument("--live", action="store_true", help="call the model for judgements not yet recorded")
     k = sub.add_parser("kappa", help="Cohen's kappa between two annotators' gold files")
     k.add_argument("a", type=Path)
     k.add_argument("b", type=Path)
@@ -530,6 +533,14 @@ def main() -> None:
         return
     if a.cmd == "redteam":
         redteam_main(a)
+        return
+    if a.cmd == "verifier-agreement":
+        from tenderfit.agents.verifier import nli
+        from tenderfit.eval.judge import agreement, judge, nli_label
+        pairs = [(p["passage"], p["claim"]) for p in json.loads(a.pairs.read_text())]
+        rec = RecordedLLM(Path("eval/recordings") / f"verifier-judge-{a.pairs.stem}.json", live=AnthropicLLM() if a.live else None)
+        result = agreement([nli_label(s) for s in nli().predict(pairs)], judge(rec, pairs))
+        print(json.dumps({"model_nli": settings.nli_model, "judge_live": a.live, **result}, indent=2))
         return
     if a.cmd == "tune-ppr":
         tune_ppr(a)
