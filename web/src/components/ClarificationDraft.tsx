@@ -1,14 +1,11 @@
 import { useEffect, useState } from "react";
-import { ApiError, api, fmtDate, post } from "../api";
+import { ApiError, api, fmtDate, post, serverConfig } from "../api";
+
+export { resetServerConfig, serverConfig } from "../api";
 
 type Draft = { id: number; status: "draft" | "blocked" | "failed"; text: string | null; reason: string | null;
   cited: { passage_id: number; document: string; section: string | null; page: number | null } | null;
   clarification_deadline: string | null };
-
-let config: Promise<{ clarifier?: boolean }> | null = null;
-/** The server says which experiments are on; asked once per page load. */
-export const serverConfig = () => (config ??= api<{ clarifier?: boolean }>("/auth/config").catch(() => ({ clarifier: false })));
-export const resetServerConfig = () => { config = null; };
 
 /** A neutral question to the buyer, drafted on request for a person to copy. TenderFit never sends anything. */
 export function ClarificationDraft({ verdictId }: { verdictId: number }) {

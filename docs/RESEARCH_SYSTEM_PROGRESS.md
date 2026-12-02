@@ -4,6 +4,23 @@ Checkpoint: 1 December 2026. User requested implementation of [the supplied spec
 
 The user requested an immediate push during validation. No paid model runs are authorised or were made. This is a partial implementation checkpoint; no research phase is declared complete.
 
+## Third checkpoint: skipped items finished (2 December 2026)
+
+Branch `feature/research-complete`. No paid model calls; scripted models in every test; no labels created.
+
+| Spec item | State |
+| --- | --- |
+| Development partition, alpha 0.10, `eval tune-ppr` | Done |
+| KG: SUPERSEDES table, merge audit, disambiguation, `kg_entailment`, drawn timeline and evidence graph | Done (migration 027) |
+| Orchestrator: model plan under code policy with fallback; queue-parallel sub-agents | Done (migration 028) |
+| Gap Strategist: CP-SAT backend; brute-force, greedy, LLM-only baselines | Done |
+| Verifier LLM judge (evaluation only) and agreement metric | Done |
+| Clarification Drafter with leak check, UI with copy button | Done (migration 029) |
+| 1c: award records, corpus graph, Leiden, fact sheets, checked summaries, lazy flag, global search, Market screen, Market Analyst card | Done (migration 030); backfill command written, **not run** |
+| Win-likelihood model (optional) | Not done |
+| Public benchmarks: ContractNLI, MuSiQue subset, GraphRAG-Bench retrieval | Run locally; see `eval/reports/2026-12-02-public.md` |
+| Labelled packs, kappa, frozen splits, 200 claim pairs, λ̂, TenderBench tables, paid runs | **Needs people or budget**: out of scope |
+
 ## Second checkpoint: remaining code items (1 December 2026)
 
 Built on `codex/research-system` without paid model calls. Everything is opt-in and tested with scripted models.

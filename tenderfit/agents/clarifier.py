@@ -155,7 +155,7 @@ def draft(conn: Conn, verdict_id: int, profile_id: int, llm: LLM, user: str, bud
                   nudge="Use a tool. Finish with draft_question.")
     status, text, reason, cited = "failed", None, None, None
     if outcome.kind != "final":
-        reason = f"no draft: {outcome.reason or outcome.kind}"
+        reason = outcome.reason or outcome.kind
     else:
         text, cited = outcome.value["text"][:MAX_CHARS], outcome.value["cited"]
         if cited not in tools.seen:

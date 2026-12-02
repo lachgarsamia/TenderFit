@@ -36,7 +36,9 @@ PROTECTED = [("get", "/profiles"), ("post", "/profiles"), ("put", "/profile"), (
              ("get", "/lots/1/simulations/compare"), ("get", "/lots/1/graph"), ("post", "/assessments/1/gap-plan"),
              ("post", "/profile/proposals/build"), ("get", "/profile/proposals"), ("post", "/profile/proposals/1/decide"),
              ("get", "/assessments/1/agent-runs"), ("get", "/requirements/1/kg"),
-             ("post", "/verdicts/1/clarification"), ("get", "/verdicts/1/clarification")]
+             ("post", "/verdicts/1/clarification"), ("get", "/verdicts/1/clarification"),
+             ("get", "/market/presets"), ("post", "/market/ask"), ("get", "/market/fact-sheets/1"),
+             ("get", "/tenders/1/market-card"), ("post", "/tenders/1/market-card")]
 
 
 @pytest.mark.parametrize("method,path", PROTECTED)

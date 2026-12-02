@@ -53,6 +53,9 @@ class Settings(BaseSettings):
     clarifier_enabled: bool = False           # POST /verdicts/{id}/clarification (Clarification Drafter)
     clarifier_cost_cap_usd: float = 0.05
     profile_builder_enabled: bool = False     # POST /profile/proposals/build
+    market_enabled: bool = False              # Market screen and Market Analyst card (Phase 1c, optional extra `market`)
+    market_cost_cap_usd: float = 0.10         # per market question or card
+    market_lazy_summaries: bool = False       # build the corpus without summaries; summarise communities on first use
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 

@@ -32,6 +32,19 @@ Changes on `release-hardening` compared with `main` at `2b0bce3`. Nothing here h
 - Assessment jobs could be read by any caller.
 - A corrupt evidence upload surfaced as a server error rather than a clear refusal.
 - Changing a fact's value kept the old documents counting as proof. They are now detached, and the screen says so.
+## Research system completed: remaining spec items (2 December 2026)
+
+Everything below is off by default (a `PipelineConfig` flag or a setting) and tested with scripted models only. No paid model call was made and no labelled data was created.
+
+- **Spec corrections.** A `development` partition is now required to freeze TenderBench; `eval tune-ppr` sweeps PPR damping on it only. The conformal default is alpha = 0.10; alpha = 0.05 is reported infeasible below 19 calibration packs.
+- **Knowledge graph (migration 027).** `kg_supersession` records each SUPERSEDES step; `kg_merge_audit` stores merge proposals with accept/reject decisions; same-named documents get stable `#n` labels and an ambiguous reference is left unverified; `kg_entailment` (B6-entail) adds an NLI entailment check to edge verification. The requirement panel draws the timeline and the evidence graph (SVG), with the list kept as a fallback.
+- **Orchestrator (migration 028).** With `team_plan` (on in B8) the model proposes a plan; code validates it (every uncertain requirement once, mandatory first, shares within the cap) and falls back to the fixed 2:1 split. With `settings.team_queue` each sub-agent runs as a worker job (`team_dispatch`), in parallel, with a time cap.
+- **Gap Strategist.** Optional OR-Tools CP-SAT backend (`settings.gap_solver = "cpsat"`, extra `solver`), plus brute-force, greedy and LLM-only baselines for evaluation.
+- **Verifier judge.** `eval verifier-agreement` compares the NLI verifier with an evaluation-only LLM judge (three-way and binary agreement, Cohen's kappa). No serving module imports it.
+- **Clarification Drafter (migration 029, `settings.clarifier_enabled`).** Drafts one neutral question for a Needs-confirmation verdict, with its clause and the clarification deadline; a draft that would reveal a private profile value is blocked and never stored. The assessment screen offers a copy button. TenderFit never sends anything.
+- **Phase 1c market intelligence (migration 030, `settings.market_enabled`, extra `market`).** Award notices are normalised into `award_record`; a public corpus graph (buyers, suppliers, CPV codes, regions, procurements, requirement patterns from public verified KG edges) is clustered by two-level Leiden with a fixed seed; each community gets an SQL fact sheet and, optionally, a summary that must use only the fact sheet's numbers (regenerated once, else dropped). A lazy-summary build summarises on first use. Map-reduce global search drops every point whose numbers are not in a cited fact-sheet row. A Market screen with three preset questions and a Market Analyst card on the tender page; neither changes a verdict. `python -m tenderfit.market refresh-awards | build [--lazy] | backfill --months N --confirm` (the backfill has not been run).
+- **Public benchmarks.** `scripts/public_bench.py` runs ContractNLI, a 500-question MuSiQue subset and GraphRAG-Bench (retrieval only) with local models. Results: `eval/reports/2026-12-02-public.md`.
+
 ## Research system: B7, B8, agents and calibration (1 December 2026)
 
 All opt-in and off by default. Tested with scripted models only; nothing has been run against a live model or labelled data.

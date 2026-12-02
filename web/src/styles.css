@@ -450,3 +450,13 @@ details.why summary { cursor: pointer; color: var(--navy); }
 .kg-key.unverified { border-top: 2px dashed var(--warn); }
 details.kg-list { margin-top: 6px; }
 .clarification textarea { width: 100%; margin-top: 6px; }
+
+/* Market screen and card (Phase 1c): every point lists the fact-sheet rows it cites. */
+.preset-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.preset-list .btn { white-space: normal; text-align: left; height: auto; line-height: 1.35; padding-top: 7px; padding-bottom: 7px; }
+.market-ask { display: flex; gap: 8px; }
+.market-ask input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; font: inherit; }
+.market-points { margin: 0; padding-left: 20px; display: grid; gap: 12px; }
+.market-rows { list-style: none; margin: 4px 0 0; padding: 0; font-size: 12.5px; color: var(--muted); }
+.market-rows .mono { font-size: 11.5px; background: var(--navy-soft); border-radius: 4px; padding: 0 4px; margin-right: 4px; }
+.market-card .actions { margin-top: 10px; }

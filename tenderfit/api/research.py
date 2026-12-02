@@ -174,3 +174,68 @@ def requirement_kg(requirement_id: int, profile_id: int = Depends(current_profil
             seen |= following
         unique = list({e["id"]: e for e in edges}.values())
         return {"requirement_id": requirement_id, "timeline": timeline, "neighbourhood": unique, "start": sorted(start)}
+
+
+class MarketQuestion(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+
+
+@router.get("/market/presets")
+def market_presets(profile_id: int = Depends(current_profile)):
+    _enabled(settings.market_enabled, "the market screen")
+    from tenderfit.market.communities import latest_build
+    from tenderfit.market.search import PRESETS
+    with connect() as conn:
+        build = latest_build(conn)
+    return {"presets": list(PRESETS), "build_id": build}
+
+
+@router.post("/market/ask")
+def market_ask(body: MarketQuestion, profile_id: int = Depends(current_profile)):
+    """Answer from the public corpus's fact sheets; every number cites a fact-sheet row. It informs only."""
+    _enabled(settings.market_enabled, "the market screen")
+    from tenderfit.llm import default_llm
+    from tenderfit.market.search import global_search
+    with connect() as conn:
+        out = global_search(conn, body.question, default_llm(), Budget(cost_cap=settings.market_cost_cap_usd)).to_json()
+        conn.commit()
+    if out["build_id"] is None:
+        raise HTTPException(404, "the market corpus has not been built")
+    return out
+
+
+@router.get("/market/fact-sheets/{community_id}")
+def market_fact_sheet(community_id: int, profile_id: int = Depends(current_profile)):
+    _enabled(settings.market_enabled, "the market screen")
+    with connect() as conn:
+        c = conn.execute("""SELECT id, build_id, level, parent_id, cardinality(procurements) AS procurements, fact_sheet, summary,
+                            summary_status FROM corpus_community WHERE id = %s""", (community_id,)).fetchone()
+    if not c:
+        raise HTTPException(404, "no such group")
+    return c
+
+
+@router.get("/tenders/{opportunity_id}/market-card")
+def get_market_card(opportunity_id: int, profile_id: int = Depends(current_profile)):
+    _enabled(settings.market_enabled, "the market card")
+    from tenderfit.agents import market_analyst
+    with connect() as conn:
+        found = market_analyst.latest(conn, opportunity_id, profile_id)
+    if not found:
+        raise HTTPException(404, "no market card for this tender")
+    return found
+
+
+@router.post("/tenders/{opportunity_id}/market-card")
+def make_market_card(opportunity_id: int, profile_id: int = Depends(current_profile)):
+    """The Market Analyst's card for this tender. It informs only: no verdict reads it."""
+    _enabled(settings.market_enabled, "the market card")
+    from tenderfit.agents import market_analyst
+    from tenderfit.llm import default_llm
+    with connect() as conn:
+        try:
+            out = market_analyst.card(conn, opportunity_id, profile_id, default_llm())
+        except LookupError as e:
+            raise HTTPException(404, str(e)) from None
+        conn.commit()
+    return out

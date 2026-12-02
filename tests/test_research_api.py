@@ -34,3 +34,25 @@ def test_proposals_agent_runs_and_kg_are_invisible_to_another_supplier(base, mon
     r = atlas.get(f"/requirements/{base['lead']}/kg")
     assert r.status_code == 200 and r.json()["timeline"] == []
     assert atlas.get("/requirements/999999/kg").status_code == 404
+
+
+def test_market_endpoints_are_off_unless_enabled_and_cards_are_per_supplier(base, monkeypatch):  # noqa: F811
+    import pytest
+    pytest.importorskip("leidenalg")
+    from tenderfit.agents import market_analyst
+    from tenderfit.market import communities
+    from tests.fakes import ScriptedLLM
+    from tests.test_agent import turn
+    db = base["db"]
+    atlas, pennine = as_supplier(db, base["atlas"]), as_supplier(db, base["pennine"])
+    opp = db.execute("SELECT id FROM opportunity").fetchone()["id"]
+    assert atlas.get("/market/presets").status_code == 404
+    assert atlas.get(f"/tenders/{opp}/market-card").status_code == 404
+    monkeypatch.setattr("tenderfit.config.settings.market_enabled", True)
+    assert len(atlas.get("/market/presets").json()["presets"]) == 3
+    communities.build(db)
+    market_analyst.card(db, opp, base["atlas"], ScriptedLLM(lambda *a: {}, lambda m: turn(("write_card", {"points": []}))))
+    db.commit()
+    assert atlas.get(f"/tenders/{opp}/market-card").status_code == 200
+    assert pennine.get(f"/tenders/{opp}/market-card").status_code == 404
+    assert atlas.get("/auth/config").json()["market"] is True

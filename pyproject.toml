@@ -24,6 +24,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "respx>=0.21", "hypothesis>=6", "ruff>=0.6", "mypy>=1.11"]
 solver = ["ortools==9.14.6206"]   # optional CP-SAT backend for the Gap Strategist (setting gap_solver = "cpsat")
+market = ["python-igraph==0.11.8", "leidenalg==0.10.2"]   # optional Leiden communities for the Market screen (setting market_enabled)
 
 [build-system]
 requires = ["setuptools>=69"]
