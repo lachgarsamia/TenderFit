@@ -16,8 +16,10 @@ musique: recall@2 and @5 of the gold supporting paragraphs among each question's
 fused by RRF with Personalized PageRank over a string-matched title graph (TenderFit's personalized_pagerank, d from settings,
 not tuned on this data). This graph is not TenderFit's LLM-extracted KG; it is the cheapest local stand-in.
 
-graphrag-bench: retrieval only. The corpus is cut into fixed chunks; recall@5 is the share of each question's evidence
-sentences found inside the top five chunks (normalised substring match). Generation metrics need a model judge and are not run."""
+graphrag-bench: retrieval only. The corpus is cut into fixed chunks. Its evidence sentences are paraphrases (about 0.5% occur
+verbatim), so each one is located lexically: its gold chunk is the chunk containing the largest share of its words (ties to
+the earliest chunk). This uses no embedding, so the gold does not come from the model under test. recall@5 is the share of a
+question's evidence sentences whose gold chunk is in the top five. Generation metrics need a model judge and are not run."""
 import argparse
 import ast
 import hashlib
@@ -190,10 +192,15 @@ def graphrag_bench(corpus: Path, questions: Path, chunk: int = 1200, overlap: in
     emb = embedder()
     cvec = np.array(emb.encode(chunks))
     qs = json.loads(questions.read_text())
-    normed = [norm(c) for c in chunks]
+    words = [set(norm(c).split()) for c in chunks]
     by_type: dict[str, list[float]] = {}
     qvec = np.array(emb.encode([q["question"] for q in qs]))
-    scored = 0
+    scored, verbatim, total = 0, 0, 0
+    whole = norm(text)
+
+    def gold_chunk(e: str) -> int:
+        toks = set(e.split())
+        return max(range(len(chunks)), key=lambda i: (len(toks & words[i]) / len(toks), -i))
     for q, v in zip(qs, qvec):
         try:
             evidence = ast.literal_eval(q["evidence"]) if isinstance(q["evidence"], str) else q["evidence"]
@@ -203,12 +210,16 @@ def graphrag_bench(corpus: Path, questions: Path, chunk: int = 1200, overlap: in
         if not evidence:
             continue
         scored += 1
-        top = np.argsort(-(cvec @ v), kind="stable")[:k]
-        found = sum(any(e in normed[i] for i in top) for e in evidence)
+        total += len(evidence)
+        verbatim += sum(e in whole for e in evidence)
+        top = set(int(i) for i in np.argsort(-(cvec @ v), kind="stable")[:k])
+        found = sum(gold_chunk(e) in top for e in evidence)
         by_type.setdefault(q["question_type"], []).append(found / len(evidence))
     every = [x for xs in by_type.values() for x in xs]
     write("graphrag-bench", {"subset": "Medical", "questions": scored, "models": {"embedding": settings.embedding_model},
                              "chunking": {"chars": chunk, "overlap": overlap, "chunks": len(chunks)},
+                             "gold": "lexical: chunk with the largest share of the evidence sentence's words",
+                             "evidence_sentences": total, "evidence_verbatim_in_corpus": verbatim,
                              "evidence_recall_at_5": round(sum(every) / len(every), 4),
                              "by_question_type": {t: {"n": len(xs), "evidence_recall_at_5": round(sum(xs) / len(xs), 4)} for t, xs in sorted(by_type.items())},
                              "not_run": "generation metrics (answer accuracy, faithfulness) need a model judge; graph retrieval needs KG extraction"})
