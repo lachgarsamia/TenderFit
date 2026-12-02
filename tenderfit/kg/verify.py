@@ -55,3 +55,24 @@ def verify_deterministic(edge: Edge, nodes: dict[str, Node], text: str) -> str |
     if not edge.quote or normalise(edge.quote) not in normalise(text):
         return "quote"
     return None
+
+
+ENTAILMENT_THRESHOLD = 0.5
+_PHRASE = {"REQUIRES": "requires", "APPLIES_TO_LOT": "applies to", "REFERENCES": "refers to", "DEFINES": "defines",
+           "USES_TERM": "uses the term", "EQUIVALENT_TO": "is equivalent to", "SUPERSEDES": "replaces"}
+_COMPARATOR = {">=": "at least", "<=": "at most", "=": "exactly"}
+
+
+def _says(n: Node) -> str:
+    if n.type == "Threshold" and n.quantity is not None:
+        return f"{_COMPARATOR.get(n.comparator or '', '')} {n.quantity:g} {n.unit or ''}".strip()
+    if n.type == "Deadline" and n.date:
+        return f"{n.label} by {n.date.isoformat()}"
+    if n.type == "Standard" and n.code:
+        return n.code
+    return n.label
+
+
+def edge_statement(edge: Edge, nodes: dict[str, Node]) -> str:
+    """The edge as one plain sentence, the hypothesis the optional entailment check tests against the quote."""
+    return f"{_says(nodes[edge.source])} {_PHRASE[edge.type]} {_says(nodes[edge.target])}."

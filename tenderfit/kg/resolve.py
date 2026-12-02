@@ -2,7 +2,8 @@
 
 Exact matches come first (standard codes, amounts with units, ISO dates, normalised labels). Embedding similarity is used
 only where the spec allows it: to link seeds above 0.8, and to *propose* (never perform) merges of DefinedTerm and
-Certificate nodes above 0.9. Every proposal is logged with both names; nothing here writes to the graph."""
+Certificate nodes above 0.9. Every proposal is stored in kg_merge_audit with both names, the score and the reason, and a
+person's decision is recorded there; nodes are never rewritten."""
 import logging
 import math
 from collections.abc import Iterable
@@ -80,3 +81,37 @@ def merge_proposals(nodes: Iterable[GraphNode], emb) -> list[dict]:
                     log.info("KG merge proposed: %s", proposal)
                     out.append(proposal)
     return out
+
+
+def propose_merges(conn, version: int, profile: int | None, emb) -> list[int]:
+    """Store a merge proposal for each near-identical DefinedTerm or Certificate pair this supplier can see in the
+    procurement's graph. Re-running is idempotent; a pair already decided keeps its decision. Caller commits."""
+    rows = conn.execute("""SELECT n.id, n.type, n.attrs, n.owner_profile_id, n.ocid FROM kg_node n
+        JOIN notice_version v ON v.id = %s AND v.ocid = n.ocid
+        WHERE n.type = ANY(%s) AND (n.owner_profile_id IS NULL OR n.owner_profile_id = %s) ORDER BY n.id""",
+                        (version, list(MERGEABLE), profile)).fetchall()
+    ids = []
+    for owner in sorted({r["owner_profile_id"] for r in rows}, key=lambda o: (o is not None, o or 0)):
+        group = [r for r in rows if r["owner_profile_id"] == owner]  # a public node is never merged with a private one
+        for p in merge_proposals([GraphNode(r["id"], r["type"], r["attrs"]) for r in group], emb):
+            row = conn.execute("""INSERT INTO kg_merge_audit (ocid, node_type, a_node, b_node, a_label, b_label, score, reason, owner_profile_id)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT (a_node, b_node) DO NOTHING RETURNING id""",
+                               (group[0]["ocid"], p["type"], p["a"], p["b"], p["a_label"], p["b_label"], p["similarity"],
+                                f"embedding similarity {p['similarity']} > {MERGE_SIMILARITY}", owner)).fetchone()
+            if row:
+                ids.append(row["id"])
+    return ids
+
+
+def decide_merge(conn, audit_id: int, accept: bool, user: str, profile: int | None) -> dict:
+    """A person's decision on a merge proposal. Accepting records the decision only: nodes are never rewritten, so every
+    edge keeps its original endpoint and the audit trail stays complete. Caller commits."""
+    row = conn.execute("""SELECT * FROM kg_merge_audit WHERE id = %s AND (owner_profile_id IS NULL OR owner_profile_id = %s)
+                          FOR UPDATE""", (audit_id, profile)).fetchone()
+    if not row:
+        raise LookupError("merge proposal not found")
+    if row["decision"] != "proposed":
+        raise ValueError(f"this proposal was already {row['decision']}")
+    decision = "accepted" if accept else "rejected"
+    conn.execute("UPDATE kg_merge_audit SET decision = %s, decided_by = %s, decided_at = now() WHERE id = %s", (decision, user, audit_id))
+    return {"id": audit_id, "decision": decision}

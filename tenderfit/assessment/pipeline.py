@@ -765,7 +765,10 @@ def _run(conn: Conn, aid: int, lot: dict, ctx: Context, profile_id: int, llm: LL
         from tenderfit.kg.deterministic import import_version
         from tenderfit.kg.extract import prepare
         import_version(conn, version_id, profile_id)
-        prepare(conn, version_id, profile_id, llm, budget)
+        prepare(conn, version_id, profile_id, llm, budget, entailment=config.kg_entailment)
+        if emb is not None:
+            from tenderfit.kg.resolve import propose_merges
+            propose_merges(conn, version_id, profile_id, emb)
     use_agent = config.agent
     calibrated = None
     if settings.conformal_alpha is not None:

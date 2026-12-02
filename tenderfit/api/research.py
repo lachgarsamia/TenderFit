@@ -139,10 +139,10 @@ def requirement_kg(requirement_id: int, profile_id: int = Depends(current_profil
             for e in current:
                 if e["from_node"] in frontier or e["to_node"] in frontier:
                     edges.append({"id": e["id"], "type": e["type"], "from": e["from_node"], "to": e["to_node"], "status": e["status"],
-                                  "tier": e["tier"], "failed_check": e["failed_check"], "quote": e["quote"],
+                                  "tier": e["tier"], "failed_check": e["failed_check"], "quote": e["quote"], "entailment": e["entailment"],
                                   "source": e["source"], "target": e["target"]})
                     following |= {e["from_node"], e["to_node"]}
             frontier = following - seen
             seen |= following
         unique = list({e["id"]: e for e in edges}.values())
-        return {"requirement_id": requirement_id, "timeline": timeline, "neighbourhood": unique}
+        return {"requirement_id": requirement_id, "timeline": timeline, "neighbourhood": unique, "start": sorted(start)}

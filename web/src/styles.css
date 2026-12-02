@@ -426,3 +426,26 @@ details.why summary { cursor: pointer; color: var(--navy); }
 .proposal { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); flex-wrap: wrap; }
 .proposal blockquote.quote { margin: 6px 0 0; overflow-wrap: anywhere; }
 .proposal-edit { margin-top: 8px; }
+.kg-scroll { overflow-x: auto; max-width: 100%; margin: 6px 0; }
+.kg-scroll svg { display: block; }
+.kg-axis { stroke: var(--line); stroke-width: 2; }
+.kg-point circle { fill: var(--navy); }
+.kg-point.changed circle { fill: var(--warn); }
+.kg-point.unverified circle { fill: var(--card); stroke: var(--warn); stroke-dasharray: 2 2; stroke-width: 1.5; }
+.kg-point:focus { outline: none; }
+.kg-point:focus circle { stroke: var(--navy); stroke-width: 3; }
+.kg-value { font-size: 12px; font-weight: 600; fill: var(--text); }
+.kg-meta { font-size: 11px; fill: var(--muted); }
+.kg-edge line { stroke-width: 1.6; }
+.kg-edge.ok line { stroke: var(--navy); }
+.kg-edge.unverified line { stroke: var(--warn); stroke-dasharray: 5 4; }
+.kg-edge.det line { stroke: #9aa0a6; }
+.kg-arrowhead { fill: #9aa0a6; }
+.kg-node rect { fill: var(--card); stroke: var(--line); }
+.kg-node.start rect { stroke: var(--navy); stroke-width: 1.5; }
+.kg-node text { font-size: 11.5px; fill: var(--text); }
+.kg-legend { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; }
+.kg-key { display: inline-block; width: 22px; height: 0; border-top: 2px solid #9aa0a6; vertical-align: middle; margin-left: 6px; }
+.kg-key.ok { border-top-color: var(--navy); }
+.kg-key.unverified { border-top: 2px dashed var(--warn); }
+details.kg-list { margin-top: 6px; }

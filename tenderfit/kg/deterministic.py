@@ -11,7 +11,7 @@ import re
 
 from tenderfit.db import Conn
 from tenderfit.kg.ontology import Edge, EdgeType, Node
-from tenderfit.kg.temporal import DOC_LABEL, location_label, publish
+from tenderfit.kg.temporal import document_labels, location_label, publish
 
 KINDS: dict[str, EdgeType] = {"REFERENCES": "REFERENCES", "DEFINED_BY": "USES_TERM"}
 
@@ -27,15 +27,17 @@ def _quote(label: str, text: str) -> str | None:
 
 def import_version(conn: Conn, version: int, profile: int | None) -> dict:
     """Copy this version's supplier-visible passage edges. Idempotent per source passage. Caller commits."""
-    rows = conn.execute(f"""SELECT e.kind, e.label, s.id AS s_id, s.text AS s_text, s.section AS s_section, s.ordinal AS s_ordinal,
+    rows = conn.execute("""SELECT e.kind, e.label, s.id AS s_id, s.text AS s_text, s.section AS s_section, s.ordinal AS s_ordinal,
             t.id AS t_id, t.section AS t_section, t.ordinal AS t_ordinal, sd.owner_profile_id AS owner,
-            {DOC_LABEL.format(d='sd')} AS s_doc, {DOC_LABEL.format(d='td')} AS t_doc
+            sd.id AS s_doc_id, td.id AS t_doc_id
         FROM passage_edge e JOIN passage s ON s.id = e.from_passage_id JOIN document sd ON sd.id = s.document_id
         JOIN passage t ON t.id = e.to_passage_id JOIN document td ON td.id = t.document_id
         WHERE e.version_id = %(v)s AND sd.version_id = %(v)s AND td.version_id = %(v)s
           AND sd.owner_profile_id IS NOT DISTINCT FROM td.owner_profile_id
           AND (sd.owner_profile_id IS NULL OR sd.owner_profile_id = %(p)s)
         ORDER BY s.id, e.kind, e.label, t.id""", {"v": version, "p": profile}).fetchall()
+    labels = document_labels(conn, version)
+    rows = [{**r, "s_doc": labels[r["s_doc_id"]], "t_doc": labels[r["t_doc_id"]]} for r in rows]
     by_source: dict[int, list[dict]] = {}
     for r in rows:
         by_source.setdefault(r["s_id"], []).append(r)
